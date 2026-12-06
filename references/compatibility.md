@@ -1,6 +1,6 @@
 # Compatibility and retained capabilities
 
-[V2's core](../SKILL.md) is the default and takes precedence. These references are integrated into the v2 index, not a second installation. Existing paths remain stable for scripts, external links and older projects; the Classic subtree is the compatibility layout. No fork-main helper or schema was dropped. See [file fates](../RECONCILE.md).
+[V2's core](../SKILL.md) is the default and takes precedence. These references are integrated into the v2 index, not a second installation. Existing paths remain stable for scripts, external links and older projects; the Classic subtree is the compatibility layout. No fork-main helper or schema was dropped. See [file fates](../docs/RECONCILE.md).
 
 ## Choose one optional orchestration recipe
 

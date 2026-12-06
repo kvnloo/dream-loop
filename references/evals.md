@@ -19,7 +19,7 @@ Keep the [existing discovery-tree v1 ledger](discovery-tree.md) and its exported
 `appendDiscoveryNode`, `readDiscoveryTree`, `readLedger`, `readRounds` APIs. Its
 explicit numeric costs do NOT accept null. This pack retains fork main's pinned
 implementation/tests byte-for-byte rather than inventing an incompatible replacement;
-see [reconciliation](../RECONCILE.md). Serialize writes; validation+append is not
+see [reconciliation](../docs/RECONCILE.md). Serialize writes; validation+append is not
 a multiwriter transaction.
 
 Use [rounds.schema.json](../templates/rounds.schema.json) for linked **v2 observation

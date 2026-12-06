@@ -4,13 +4,18 @@
 
 ### Added
 
+- `references/domains/`: progressive-disclosure Domain Packs for [Video & Motion (`fframes`)](references/domains/video-fframes.md), [Websites & UI](references/domains/websites-ui.md), [Still Images & Mockups](references/domains/still-images.md), [3D, Blender & Digital Twins](references/domains/three-d-and-twins.md), and [Games](references/domains/games.md).
+- `references/look-pass.md`: Round 0 substantive 3-look exploration gate (`>= 40%` subject height, `>= 3/255` mean abs RGB channel delta, failing duplicate control).
+- `scripts/install.sh` and `scripts/install.test.py`: safe symlink/copy installer targeting Hermes Agent, Claude Code, Codex/Agents, Cursor, or custom directories.
 - `references/replay-hardening-gates.md`: real-asset/PBR & human-realism floor, clipped-white blowout & full-frame QA checks, plate-first vs. in-world 3D twin architecture, per-round camera-edited `TARGET` + swapped blind panel with null control, and real-device GPU performance gating.
 - `references/multi-theme.md`: concept-first Round 0 gate (`>= 3` distinct visual concept targets) and isolated `.dream-loop/themes/` layout for `pick_one` vs. `iterate_parallel`.
 - `scripts/blowout_gate.py` and `scripts/blowout_gate.test.py`: offline clipped-white optical blowout checker (`R,G,B >= threshold`) with white-ignore mask support and `blowout_map.png` preview output.
 
 ### Changed
 
-- `SKILL.md` and `references/scripts.md`: indexed the new references and `blowout_gate.py` contract, plus 5 field pitfalls covering DISTS bias vs. blind judges, per-frame repaint flicker, game structure gating, swapped-order fallback scoring, and LLM score noise floors with null pairs.
+- Cleaned up repository root by moving `RECONCILE.md` to `docs/RECONCILE.md` (with updated links) and removing obsolete `PR.md`.
+- Refactored `SKILL.md`, `README.md`, and `references/domain-packs.md` into an `agentskills.io`-aligned Hub + Domain Packs layout with clear quick-install and update instructions.
+- `SKILL.md` and `references/scripts.md`: indexed the new references, `install.sh`, and `blowout_gate.py` contract, plus 5 field pitfalls covering DISTS bias vs. blind judges, per-frame repaint flicker, game structure gating, swapped-order fallback scoring, and LLM score noise floors with null pairs.
 - `references/tiled-mesh.md` and `references/pitfalls.md`: added gigapixel material & SR chain lessons and 11 post-Nov-17 field pitfalls (total 67).
 
 ## 2.0.0
@@ -43,4 +48,4 @@
 - Subscription/model-tier mandates, score thresholds as completion, default external-service consent, mandatory photorealism and blanket bans on approved Blender/procedural methods.
 - Judge-history anchoring as promotion evidence, delayed owner checkpoints and unbounded small tweaks. Historical text is retained with explicit v2 overrides for reproducibility.
 
-See [RECONCILE.md](RECONCILE.md) for exact file fates, tests and compatibility limits. Tests qualify machinery, not visual quality or owner acceptance. No release tag or GitHub release is created by this change.
+See [docs/RECONCILE.md](docs/RECONCILE.md) for exact file fates, tests and compatibility limits. Tests qualify machinery, not visual quality or owner acceptance. No release tag or GitHub release is created by this change.
