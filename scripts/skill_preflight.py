@@ -18,12 +18,13 @@ GATED = {'blender', 'threejs'}
 def module_sha(mod_dir):
     """Canonical hash over impl + verify + fixtures + contract (contract's own content_sha256 field excluded)."""
     h = hashlib.sha256()
-    for p in sorted(x for x in Path(mod_dir).rglob('*') if x.is_file() and 'receipts' not in x.relative_to(mod_dir).parts
-                    and 'tests' not in x.relative_to(mod_dir).parts and x.name != 'SKILL.md'):
+    for p in sorted(x for x in Path(mod_dir).rglob('*') if x.is_file() and not {'receipts', 'tests', '__pycache__'}
+                    & set(x.relative_to(mod_dir).parts) and x.name != 'SKILL.md'):
         data = p.read_bytes()
         if p.name == 'skill.contract.json':
             c = json.loads(data)
             c.pop('content_sha256', None)
+            c.pop('status', None)
             data = json.dumps(c, sort_keys=True).encode()
         h.update(str(p.relative_to(mod_dir)).encode() + b'\0' + data + b'\0')
     return h.hexdigest()
