@@ -22,5 +22,10 @@ Library side (`home/tools/skill-library/admit.py`): `check | admit | audit | ind
    Admitting a Blender or three.js skill needs a host with those runtimes.
 4. Model-backed `Proposer` for verifier synthesis (default raises `NotConfigured`).
 
+## Real-data adapter and freeze pins (`scripts/replay_ingest.py`)
+- `replay_ingest.py ledger --src home/ledgers/dream-loop-failures.jsonl --out-dir D` writes `rows.jsonl` (ask fields only), `labels.jsonl` (evaluator-only `failure_type`, `skills_loaded_*`), `splits.json` (dev `< 2026-11-01`, untouched `>=`). `family = project`; `quackles*` collapse to one family. Measured: 312 rows, 89 dev / 223 untouched. Then `replay_prefix.py audit --rows D/rows.jsonl`. Ledger rows have `outcome: unknown` (it records failures, not round outcomes).
+- `replay_ingest.py quackles --src <quackles-artifacts checkout> --out-dir D`: 500 build commands + 1008 review-5-scenes plates, one family. Outcome only from recorded plate status (shipped/kept=accepted, rejected=rejected, else unknown), never with `outcome_ts`. The 4 night-mushroom rounds have no recorded date and are excluded and counted.
+- `replay_ingest.py manifest --dir <non-git dir>`: sha256 pin (`root_sha256`) over sorted files; excludes `cache/`, `__pycache__/`, `*.log`, `.DS_Store` (counted); refuses symlinks; ignores mtimes.
+
 ## Not measured by this PR
 No Stage 1/2 outcome, win rate or lift exists yet. The tests prove the contracts (isolation, gates, verdict math), not the hypotheses.
