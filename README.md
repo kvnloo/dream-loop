@@ -1,91 +1,90 @@
 # dream-loop
 
-**An evidence-driven visual iteration method for agents and their owners.**
+**An evidence-driven visual iteration method and modular Domain Pack hub for coding agents.**
 
-Dream-loop v2 turns “make it look right” into a repeatable process: lock the target and intent, reproduce the baseline, test one hypothesis, inspect real output, and keep only an evidenced improvement. It works across still images, Blender, Three.js, games, UI and interactive products. It is a method and a portable skill pack—not a renderer, an autonomous approval system, or a promise that a good screenshot means a working product.
+Dream-loop v2 turns *"make it look right"* into a repeatable, falsifiable engineering loop: lock the visual target, reproduce a clean baseline control, apply one attributable change per round, audit real output (pixels, motion, GPU, or playback), and keep only evidenced wins.
 
-Maintained by Kevin ([kvnloo](https://github.com/kvnloo)). Start with [SKILL.md](SKILL.md).
+Maintained by Kevin ([kvnloo](https://github.com/kvnloo)). Entry point: [SKILL.md](SKILL.md).
 
-## What v2 does
+## Supported workflows
 
-- **Owner gates:** explicit COPY versus INTENT, approved deviations, scoped preferences, exemplar approval, and a visible checkpoint after every batch. Technical preservation, brief compliance and owner acceptance are separate decisions.
-- **Calibrated critics:** structure before polish; fresh blind A/B judgments with swapped sides; owner-labelled anchors, ties and abstention. Scores and votes are evidence, never release permission.
-- **Max-zoom fidelity:** final-density native crops, source-texel coverage and delivered-image audits. Upscaling is not recovered detail. Authorized projection-painted textures must be baked onto real meshes, not substituted as a paint-over of the final render.
-- **Discovery tree:** append-only, parent-linked attempts—including rejects and rollbacks—with artifact hashes, uncertainty and costs. Legacy ledger readers still work. This is a history foundation, not a shipped replay-policy optimizer.
-- **Domain packs:** renderer/capture, runtime, performance and style contracts for different products; isolated component lanes, deterministic integration, protected regions and variant propagation.
-- **Bounded iteration:** a stable defect ledger blocks a third focused attempt after two failures until the owner chooses a new direction.
+[SKILL.md](SKILL.md) acts as the concise core router and points one level deep into specialized Domain Packs so agents load only the craft rules they need:
 
-## Owner review development tool
+| Workflow | Domain Pack | What it enforces |
+| --- | --- | --- |
+| **Video & Motion (`fframes`)** | [video-fframes.md](references/domains/video-fframes.md) | Reference `SHOTS.md`/`LOCKS.md`, deterministic `renderAt(t)` / virtual clock capture, `fframestudio` `inspect`/BT.709/FIFO checks, `-14 LUFS`, full end-to-end watch gate |
+| **Websites & UI** | [websites-ui.md](references/domains/websites-ui.md) | 3-target Round 0 gate, `.dream-loop/themes/` parallel branching, Plate-First hero architecture, easing/glass motion rules, optical blowout & nav contrast QA |
+| **Still Images & Mockups** | [still-images.md](references/domains/still-images.md) | Round 0 `>=3/255` look pass, spec-verified prompts, high-res blank-glass product mockups, gentle `x4`->`x2` gigapixel tiling, LOOK vs. CLEAR review |
+| **3D, Blender & Digital Twins** | [three-d-and-twins.md](references/domains/three-d-and-twins.md) | Rigged human & PBR floor, causal lookdev order, procedural Three.js sets, camera-edited `TARGET.json`, in-world telemetry, real hardware GPU receipts |
+| **Games & Key Art** | [games.md](references/domains/games.md) | Game structure before taste, in-page warps + `10 fps` glitch scans, capped-`dt` reveals, exhaustive difficulty solvers, clip flicker & swapped-order noise panels |
 
-The loopback HITL review app in `scripts/owner_rating.py` feeds the Blender meta-learning loop. See [owner-review portability and privacy rules](references/owner-review-port.md). Keep labels, conversation receipts, catalog manifests and renders in an external data directory, never in the source repository. Chat backfills preserve verbatim receipts and aspect scope; explicit owner UI decisions supersede them without granting automatic scene approval.
+## Quick install
 
-## Install
+Install the **entire repository** (`references/`, `templates/`, `scripts/`, and `SKILL.md` work together). Always store active working renders and rounds in your product's gitignored `.dream-loop/` folder, never inside this skill directory.
 
-Review the checkout before giving an agent access to its scripts. Install the **whole repository**, not just SKILL.md: references, templates and scripts are part of the contract. Use one active copy named `dream-loop` per agent scope. Do not overwrite an existing installation without reviewing and backing it up.
-
-The commands below are POSIX shell examples for Linux/macOS (or WSL). On Windows, clone/copy the complete directory into the equivalent skill directory. Python helpers are portable; host-specific capture/model tooling still needs a separate preflight.
-
-**Release availability:** this v2 change is prepared locally, not yet published. After it is merged, the default clone below installs v2. Before merge, use a reviewed local v2 checkout, or the feature branch only after its owner publishes it; do not assume remote `main` already contains v2. Check `version: 2.0.0` in SKILL.md.
-
-### Hermes Agent
-
-Choose the **active profile's** home, not another profile. In a shell for that profile, with `HERMES_HOME` explicitly set to its directory:
+### Universal Agent Skills CLI
 
 ```sh
-mkdir -p "${HERMES_HOME:?Set HERMES_HOME to the active profile first}/skills/creative"
-git clone https://github.com/kvnloo/dream-loop.git "$HERMES_HOME/skills/creative/dream-loop"
+npx skills add kvnloo/dream-loop
 ```
 
-Alternatively, link a reviewed local checkout into that location, or add it to `skills.external_dirs` using `hermes config set` while preserving existing entries. Follow the [Hermes skills documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/#external-skill-directories). Start a fresh session and load `/dream-loop`; ask `skill_view(name="dream-loop")` to verify the source path and version.
+### One-command script (symlinked for instant updates)
 
-**Name collision:** the official optional skill is also `dream-loop` / `creative/dream-loop`; `creative-dream-loop` is its documentation slug, not a separate namespace. Project/local copies can shadow external copies. Explicitly choose one; do not rely on scan order or install two competing policies. External directories are writable when filesystem permissions permit—they are not a sandbox.
-
-### Claude Code
-
-Install for your user:
+Clone once anywhere (for example `~/workspace/repos/dream-loop`), then link into Hermes Agent, Claude Code, Codex, or Cursor with [scripts/install.sh](scripts/install.sh):
 
 ```sh
-mkdir -p "$HOME/.claude/skills"
-git clone https://github.com/kvnloo/dream-loop.git "$HOME/.claude/skills/dream-loop"
+git clone https://github.com/kvnloo/dream-loop.git ~/workspace/repos/dream-loop
+cd ~/workspace/repos/dream-loop
+
+./scripts/install.sh --target hermes   # Links $HERMES_HOME/skills/creative/dream-loop
+./scripts/install.sh --target claude   # Links ~/.claude/skills/dream-loop
+./scripts/install.sh --target codex    # Links ~/.agents/skills/dream-loop
+./scripts/install.sh --target cursor   # Links ~/.cursor/skills/dream-loop
 ```
 
-Or clone into `.claude/skills/dream-loop` inside a product repository for project scope. Start Claude Code and invoke `/dream-loop`. See [Claude Code skills](https://code.claude.com/docs/en/skills). Read SKILL.md and resolve its helper paths relative to the skill directory, not the product working directory.
+Run `./scripts/install.sh --help` for `--mode copy`, `--dir <path>`, `--dry-run`, and `--force`.
 
-### Codex
+**Hermes Agent note (avoid ambiguous duplicates):** if you load another skills repository via `skills.external_dirs`, do not place a second `dream-loop` inside another `external_dirs` path (two copies in the same tier trigger an ambiguity refusal). Link this checkout into the profile's local directory (`$HERMES_HOME/skills/creative/dream-loop`) via `--target hermes`, which takes precedence cleanly over `external_dirs`. Verify with `skill_view(name="dream-loop")`.
 
-Install for your user:
+### Keeping it updated
+
+Because `install.sh` symlinks by default, fast-forwarding the clone updates every linked agent harness immediately:
 
 ```sh
-mkdir -p "$HOME/.agents/skills"
-git clone https://github.com/kvnloo/dream-loop.git "$HOME/.agents/skills/dream-loop"
+git -C ~/workspace/repos/dream-loop pull --ff-only origin main
 ```
 
-Or use `.agents/skills/dream-loop` inside a product repository. Codex supports symlinked skill folders too. Select it with `/skills` or `$dream-loop`; restart if it does not appear. See [Codex skills](https://developers.openai.com/codex/skills/).
+For unattended local checkouts, you can run a periodic `git pull --ff-only` timer (`launchd` / `systemd` / `cron`) against a clean `main` clone.
 
-The method is harness-independent. Translate Hermes tool names to your host's equivalents. The optional `ab_judge.py --execute` adapter specifically requires a working Hermes CLI; its default prepare-only output can be used to run fresh judges manually in another harness. Verify actual vision delivery and model availability; installation alone does not qualify either.
+## How the loop works
 
-## First run
+1. **Lock intent & concept targets:** Record hashes, viewport/camera/seed state, COPY vs. INTENT rules in [BRIEF](templates/BRIEF.md), and `>= 3` substantive look/theme targets before coding.
+2. **Baseline control & exemplar check:** Reproduce a no-change control (`< 1/255` diff) and establish form/material language before scaling out.
+3. **Gate structure & optics first:** Run `overlay.py`, `crop_gate.py` / `structure_gate.py`, and `blowout_gate.py` before judging polish; escalate to a new mechanism class after two stalled trials.
+4. **Swapped blind judging + null pair:** Compare candidate vs. parent in fresh read-only sessions in both A/B orders alongside a byte-identical parent-vs-parent null pair (`tie/tie`).
+5. **Dual-review & explicit `CURRENT`:** Verify full-resolution detail, video/audio playback, or real-device GPU/browser checks, record every accept and reject in the discovery ledger, and mark `CURRENT` explicitly.
 
-1. Supply the exact target, current artifact, authorized scope and capture/viewer path. Existing targets are not regenerated without permission.
-2. Resolve owner preferences into [BRIEF](templates/BRIEF.md), freeze inputs and reproduce a no-change baseline.
-3. Follow [the core procedure](SKILL.md), select a [domain pack](references/domain-packs.md), and use [helper contracts](references/scripts.md) for commands.
-4. Store working evidence in the **product's** gitignored `.dream-loop/`, not inside this installed skill. Preserve every attempt; CURRENT is explicit selection, not approval.
+## Repository layout
 
-## Pack layout
-
-| Location | Purpose |
+| Path | Purpose |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Default method and reference index |
-| [references/](references/) | Target/style, gates, critics, owner loop, fidelity, research, provenance, domains and evaluation |
-| [templates/](templates/) | Briefs, preferences, worker packets, judge prompts, selectors and ledger schemas |
-| [scripts/](scripts/) | Offline image helpers, schema/lint tests, discovery ledger, optional Fal and capture utilities |
-| [Compatibility index](references/compatibility.md) | Retained Classic/Pro/Plus, schemas, onboarding, capture and tiled mesh tools |
-| [Quackles case study](case-studies/quackles-2026-10.md) | Provenance and limits of one application, not a required template |
-| [RECONCILE.md](RECONCILE.md) | File-by-file accounting of fork-main capabilities and retired policies |
+| [SKILL.md](SKILL.md) | Core loop router, quick reference, and index |
+| [references/domains/](references/domains/) | Domain Packs for video/`fframes`, websites/UI, still images, 3D/twins, and games |
+| [references/](references/) | Target locking, gates, critics, multi-theme, fidelity, discovery tree, and field pitfalls |
+| [templates/](templates/) | Briefs, preferences, judge prompts, defect ledger, and JSON schemas |
+| [scripts/](scripts/) | Offline crop/structure/blowout gates, compare sheets, A/B judge runner, installer, and tests |
+| [docs/RECONCILE.md](docs/RECONCILE.md) | File-by-file v2 reconciliation and compatibility notes |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Evidence standards and fork PR rules |
 
-## Tests
+## Verification & tests
 
-Python 3.10+ and Node 18+ are required. From the checkout, create an isolated Python environment and install the test dependencies:
+Python 3.10+ (Pillow, NumPy, PyYAML, jsonschema) and Node 18+ are required:
+
+```sh
+uv run --with-requirements scripts/requirements-test.txt python scripts/run_tests.py
+```
+
+Or using a standard virtual environment:
 
 ```sh
 python -m venv .venv
@@ -96,20 +95,14 @@ node --test scripts/*.test.mjs
 python scripts/lint_skill.py
 ```
 
-The runner executes every `*.test.py` and `*.test.mjs` plus the skill/link/schema/syntax lint, preserving each exit status. `--receipt PATH.json` writes a new receipt and refuses to overwrite one. Tests use synthetic fixtures and local HTTP; no paid API calls or real visual-quality claims. Live rendering, model quality, target-family calibration, interaction and owner approval require separate evidence.
+All tests use offline synthetic fixtures and local HTTP only; they make no paid API calls and establish helper correctness rather than visual taste.
 
-## Compatibility
+## Credits & license
 
-V2 is the default; Classic, Pro and Plus are opt-in historical orchestration recipes, not policies to mix together. Existing script paths and ledger APIs remain available. Owner intent and permissions supersede literal-pixel demands, default spending, model-tier assumptions and score-only promotion. A five-round summary does not replace per-batch checkpoints. Legacy asset manifests, FPS receipts, budget brakes and compare/capture tooling remain useful; see [compatibility](references/compatibility.md) and [v2.0.0 changes](CHANGELOG.md).
+Built on [Anshu Chimala's original dream-loop](https://github.com/achimala/dream-loop) and maintained independently by [Kevin Rajan (`kvnloo`)](https://github.com/kvnloo) with Hermes Agent. The discovery ledger design draws inspiration from Tong Zheng et al., [**Dream-RSI: Recursive Self-Improvement through Evolving Worlds**](https://arxiv.org/abs/2609.14858).
 
-## Credits and license
-
-Dream-loop grew from [Anshu Chimala's original dream-loop](https://github.com/achimala/dream-loop). We retain its history, original copyright notice, optional historical recipes and illustration. Kevin (kvnloo), with Hermes Agent, developed the project-agnostic v2 method and reconciliation. This is an independently maintained project, currently hosted in that GitHub fork network; it does not imply upstream endorsement.
-
-The discovery-history design credits Tong Zheng et al., [**Dream-RSI: Recursive Self-Improvement through Evolving Worlds**](https://arxiv.org/abs/2609.14858), arXiv:2609.14858. This repository implements an event-sourced ledger inspired by that work, not the paper's complete system or reported results. The citation is not a license grant for paper code or datasets; none are vendored here.
-
-[MIT licensed](LICENSE). The original `Copyright (c) 2026 Anshu Chimala` notice and permission text are retained unchanged. Upstream is also MIT, compatible with this continued MIT distribution. Keep that notice in copies or substantial portions; check separate licenses for third-party assets and services.
+[MIT licensed](LICENSE) — the original `Copyright (c) 2026 Anshu Chimala` notice and permission text are preserved unchanged.
 
 ![Original Vesper scene](assets/vesper-preview.gif)
 
-[Original demo](https://dream-loop-demo.anshu.dev). This inherited illustration is **not** a v2 evaluation result. See [CONTRIBUTING.md](CONTRIBUTING.md) for evidence requirements.
+[Original demo](https://dream-loop-demo.anshu.dev) (inherited upstream illustration, not a v2 evaluation). See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and evidence standards.
