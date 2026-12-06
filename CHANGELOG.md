@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `references/replay-hardening-gates.md`: real-asset/PBR & human-realism floor, clipped-white blowout & full-frame QA checks, plate-first vs. in-world 3D twin architecture, per-round camera-edited `TARGET` + swapped blind panel with null control, and real-device GPU performance gating.
+- `references/multi-theme.md`: concept-first Round 0 gate (`>= 3` distinct visual concept targets) and isolated `.dream-loop/themes/` layout for `pick_one` vs. `iterate_parallel`.
+- `scripts/blowout_gate.py` and `scripts/blowout_gate.test.py`: offline clipped-white optical blowout checker (`R,G,B >= threshold`) with white-ignore mask support and `blowout_map.png` preview output.
+
+### Changed
+
+- `SKILL.md` and `references/scripts.md`: indexed the new references and `blowout_gate.py` contract, plus 5 field pitfalls covering DISTS bias vs. blind judges, per-frame repaint flicker, game structure gating, swapped-order fallback scoring, and LLM score noise floors with null pairs.
+- `references/tiled-mesh.md` and `references/pitfalls.md`: added gigapixel material & SR chain lessons and 11 post-Nov-17 field pitfalls (total 67).
+
 ## 2.0.0
 
 ### Changed
