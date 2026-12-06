@@ -5,6 +5,16 @@ Node 18+ for original Fal and compatible discovery-ledger tests. Helpers are off
 unless explicitly documented. Resolve skill paths independently from product cwd.
 Run `python scripts/run_tests.py` and `python scripts/lint_skill.py` at the skill root.
 
+The [compare_sheet.py](../scripts/compare_sheet.py) and `ab_judge.py` helpers require no live network calls when preparing sheets or packets.
+
+## Blowout gate
+`blowout_gate.py CAPTURE [--threshold 250] [--max-share 0.0005] [--mask ignore.png] [--out-dir OUT_DIR]`
+
+- Evaluates RGB pixels outside any white-ignore `--mask` (`>= 128` ignored) and counts clipped whites where `R >= threshold`, `G >= threshold`, and `B >= threshold` (default `250`).
+- Emits JSON on stdout (`ok`, `clipped_white_share`, `clipped_pixels`, `evaluated_pixels`, `threshold`, `max_share`, `mean_luma`, `p99_luma`, plus `preview` when `--out-dir` is given).
+- Exit `0` when `clipped_white_share <= max_share` (default `0.0005`, i.e. `0.05%`), exit `2` on blowout failure so the caller re-lights or caps albedo before handoff, and exit `1` on missing/invalid inputs or mask dimension mismatches.
+- When `--out-dir` is supplied, writes `blowout_map.png` highlighting clipped-white regions over a dimmed grayscale base.
+
 ## Tile splitter
 `tile_splitter.py TARGET CAPTURE NEW_DIR --semantic regions.json --cols 4 --rows 6 --padding 32`
 

@@ -36,6 +36,7 @@ Invoke through `terminal(command="...", workdir=<product workspace>)`, resolving
 python <skill>/scripts/overlay.py target.png capture.png rounds/r01/overlay
 python <skill>/scripts/crop_gate.py target.png capture.png rounds/r01/crop
 python <skill>/scripts/structure_gate.py target.png capture.png rounds/r01/structure --mask ui-mask.png
+python <skill>/scripts/blowout_gate.py capture.png --out-dir rounds/r01/blowout
 python <skill>/scripts/tile_splitter.py target.png capture.png tiles-r01 --semantic regions.json --cols 4 --rows 6 --padding 32
 python <skill>/scripts/aggregate_verdicts.py tiles-r01/manifest.json verdicts critic-r01.json
 python <skill>/scripts/compare_sheet.py compare-r01.png target.png parent.png candidate.png --labels TARGET PARENT CANDIDATE
@@ -62,8 +63,8 @@ Read [script contracts](references/scripts.md) before invoking new helpers. Run 
 - [Compatibility, legacy schemas and tools](references/compatibility.md) · [Classic](references/classic/README.md) · [Image onboarding](references/onboarding.md) · [Fal](references/fal.md) · [Tiled mesh maps](references/tiled-mesh.md)
 - [Target and style](references/target.md) · [Loop and gates](references/loop-and-gates.md) · [Critics](references/critics.md)
 - [Owner loop](references/owner-loop.md) · [Accepted screen to product code](references/accepted-screen-to-code.md) · [Component lanes](references/component-lanes.md) · [Research first](references/research-first.md)
-- [Variants and history](references/variants.md) · [Provenance and operations](references/provenance-and-ops.md) · [Evaluation](references/evals.md)
-- [Research synthesis](references/research-synthesis.md) · [Exemplar/preflight](references/exemplar-and-preflight.md) · [Domain packs](references/domain-packs.md) · [Quackles case study](case-studies/quackles-2026-10.md)
+- [Variants and history](references/variants.md) · [Multi-theme branching](references/multi-theme.md) · [Provenance and operations](references/provenance-and-ops.md) · [Evaluation](references/evals.md)
+- [Research synthesis](references/research-synthesis.md) · [Exemplar/preflight](references/exemplar-and-preflight.md) · [Domain packs](references/domain-packs.md) · [Quackles case study](case-studies/quackles-2026-10.md) · [Replay-hardening gates](references/replay-hardening-gates.md)
 - Compatibility: [hard gates / historical rubric](references/hard-gates.md), [structure-gate algorithm](references/structure-gate.md), [legacy Pro](references/pro-mode/workflow.md), [legacy Plus](references/plus-mode/workflow.md). Do not mix the legacy Pro and Plus orchestration recipes. V2 scope/owner rules supersede their acceptance shortcuts.
 
 ## Pitfalls
@@ -71,11 +72,16 @@ Read [script contracts](references/scripts.md) before invoking new helpers. Run 
 - Never hand-type domain facts (counts, widths, totals, directions, arrows) into a generation prompt for a product UI target. Build the prompt from the product's own model and checks, lint it for domain common sense before generating, and fact-check every image against that same spec before any taste scoring; a factual miss rejects the image. Why: StreetIQ's prompt dropped one sidewalk and three rounds of references inherited wrong totals, a wrong-way turn arrow and a nonsense 'fits' claim (fix: `app/scripts/ref-spec.mjs`, `docs/design/REFERENCE-ERRATA.md`).
 - Do not reward gate-number decreases after PASS, extrapolate beauty from geometry counts, or hide regressions behind majority preference.
 - Do not call upscaled detail native, inferred maps measured PBR, projection relightable reconstruction, or tests owner acceptance.
+- When targets are repaints of one arm's own frames (for example photogrammetry), DISTS favours that arm's geometry. In a look bake-off, report it next to blind judges and a motion gate, and never as the sole decider: a multi-arm photogrammetry bake-off had DISTS pick A 0.261 over B 0.279, while judges picked B 19/24 and B shimmered less.
+- Per-frame image-model repaints pass still gates but flicker: 6 consecutive repainted flight frames gave about 4x the flow-compensated temporal residual of the source. Score a generative layer on a clip before you call it live-capable.
 - Do not overwrite renders, share unowned global settings, drift from the approved fixture, or restart a failed worker before inspecting its saved artifacts.
+- For game key-art loops, judge game structure first (hex corners/edges, countable route lengths) and reject on it before taste. When one family lags a sibling the owner likes, pass the liked image as a labelled 'different game, quality bar only' input. Why: in a board-game loop the rail images read as abstract bars pasted on a map until the redesign made the mechanics part of the world and anchored on the liked hex image.
+- If side-by-side judges change their pick when the image order is swapped, also have them score each candidate on its own against the target and keep it only on a measured rise. Why: in the board-game look loop, side-by-side judges flipped with order on most rounds and could only detect large local changes, so the hero score stayed flat for six rounds.
+- Absolute-vs-target LLM scores are noisy: one session moved an untouched beat by 0.7 and the same judge scored the SAME image 0.9 apart, more than a 0.5 regression limit. Average at least 2 fresh sessions per side, run a parent-vs-parent null panel for the noise floor, and treat a live/stochastic clip beat as unscoreable unless it is captured deterministically. A local kit (one hex type) moves its worked crop by +0.4..+0.6 but rarely moves a 6-beat mean by +0.2 (one 6-beat game run), so pick whole-frame changes when the keep rule averages over beats.
 
 - Do not replace owner-disallowed methods with a differently named equivalent. A no-paint-over preference still permits research and real craft, not a silent image-finishing branch.
 
-- More field lessons (61, by date added): [pitfalls](references/pitfalls.md). Read the ones matching your domain before a round.
+- More field lessons (67, by date added): [pitfalls](references/pitfalls.md). Read the ones matching your domain before a round.
 ## Verification
 
 Before dispatch, audit the worker plan against the [handoff checklist](templates/worker-plan-checklist.md). Explicitly include owner-anchor calibration before using fresh rankers, final-density metrics plus delivered-crop audit, and representation permissions. Do not let a compressed plan silently omit these or convert absent evidence into factual deficiencies.

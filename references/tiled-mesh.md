@@ -41,8 +41,21 @@ If Comfy is down, still split/stitch with `tile_grid.py` and restore tiles via t
 
 Bake the 4k (or 16k) map onto the mesh (albedo + optional normal from high-frequency). Recapture the **same locked camera**. Fresh judge. The scene camera does not move because a fabric map changed.
 
+## Material texture at gigapixel scale
+
+To give a 2D image real material texture, have the image model re-render each region crop as a complete new image at its full output resolution (chest, belt, boots, and similar parts, each around 1k-1.2k px). Recurse, so each level is only about 3-4x the level above it. Merge the whole registered output, and take only very low frequencies from the parent (sigma at least 32 px at that level) to lock colour and shape. Never keep only a high-pass with a small sigma: that discards the middle frequencies, where linen weave, leather grain and knit live. Never fill the top levels with SR alone, because SR turns knit into smeared blobs at 1:1. Gate texture on energy in that middle band, not only on the top octave.
+
 ## Do not
 
 - Tile the Rally House hero vs target to “gain resolution.”
 - Replace `target.png` with a tiled generation.
 - Run this before shape (camera, aisle, window grid) is done.
+
+## Gigapixel still chains (SR + generative tiles)
+
+- Never chain an aggressive SR model on its own output (4x-UltraSharp 1254->2508->5016 turned knit into white crackle lines). Build the first big base with one x4 pass from the source, then use a gentle x2 model per level. Why: SR artifacts compound per pass.
+- Merge image-model tile edits as detail only: low frequencies from the base, high-pass from the aligned edit, confidence mask on blurred diff. Smooth the dense alignment flow heavily (sigma ~24 px at ~1k tiles) or use homography only. Why: a sigma-6 DIS flow bent generated weave into contour/swirl lines.
+- Fit a global per-channel tone LUT back to the source after every SR level. Why: RealESRGAN_x2plus added about +2.4 blue per pass (+6 by 20k); a global LUT fixes it without seams.
+- Generators move objects that straddle tile edges. Cut an object-centred patch (buckle, mask) and feather-paste it. Blurred-diff gates over-reject high-contrast metal, so judge those by flow p95 + structure gate + a native visual check, and log the exception.
+- Measure added detail with a top-octave test: RMS(crop - lanczos_up(lanczos_down(crop))) against the same number for the previous level Lanczos-upsampled. In practice 20k->32k added only ~1.2-2x the control (mostly edge refinement); say so.
+- Headless `chrome --screenshot --virtual-time-budget` leaves the OpenSeadragon main canvas blank while the navigator renders. Verify the viewer with `npx playwright screenshot --wait-for-timeout 10000 URL out.png`.
