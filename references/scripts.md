@@ -13,6 +13,18 @@ The [compare_sheet.py](../scripts/compare_sheet.py) and `ab_judge.py` helpers re
 - Links (default) or copies the complete skill checkout into `$HERMES_HOME/skills/creative/dream-loop`, `~/.claude/skills/dream-loop`, `~/.agents/skills/dream-loop`, `~/.cursor/skills/dream-loop`, or a custom `--dir`.
 - Refuses to overwrite an existing destination unless `--force` is passed.
 
+## Deterministic pre-filter gate (Tier-0, zero tokens)
+`prefilter_gate.py TARGET CANDIDATE [--parent PARENT] [--crop x0,y0,x1,y1] [--rounds-jsonl rounds.jsonl] [--gap-class CLASS] [--out receipt.json]`
+
+- Runs before any paid VLM critic call to block token waste on mechanical failures.
+- Checks five deterministic invariants:
+  1. Anti-sameness / tint-sweep against `--parent` (`mean |dRGB| < 3.0/255` → `SAMENESS_OR_TINT_SWEEP`).
+  2. Anti-primitive-slop surface craft floor vs `TARGET` across both full ROI and center hero ROI (`18%..85%`) via mid-band texture RMS (`sigma 1..6 px`) and Sobel edge-density ratios (`< 0.35` → `PRIMITIVE_SLOP_BELOW_TARGET_CRAFT`, mechanically enforcing `S3`).
+  3. Clipped-white blowout via `blowout_gate.py` (`> 0.05%` clipped pixels → `OPTICAL_BLOWOUT`).
+  4. Coarse `128x128` structure gradient correlation (`coarse_structure_corr`) and mean RGB distance for tracking structural alignment.
+  5. Two-strike mechanism stall check from `--rounds-jsonl` (`>= 2` consecutive non-wins in `--gap-class` → `TWO_STRIKE_STALL_ESCALATE_MECHANISM` with next rung on `GRADE -> MATERIAL_PBR -> FORM_SUBD -> REAL_ASSET_CAD_OR_HUNYUAN -> BLENDER_CYCLES_OR_PLATE`).
+- Exit `0` admits the candidate (`allow_paid_critic: true`), exit `2` rejects without calling a paid VLM critic, exit `1` on invalid inputs.
+
 ## Blowout gate
 `blowout_gate.py CAPTURE [--threshold 250] [--max-share 0.0005] [--mask ignore.png] [--out-dir OUT_DIR]`
 
