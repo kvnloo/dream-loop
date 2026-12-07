@@ -11,3 +11,12 @@
 {"ts": 1796590600, "cap": "godot.physics.jolt_4wheel_rocks", "domain": "godot", "outcome": "success"}
 {"ts": 1796590650, "cap": "godot.physics.jolt_4wheel_rocks", "domain": "godot", "outcome": "fail", "failure_type": "F5"}
 {"ts": 1796590700, "cap": "godot.physics.jolt_4wheel_rocks", "domain": "godot", "outcome": "success"}
+{"ts": 1796591000, "cap": "blender.material.substrate_opal", "domain": "blender", "skill_id": "blender.material.substrate_opal", "outcome": "success"}
+{"ts": 1796591100, "cap": "sim.pcg.spatial_exclusion", "domain": "sim", "skill_id": "sim.pcg.spatial_exclusion", "outcome": "success"}
+{"ts": 1796591150, "cap": "sim.pcg.spatial_exclusion", "domain": "sim", "skill_id": "sim.pcg.spatial_exclusion", "outcome": "success"}
+{"ts": 1796591200, "cap": "godot.vehicle.jolt_offroad", "domain": "godot", "skill_id": "godot.vehicle.jolt_offroad", "outcome": "success"}
+{"ts": 1796591250, "cap": "godot.vehicle.jolt_offroad", "domain": "godot", "skill_id": "godot.vehicle.jolt_offroad", "outcome": "success"}
+{"ts": 1796591300, "cap": "audio.dsp.electric_jungle_ambisonics", "domain": "audio", "skill_id": "audio.dsp.electric_jungle_ambisonics", "outcome": "success"}
+{"ts": 1796591350, "cap": "audio.dsp.electric_jungle_ambisonics", "domain": "audio", "skill_id": "audio.dsp.electric_jungle_ambisonics", "outcome": "success"}
+{"ts": 1796591400, "cap": "blender.etude.electric_dreams_full_demo", "domain": "blender", "skill_id": "blender.etude.electric_dreams_full_demo", "outcome": "success"}
+{"ts": 1796591450, "cap": "blender.etude.electric_dreams_full_demo", "domain": "blender", "skill_id": "blender.etude.electric_dreams_full_demo", "outcome": "success"}

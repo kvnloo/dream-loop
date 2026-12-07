@@ -1,0 +1,19 @@
+{
+  "seed": 202,
+  "duration_s": 3.2,
+  "sample_rate": 48000,
+  "rpm_curve": [
+    [0.0, 6800],
+    [1.0, 5000],
+    [2.0, 2600],
+    [3.2, 1100]
+  ],
+  "creek_window": [1.7, 2.85],
+  "slip_level": 0.48,
+  "ambisonic_jungle_gain": 0.36,
+  "rock_impacts": [
+    {"t": 0.55, "intensity": 0.78},
+    {"t": 1.25, "intensity": 0.88},
+    {"t": 2.95, "intensity": 0.65}
+  ]
+}

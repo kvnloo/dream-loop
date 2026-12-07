@@ -1,0 +1,10 @@
+{
+  "audio_duration_s": 2.0,
+  "mode": "keyframes",
+  "resolution_x": 160,
+  "resolution_y": 90,
+  "rockslide_bias": -0.45,
+  "samples": 6,
+  "seed": 202,
+  "tree_density": 0.85
+}

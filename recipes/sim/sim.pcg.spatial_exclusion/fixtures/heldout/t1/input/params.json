@@ -1,0 +1,12 @@
+{
+  "seed": 207,
+  "world_size_m": 1000.0,
+  "hero_core_m": 100.0,
+  "assembly_x": 6.0,
+  "assembly_z": -10.0,
+  "assembly_radius_m": 8.0,
+  "rockslide_bias": 0.75,
+  "tree_density": 0.7,
+  "cliff_density": 1.5,
+  "enable_fallen_trees": true
+}

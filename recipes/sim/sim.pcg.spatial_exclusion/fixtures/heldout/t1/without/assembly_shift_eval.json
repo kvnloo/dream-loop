@@ -1,0 +1,34 @@
+{
+  "base_assembly": {
+    "radius_m": 8.0,
+    "x": 6.0,
+    "z": -10.0
+  },
+  "creek_centroid_shift_m": 0.0,
+  "creek_centroid_x_base_m": -3.8588,
+  "creek_centroid_x_shifted_m": -3.8588,
+  "creek_zone_z_range_m": [
+    -28.0,
+    8.0
+  ],
+  "delta_x_m": 4.0,
+  "far_instance_count_base": 402,
+  "far_instance_count_shifted": 402,
+  "far_tile_sha_base": "b4a4e2d83774ae49393fbbdebd7790366a0ca0dab1ac60cc71ce67d9fe3ca73c",
+  "far_tile_sha_equal": false,
+  "far_tile_sha_shifted": "7db388acf137ba00ee8a20e2661e1a63c56a2c30f428dbc0329c74979eb2557f",
+  "local_added_count": 3,
+  "local_delta_instances": 0,
+  "local_moved_count": 19,
+  "local_radius_m": 48.0,
+  "local_removed_count": 2,
+  "min_vehicle_clearance_base_m": 5.1041,
+  "min_vehicle_clearance_shifted_m": 5.3654,
+  "schema": "vesl.pcg_shift_eval.v1",
+  "shifted_assembly": {
+    "radius_m": 8.0,
+    "x": 10.0,
+    "z": -10.0
+  },
+  "vehicle_centroid_shift_m": 0.0
+}

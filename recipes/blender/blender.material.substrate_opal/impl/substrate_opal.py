@@ -27,18 +27,21 @@ GODOT_OPAL_SHADER = r"""shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
 // UE 5.2 Electric Dreams Substrate Black Opal parity shader for Godot 4.7 (Forward+ / Metal)
-uniform vec3 matrix_color : source_color = vec3(0.018, 0.026, 0.048);
-uniform float flake_scale : hint_range(5.0, 120.0) = 32.0;
+uniform float opal_blend : hint_range(0.0, 1.0) = 1.0;
+uniform vec3 paint_color : source_color = vec3(0.028, 0.105, 0.132);
+uniform vec3 matrix_color : source_color = vec3(0.015, 0.022, 0.042);
+uniform float flake_scale : hint_range(5.0, 140.0) = 42.0;
 uniform float parallax_depth : hint_range(0.0, 0.08) = 0.024;
 uniform float ior_resin : hint_range(1.2, 1.8) = 1.48;
-uniform float coat_depth : hint_range(0.05, 2.0) = 0.35;
-uniform vec3 absorption_sigma = vec3(1.15, 0.72, 0.48);
+uniform float coat_depth : hint_range(0.05, 2.0) = 0.30;
+uniform vec3 absorption_sigma = vec3(0.88, 0.72, 0.52);
 uniform float dust_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float mud_streak_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float seed_offset = 42.0;
 
 varying vec3 v_obj_pos;
 varying vec3 v_obj_nrm;
+varying vec3 v_cam_obj;
 
 vec3 hash33(vec3 p) {
     p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -81,50 +84,51 @@ vec3 opal_spectrum(float phase) {
 void vertex() {
     v_obj_pos = VERTEX;
     v_obj_nrm = normalize(NORMAL);
+    v_cam_obj = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
 }
 
 void fragment() {
-    vec3 V = normalize(VIEW);
-    vec3 N = normalize(NORMAL);
-    vec3 V_obj = normalize((inverse(MODELVIEW_MATRIX) * vec4(V, 0.0)).xyz);
-    vec3 R_int = refract(-V_obj, v_obj_nrm, 1.0 / ior_resin);
+    vec3 V_obj = normalize(v_cam_obj - v_obj_pos);
+    vec3 R_int = refract(-V_obj, normalize(v_obj_nrm), 1.0 / ior_resin);
 
     vec3 fire_accum = vec3(0.0);
     for (int layer = 0; layer < 3; layer++) {
         float fl = float(layer);
-        float d_layer = parallax_depth * (0.25 + 0.55 * fl);
-        vec3 p_s = (v_obj_pos + R_int * d_layer) * flake_scale * (1.0 + 0.38 * fl);
+        float d_layer = parallax_depth * (0.18 + 0.48 * fl);
+        vec3 p_s = (v_obj_pos + R_int * d_layer) * flake_scale * (1.0 + 0.65 * fl);
         vec4 vcell = voronoi3d(p_s);
-        vec3 n_flake = normalize(mix(v_obj_nrm, normalize(vcell.yzw * 2.0 - 1.0), 0.72));
+        vec3 n_flake = normalize(mix(v_obj_nrm, normalize(vcell.yzw * 2.0 - 1.0), 0.78));
         float align = abs(dot(n_flake, V_obj));
-        float flash = pow(smoothstep(0.66, 0.95, align), 2.4);
-        float phase = fract(vcell.y + 1.45 * dot(n_flake, V_obj) + 0.27 * fl);
+        float flash = pow(smoothstep(0.42, 0.90, align), 1.85);
+        float phase = fract(vcell.y + 1.55 * dot(n_flake, V_obj) + 0.31 * fl);
         vec3 atten = exp(-absorption_sigma * (coat_depth + d_layer * 18.0));
-        fire_accum += opal_spectrum(phase) * flash * atten * (1.15 - 0.25 * fl);
+        fire_accum += opal_spectrum(phase) * flash * atten * (1.20 - 0.18 * fl);
     }
 
-    // Beer-Lambert clearcoat absorption over deep obsidian base
+    // Beer-Lambert clearcoat absorption over deep obsidian base, blendable with Rivian Forest Teal paint
     vec3 coat_trans = exp(-absorption_sigma * coat_depth);
-    vec3 opal_col = matrix_color * coat_trans + fire_accum * 0.95;
+    vec3 opal_col = matrix_color * coat_trans + fire_accum * 0.92;
+    vec3 base_col = mix(paint_color, opal_col, opal_blend);
 
-    // Slab 2: C1-continuous top-layer dust + lower directional mud streaks
+    // Slab 2: C1-continuous top-layer dust veil + diagonal lower brush-scrape mud streaks
     float n_dust = fract(sin(dot(v_obj_pos.xz * 7.3 + seed_offset, vec2(12.9898, 78.233))) * 43758.5453);
     float dust_wave = 0.5 + 0.5 * sin(v_obj_pos.x * 5.2 + sin(v_obj_pos.y * 6.4)) * cos(v_obj_pos.z * 4.8);
-    float dust_m = smoothstep(0.28, 0.82, mix(dust_wave, n_dust, 0.25) + 0.22 * max(v_obj_nrm.y, 0.0)) * dust_amount;
+    float dust_m = mix(0.14, 0.80, smoothstep(0.28, 0.82, mix(dust_wave, n_dust, 0.25) + 0.22 * max(v_obj_nrm.y, 0.0))) * dust_amount;
 
-    float streak_wave = 0.5 + 0.5 * sin(v_obj_pos.y * 38.0 + sin(v_obj_pos.x * 3.5) * 4.0);
-    float lower_band = 1.0 - smoothstep(-0.35, 0.15, v_obj_pos.y);
-    float mud_m = smoothstep(0.32, 0.78, streak_wave * lower_band * 1.35) * mud_streak_amount;
+    float diag_coord = v_obj_pos.y * 34.0 + v_obj_pos.z * 11.5;
+    float streak_wave = 0.5 + 0.5 * sin(diag_coord + sin(v_obj_pos.z * 4.2 + v_obj_pos.x * 3.1) * 3.2);
+    float lower_band = 1.0 - smoothstep(-0.35, 0.18, v_obj_pos.y);
+    float mud_m = smoothstep(0.30, 0.74, streak_wave * lower_band * 1.40) * mud_streak_amount;
 
     float weather = clamp(max(dust_m, mud_m), 0.0, 1.0);
-    vec3 dust_col = mix(vec3(0.34, 0.28, 0.21), vec3(0.24, 0.19, 0.14), mud_m);
+    vec3 dust_col = mix(vec3(0.22, 0.17, 0.12), vec3(0.13, 0.095, 0.062), mud_m);
 
-    ALBEDO = mix(opal_col, dust_col, weather);
-    METALLIC = mix(0.22, 0.0, weather);
-    ROUGHNESS = mix(0.14, 0.88, weather);
+    ALBEDO = mix(base_col, dust_col, weather);
+    METALLIC = mix(mix(0.62, 0.28, opal_blend), 0.0, weather);
+    ROUGHNESS = mix(mix(0.22, 0.12, opal_blend), 0.88, weather);
     CLEARCOAT = mix(1.0, 0.0, smoothstep(0.05, 0.72, weather));
-    CLEARCOAT_ROUGHNESS = mix(0.035, 0.55, weather);
-    SPECULAR = mix(0.65, 0.18, weather);
+    CLEARCOAT_ROUGHNESS = mix(0.032, 0.58, weather);
+    SPECULAR = mix(0.68, 0.16, weather);
 }
 """
 
@@ -253,14 +257,15 @@ def _build_opal_color_ramp(nodes, links, fac_sock, loc=(0, 0)):
     cr = _add_node(nodes, 'ShaderNodeValToRGB', loc, 'OpalSpectrum')
     ramp = cr.color_ramp
     ramp.interpolation = 'LINEAR'
-    # Reset to 7 ultra-saturated Black Opal jewel diffraction stops (zero muddy pastels)
+    # Reset to 7 ultra-saturated Black Opal jewel diffraction stops (matching UE 5.2 act2_opal_truck.jpg)
     stops = [
-        (0.00, (0.03, 0.14, 1.00, 1.0)),  # Deep electric sapphire
-        (0.20, (0.00, 0.92, 1.00, 1.0)),  # Electric cyan-aqua (signature Electric Dreams flash)
-        (0.38, (0.00, 0.88, 0.36, 1.0)),  # Deep emerald-viridian
-        (0.56, (0.78, 0.04, 1.00, 1.0)),  # Vivid amethyst-violet
-        (0.74, (1.00, 0.06, 0.44, 1.0)),  # Hot opal magenta-rose
-        (0.89, (1.00, 0.58, 0.02, 1.0)),  # Rare fiery gold-amber
+        (0.00, (0.04, 0.16, 1.00, 1.0)),  # Deep electric sapphire
+        (0.18, (0.00, 0.94, 1.00, 1.0)),  # Electric cyan-aqua
+        (0.34, (0.02, 0.90, 0.42, 1.0)),  # Deep emerald-viridian
+        (0.50, (0.82, 0.08, 1.00, 1.0)),  # Vivid amethyst-violet
+        (0.66, (1.00, 0.08, 0.48, 1.0)),  # Hot opal magenta-rose
+        (0.81, (1.00, 0.42, 0.02, 1.0)),  # Fiery copper-amber fire (key ref highlight!)
+        (0.91, (1.00, 0.76, 0.08, 1.0)),  # Warm opal gold glint
         (1.00, (0.04, 0.22, 1.00, 1.0)),  # Seamless wrap to cobalt
     ]
     while len(ramp.elements) > 2:
@@ -357,12 +362,12 @@ def _build_flake_stratum(nodes, links, obj_coord, refr_ray, geom_node, layer_idx
 
     mr = _add_node(nodes, 'ShaderNodeMapRange', (2160, y0 + 110))
     mr.interpolation_type = 'SMOOTHSTEP'
-    mr.inputs['From Min'].default_value = 0.34
-    mr.inputs['From Max'].default_value = 0.88
+    mr.inputs['From Min'].default_value = 0.28
+    mr.inputs['From Max'].default_value = 0.84
     mr.inputs['To Min'].default_value = 0.0
     mr.inputs['To Max'].default_value = 1.0
     links.new(vabs.outputs['Value'], mr.inputs['Value'])
-    flash_raw = _math(nodes, links, 'POWER', mr.outputs['Result'], 1.70, clamp=True, loc=(2340, y0 + 110))
+    flash_raw = _math(nodes, links, 'POWER', mr.outputs['Result'], 1.55, clamp=True, loc=(2340, y0 + 110))
     flash_pow = _math(nodes, links, 'MULTIPLY', flash_raw.outputs['Value'], edge_mr.outputs['Result'], clamp=True, loc=(2500, y0 + 60))
 
     # Separate cell hash for phase offset -> view-angle hue shift (true iridescence!)
@@ -396,14 +401,15 @@ def build_substrate_opal_material(name='Substrate_Black_Opal', params=None):
     p = dict(
         seed=42,
         opal_mode='opal_dust',
-        flake_scale=48.0,
+        opal_blend=1.0,
+        flake_scale=52.0,
         parallax_depth=0.022,
         coat_depth=0.28,
         coat_roughness=0.028,
         dust_amount=0.52,
         mud_streak_amount=0.82,
         beltline_z=-0.06,
-        paint_base_rgb=(0.028, 0.105, 0.132),
+        paint_base_rgb=(0.024, 0.102, 0.124),
         absorption_sigma=(0.76, 0.72, 0.56),
     )
     if params:
@@ -501,24 +507,42 @@ def build_substrate_opal_material(name='Substrate_Black_Opal', params=None):
 
     # Blend Obsidian Matrix and Lit Crystal Shards by directional flash factor
     opal_mix = _add_node(nodes, 'ShaderNodeMixShader', (3960, 120), 'Slab01_OpalMix')
-    fl_clamp = _math(nodes, links, 'MULTIPLY', fl_max.outputs['Value'], 0.92, clamp=True, loc=(3760, 180))
+    fl_clamp = _math(nodes, links, 'MULTIPLY', fl_max.outputs['Value'], 0.94, clamp=True, loc=(3760, 180))
     links.new(fl_clamp.outputs['Value'], opal_mix.inputs['Fac'])
     links.new(matrix_bsdf.outputs['BSDF'], opal_mix.inputs[1])
     links.new(flake_bsdf.outputs['BSDF'], opal_mix.inputs[2])
 
+    # Optional animated Paint -> Opal live transition mix (used in full demo Act 2!)
+    opal_blend = float(p.get('opal_blend', 1.0))
+    if opal_blend < 0.999:
+        paint_bsdf = _add_node(nodes, 'ShaderNodeBsdfPrincipled', (3960, 420), 'RivianTealPaintBlend')
+        paint_bsdf.inputs['Base Color'].default_value = (*p['paint_base_rgb'], 1.0)
+        paint_bsdf.inputs['Metallic'].default_value = 0.65
+        paint_bsdf.inputs['Roughness'].default_value = 0.24
+        paint_bsdf.inputs['Coat Weight'].default_value = 1.0
+        paint_bsdf.inputs['Coat IOR'].default_value = 1.52
+        paint_bsdf.inputs['Coat Roughness'].default_value = float(p['coat_roughness'])
+        base_surface = _add_node(nodes, 'ShaderNodeMixShader', (4110, 180), 'PaintToOpalMix')
+        base_surface.inputs['Fac'].default_value = max(0.0, min(1.0, opal_blend))
+        links.new(paint_bsdf.outputs['BSDF'], base_surface.inputs[1])
+        links.new(opal_mix.outputs['Shader'], base_surface.inputs[2])
+        opal_surface_sock = base_surface.outputs['Shader']
+    else:
+        opal_surface_sock = opal_mix.outputs['Shader']
+
     dust_amt = float(p['dust_amount']) if mode == 'opal_dust' else 0.0
     mud_amt = float(p['mud_streak_amount']) if mode == 'opal_dust' else 0.0
     if dust_amt <= 1e-4 and mud_amt <= 1e-4:
-        links.new(opal_mix.outputs['Shader'], out.inputs['Surface'])
+        links.new(opal_surface_sock, out.inputs['Surface'])
         return mat
 
-    # --- Slab 2: Physical Powdery Dust + Anisotropic Off-Road Mud Streaks ON TOP of Clearcoat ---
+    # --- Slab 2: Physical Powdery Dust + Diagonal Off-Road Brush-Scrape Mud Streaks ON TOP of Clearcoat ---
     sep_xyz = _add_node(nodes, 'ShaderNodeSeparateXYZ', (2800, -760))
     links.new(tex.outputs['Object'], sep_xyz.inputs['Vector'])
     sep_nrm = _add_node(nodes, 'ShaderNodeSeparateXYZ', (2800, -940))
     links.new(geom.outputs['Normal'], sep_nrm.inputs['Vector'])
 
-    # 2a. Localized wispy atmospheric dust clouds (clean zones stay razor-sharp mirror black opal!)
+    # 2a. Atmospheric dust veil floor + localized organic dust clouds (always softly diffuses specular!)
     dust_noise = _add_node(nodes, 'ShaderNodeTexNoise', (2980, -640), 'DustPatchFBM')
     dust_noise.noise_dimensions = '4D'
     dust_noise.inputs['W'].default_value = float(seed := int(p['seed'])) * 0.19
@@ -531,22 +555,25 @@ def build_substrate_opal_material(name='Substrate_Black_Opal', params=None):
     dust_raw = _math(nodes, links, 'ADD', dust_noise.outputs['Fac'], up_bias.outputs['Value'], loc=(3200, -660))
     dust_mr = _add_node(nodes, 'ShaderNodeMapRange', (3380, -660))
     dust_mr.interpolation_type = 'SMOOTHSTEP'
-    dust_mr.inputs['From Min'].default_value = 0.44
-    dust_mr.inputs['From Max'].default_value = 0.86
-    dust_mr.inputs['To Min'].default_value = 0.04 * min(1.0, dust_amt)
-    dust_mr.inputs['To Max'].default_value = 0.78 * min(1.0, dust_amt)
+    dust_mr.inputs['From Min'].default_value = 0.42
+    dust_mr.inputs['From Max'].default_value = 0.84
+    dust_mr.inputs['To Min'].default_value = 0.15 * min(1.0, dust_amt)
+    dust_mr.inputs['To Max'].default_value = 0.80 * min(1.0, dust_amt)
     links.new(dust_raw.outputs['Value'], dust_mr.inputs['Value'])
 
-    # 2b. Crisp directional brush-scrape & dried mud streaks on lower body (matching ref frame 07!)
-    streak_scale = _vmath(nodes, links, 'MULTIPLY', tex.outputs['Object'], (1.2, 1.2, 26.0), loc=(2980, -1120))
+    # 2b. Crisp DIAGONAL brush-scrape & dried mud streaks on lower door/fender (matching act2_opal_truck.jpg!)
+    diag_rot = _add_node(nodes, 'ShaderNodeMapping', (2800, -1160), 'DiagonalScrapeMap')
+    diag_rot.inputs['Rotation'].default_value = (0.0, 0.36, 0.0)
+    diag_rot.inputs['Scale'].default_value = (1.1, 1.1, 28.0)
+    links.new(tex.outputs['Object'], diag_rot.inputs['Vector'])
     streak_noise = _add_node(nodes, 'ShaderNodeTexNoise', (3160, -1120), 'MudBrushStreaks')
     streak_noise.noise_dimensions = '4D'
     streak_noise.inputs['W'].default_value = float(seed) * 0.61 + 2.3
-    streak_noise.inputs['Scale'].default_value = 3.4
+    streak_noise.inputs['Scale'].default_value = 3.8
     streak_noise.inputs['Detail'].default_value = 11.0
-    streak_noise.inputs['Roughness'].default_value = 0.74
-    streak_noise.inputs['Distortion'].default_value = 0.95
-    links.new(streak_scale.outputs['Vector'], streak_noise.inputs['Vector'])
+    streak_noise.inputs['Roughness'].default_value = 0.76
+    streak_noise.inputs['Distortion'].default_value = 1.15
+    links.new(diag_rot.outputs['Vector'], streak_noise.inputs['Vector'])
 
     # Height band concentrated along lower 40% rocker/beltline with feathered edge
     belt_z = float(p['beltline_z'])
@@ -603,7 +630,7 @@ def build_substrate_opal_material(name='Substrate_Black_Opal', params=None):
     # Final Substrate-style BSDF layering: Dust sits physically ON TOP of Clearcoat + Black Opal!
     final_mix = _add_node(nodes, 'ShaderNodeMixShader', (4240, -120), 'Substrate_TopLayerMix')
     links.new(weather_fac.outputs['Value'], final_mix.inputs['Fac'])
-    links.new(opal_mix.outputs['Shader'], final_mix.inputs[1])
+    links.new(opal_surface_sock, final_mix.inputs[1])
     links.new(dust_bsdf.outputs['BSDF'], final_mix.inputs[2])
     links.new(final_mix.outputs['Shader'], out.inputs['Surface'])
     return mat
@@ -633,6 +660,8 @@ def _configure_cycles(scene, res_x, res_y, samples, seed, force_cpu=False):
     if cpu_det:
         scene.cycles.device = 'CPU'
         scene.cycles.use_denoising = False
+        scene.cycles.use_animated_seed = False
+        scene.render.dither_intensity = 0.0
         scene.render.threads_mode = 'FIXED'
         scene.render.threads = 1
     else:

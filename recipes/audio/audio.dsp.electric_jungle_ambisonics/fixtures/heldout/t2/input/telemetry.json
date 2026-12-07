@@ -1,0 +1,5812 @@
+{
+  "schema": "godot.vehicle.jolt_offroad.telemetry.v1",
+  "hz": 60,
+  "frames": [
+    {
+      "t": 0.0,
+      "speed_ms": 5.614,
+      "slip": 0.28,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1594.4,
+          "slip": 0.266,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1605.6,
+          "slip": 0.2856,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1596.8,
+          "slip": 0.3024,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1603.2,
+          "slip": 0.294,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.01667,
+      "speed_ms": 5.86,
+      "slip": 0.2888,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1664.17,
+          "slip": 0.2744,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1675.86,
+          "slip": 0.2946,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1666.67,
+          "slip": 0.3119,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1673.35,
+          "slip": 0.3032,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.03333,
+      "speed_ms": 6.105,
+      "slip": 0.2976,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1733.9,
+          "slip": 0.2827,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1746.08,
+          "slip": 0.3036,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1736.51,
+          "slip": 0.3214,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1743.47,
+          "slip": 0.3125,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.05,
+      "speed_ms": 6.351,
+      "slip": 0.3063,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1803.67,
+          "slip": 0.291,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1816.34,
+          "slip": 0.3124,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1806.38,
+          "slip": 0.3308,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1813.62,
+          "slip": 0.3216,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.06667,
+      "speed_ms": 6.597,
+      "slip": 0.3151,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1873.43,
+          "slip": 0.2993,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1886.59,
+          "slip": 0.3214,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1876.25,
+          "slip": 0.3403,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1883.77,
+          "slip": 0.3309,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.08333,
+      "speed_ms": 6.842,
+      "slip": 0.3237,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 1943.16,
+          "slip": 0.3075,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 1956.81,
+          "slip": 0.3302,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 1946.09,
+          "slip": 0.3496,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 1953.89,
+          "slip": 0.3399,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.1,
+      "speed_ms": 7.088,
+      "slip": 0.3323,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2012.93,
+          "slip": 0.3157,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2027.07,
+          "slip": 0.3389,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2015.96,
+          "slip": 0.3589,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2024.04,
+          "slip": 0.3489,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.11667,
+      "speed_ms": 7.333,
+      "slip": 0.3408,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2082.7,
+          "slip": 0.3238,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2097.33,
+          "slip": 0.3476,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2085.83,
+          "slip": 0.3681,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2094.19,
+          "slip": 0.3578,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.13333,
+      "speed_ms": 7.579,
+      "slip": 0.3492,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2152.43,
+          "slip": 0.3317,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2167.55,
+          "slip": 0.3562,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2155.67,
+          "slip": 0.3771,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2164.31,
+          "slip": 0.3667,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.15,
+      "speed_ms": 7.825,
+      "slip": 0.3575,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2222.2,
+          "slip": 0.3396,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2237.81,
+          "slip": 0.3646,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2225.54,
+          "slip": 0.3861,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2234.46,
+          "slip": 0.3754,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.16667,
+      "speed_ms": 8.07,
+      "slip": 0.3657,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2291.96,
+          "slip": 0.3474,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2308.06,
+          "slip": 0.373,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2295.41,
+          "slip": 0.395,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2304.61,
+          "slip": 0.384,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.18333,
+      "speed_ms": 8.316,
+      "slip": 0.3737,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2361.69,
+          "slip": 0.355,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2378.28,
+          "slip": 0.3812,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2365.25,
+          "slip": 0.4036,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2374.73,
+          "slip": 0.3924,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.2,
+      "speed_ms": 8.561,
+      "slip": 0.3816,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2431.46,
+          "slip": 0.3625,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2448.54,
+          "slip": 0.3892,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2435.12,
+          "slip": 0.4121,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2444.88,
+          "slip": 0.4007,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.21667,
+      "speed_ms": 8.807,
+      "slip": 0.3893,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2501.23,
+          "slip": 0.3698,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2518.8,
+          "slip": 0.3971,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2504.99,
+          "slip": 0.4204,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2515.03,
+          "slip": 0.4088,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.23333,
+      "speed_ms": 9.053,
+      "slip": 0.3969,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2570.96,
+          "slip": 0.3771,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2589.02,
+          "slip": 0.4048,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2574.83,
+          "slip": 0.4287,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2585.15,
+          "slip": 0.4167,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.25,
+      "speed_ms": 9.298,
+      "slip": 0.4042,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2640.73,
+          "slip": 0.384,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2659.28,
+          "slip": 0.4123,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2644.7,
+          "slip": 0.4365,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2655.3,
+          "slip": 0.4244,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.26667,
+      "speed_ms": 9.544,
+      "slip": 0.4114,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2710.49,
+          "slip": 0.3908,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2729.53,
+          "slip": 0.4196,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2714.57,
+          "slip": 0.4443,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2725.45,
+          "slip": 0.432,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.28333,
+      "speed_ms": 9.789,
+      "slip": 0.4183,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2780.22,
+          "slip": 0.3974,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2799.75,
+          "slip": 0.4267,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2784.41,
+          "slip": 0.4518,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2795.57,
+          "slip": 0.4392,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.3,
+      "speed_ms": 10.035,
+      "slip": 0.4251,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2849.99,
+          "slip": 0.4038,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2870.01,
+          "slip": 0.4336,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2854.28,
+          "slip": 0.4591,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2865.72,
+          "slip": 0.4464,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.31667,
+      "speed_ms": 10.281,
+      "slip": 0.4316,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2919.76,
+          "slip": 0.41,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 2940.27,
+          "slip": 0.4402,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2924.15,
+          "slip": 0.4661,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 2935.87,
+          "slip": 0.4532,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.33333,
+      "speed_ms": 10.526,
+      "slip": 0.4378,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2989.49,
+          "slip": 0.4159,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3010.49,
+          "slip": 0.4466,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 2993.99,
+          "slip": 0.4728,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3005.99,
+          "slip": 0.4597,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.35,
+      "speed_ms": 10.772,
+      "slip": 0.4438,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3059.26,
+          "slip": 0.4216,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3080.75,
+          "slip": 0.4527,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3063.86,
+          "slip": 0.4793,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3076.14,
+          "slip": 0.466,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.36667,
+      "speed_ms": 11.018,
+      "slip": 0.4496,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3129.02,
+          "slip": 0.4271,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3151.0,
+          "slip": 0.4586,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3133.73,
+          "slip": 0.4856,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3146.29,
+          "slip": 0.4721,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.38333,
+      "speed_ms": 11.263,
+      "slip": 0.455,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3198.75,
+          "slip": 0.4322,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3221.22,
+          "slip": 0.4641,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3203.57,
+          "slip": 0.4914,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3216.41,
+          "slip": 0.4778,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.4,
+      "speed_ms": 11.509,
+      "slip": 0.4602,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3268.52,
+          "slip": 0.4372,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3291.48,
+          "slip": 0.4694,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3273.44,
+          "slip": 0.497,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3286.56,
+          "slip": 0.4832,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.41667,
+      "speed_ms": 11.754,
+      "slip": 0.4651,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3338.29,
+          "slip": 0.4418,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3361.74,
+          "slip": 0.4744,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3343.31,
+          "slip": 0.5023,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3356.71,
+          "slip": 0.4884,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.43333,
+      "speed_ms": 12.0,
+      "slip": 0.4697,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3408.02,
+          "slip": 0.4462,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3431.96,
+          "slip": 0.4791,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3413.15,
+          "slip": 0.5073,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3426.83,
+          "slip": 0.4932,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.45,
+      "speed_ms": 12.246,
+      "slip": 0.474,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3477.79,
+          "slip": 0.4503,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3502.22,
+          "slip": 0.4835,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3483.02,
+          "slip": 0.5119,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3496.98,
+          "slip": 0.4977,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.46667,
+      "speed_ms": 12.491,
+      "slip": 0.478,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3547.55,
+          "slip": 0.4541,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3572.47,
+          "slip": 0.4876,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3552.89,
+          "slip": 0.5162,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3567.13,
+          "slip": 0.5019,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.48333,
+      "speed_ms": 12.737,
+      "slip": 0.4817,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3617.28,
+          "slip": 0.4576,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3642.69,
+          "slip": 0.4913,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3622.73,
+          "slip": 0.5202,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3637.25,
+          "slip": 0.5058,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.5,
+      "speed_ms": 12.982,
+      "slip": 0.485,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3687.05,
+          "slip": 0.4607,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3712.95,
+          "slip": 0.4947,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3692.6,
+          "slip": 0.5238,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3707.4,
+          "slip": 0.5092,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.51667,
+      "speed_ms": 13.228,
+      "slip": 0.4881,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3756.82,
+          "slip": 0.4637,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3783.21,
+          "slip": 0.4979,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3762.47,
+          "slip": 0.5271,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3777.55,
+          "slip": 0.5125,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.53333,
+      "speed_ms": 13.474,
+      "slip": 0.4908,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3826.55,
+          "slip": 0.4663,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3853.43,
+          "slip": 0.5006,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3832.31,
+          "slip": 0.5301,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3847.67,
+          "slip": 0.5153,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.55,
+      "speed_ms": 13.719,
+      "slip": 0.4931,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3896.32,
+          "slip": 0.4684,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3923.69,
+          "slip": 0.503,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3902.18,
+          "slip": 0.5325,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3917.82,
+          "slip": 0.5178,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.56667,
+      "speed_ms": 13.965,
+      "slip": 0.4951,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3966.08,
+          "slip": 0.4703,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3993.94,
+          "slip": 0.505,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3972.05,
+          "slip": 0.5347,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3987.97,
+          "slip": 0.5199,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.58333,
+      "speed_ms": 14.21,
+      "slip": 0.4968,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4035.81,
+          "slip": 0.472,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4064.16,
+          "slip": 0.5067,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4041.89,
+          "slip": 0.5365,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4058.09,
+          "slip": 0.5216,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.6,
+      "speed_ms": 14.456,
+      "slip": 0.4981,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4105.58,
+          "slip": 0.4732,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4134.42,
+          "slip": 0.5081,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4111.76,
+          "slip": 0.5379,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4128.24,
+          "slip": 0.523,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.61667,
+      "speed_ms": 14.702,
+      "slip": 0.4991,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4175.35,
+          "slip": 0.4741,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4204.68,
+          "slip": 0.5091,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4181.63,
+          "slip": 0.539,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4198.39,
+          "slip": 0.5241,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.63333,
+      "speed_ms": 14.947,
+      "slip": 0.4997,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4245.08,
+          "slip": 0.4747,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4274.9,
+          "slip": 0.5097,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4251.47,
+          "slip": 0.5397,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4268.51,
+          "slip": 0.5247,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.65,
+      "speed_ms": 15.193,
+      "slip": 0.5,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4314.85,
+          "slip": 0.475,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4345.16,
+          "slip": 0.51,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4321.34,
+          "slip": 0.54,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4338.66,
+          "slip": 0.525,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.66667,
+      "speed_ms": 15.439,
+      "slip": 0.4999,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4384.61,
+          "slip": 0.4749,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4415.41,
+          "slip": 0.5099,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4391.21,
+          "slip": 0.5399,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4408.81,
+          "slip": 0.5249,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.68333,
+      "speed_ms": 15.684,
+      "slip": 0.4995,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4454.34,
+          "slip": 0.4745,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4485.63,
+          "slip": 0.5095,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4461.05,
+          "slip": 0.5395,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4478.93,
+          "slip": 0.5245,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.7,
+      "speed_ms": 15.93,
+      "slip": 0.4987,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4524.11,
+          "slip": 0.4738,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4555.89,
+          "slip": 0.5087,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4530.92,
+          "slip": 0.5386,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4549.08,
+          "slip": 0.5236,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.71667,
+      "speed_ms": 16.175,
+      "slip": 0.4976,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4593.88,
+          "slip": 0.4727,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4626.15,
+          "slip": 0.5076,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4600.79,
+          "slip": 0.5374,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4619.23,
+          "slip": 0.5225,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.73333,
+      "speed_ms": 16.421,
+      "slip": 0.4961,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4663.61,
+          "slip": 0.4713,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4696.37,
+          "slip": 0.506,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4670.63,
+          "slip": 0.5358,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4689.35,
+          "slip": 0.5209,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.75,
+      "speed_ms": 16.667,
+      "slip": 0.4942,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4733.38,
+          "slip": 0.4695,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4766.62,
+          "slip": 0.5041,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4740.5,
+          "slip": 0.5337,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4759.5,
+          "slip": 0.5189,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.76667,
+      "speed_ms": 16.912,
+      "slip": 0.4921,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4803.14,
+          "slip": 0.4675,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4836.88,
+          "slip": 0.5019,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4810.37,
+          "slip": 0.5315,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4829.65,
+          "slip": 0.5167,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.78333,
+      "speed_ms": 17.158,
+      "slip": 0.4896,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4872.87,
+          "slip": 0.4651,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4907.1,
+          "slip": 0.4994,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4880.21,
+          "slip": 0.5288,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4899.77,
+          "slip": 0.5141,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.8,
+      "speed_ms": 17.404,
+      "slip": 0.4867,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4942.64,
+          "slip": 0.4624,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4977.36,
+          "slip": 0.4964,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4950.08,
+          "slip": 0.5256,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4969.92,
+          "slip": 0.511,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.81667,
+      "speed_ms": 17.649,
+      "slip": 0.4835,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5012.41,
+          "slip": 0.4593,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5047.62,
+          "slip": 0.4932,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5019.95,
+          "slip": 0.5222,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5040.07,
+          "slip": 0.5077,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.83333,
+      "speed_ms": 17.895,
+      "slip": 0.48,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5082.14,
+          "slip": 0.456,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5117.84,
+          "slip": 0.4896,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5089.79,
+          "slip": 0.5184,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5110.19,
+          "slip": 0.504,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.85,
+      "speed_ms": 18.14,
+      "slip": 0.4762,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5151.91,
+          "slip": 0.4524,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5188.1,
+          "slip": 0.4857,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5159.66,
+          "slip": 0.5143,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5180.34,
+          "slip": 0.5,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.86667,
+      "speed_ms": 18.386,
+      "slip": 0.4721,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5221.67,
+          "slip": 0.4485,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5258.35,
+          "slip": 0.4815,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5229.53,
+          "slip": 0.5099,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5250.49,
+          "slip": 0.4957,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.88333,
+      "speed_ms": 18.632,
+      "slip": 0.4676,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5291.4,
+          "slip": 0.4442,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5328.57,
+          "slip": 0.477,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5299.37,
+          "slip": 0.505,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5320.61,
+          "slip": 0.491,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.9,
+      "speed_ms": 18.877,
+      "slip": 0.4629,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5361.17,
+          "slip": 0.4398,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5398.83,
+          "slip": 0.4722,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5369.24,
+          "slip": 0.4999,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5390.76,
+          "slip": 0.486,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.91667,
+      "speed_ms": 19.123,
+      "slip": 0.4579,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5430.94,
+          "slip": 0.435,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5469.09,
+          "slip": 0.4671,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5439.11,
+          "slip": 0.4945,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5460.91,
+          "slip": 0.4808,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.93333,
+      "speed_ms": 19.368,
+      "slip": 0.4526,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5500.67,
+          "slip": 0.43,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5539.31,
+          "slip": 0.4617,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5508.95,
+          "slip": 0.4888,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5531.03,
+          "slip": 0.4752,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.95,
+      "speed_ms": 19.614,
+      "slip": 0.447,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5570.44,
+          "slip": 0.4246,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5609.57,
+          "slip": 0.4559,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5578.82,
+          "slip": 0.4828,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5601.18,
+          "slip": 0.4694,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.96667,
+      "speed_ms": 19.86,
+      "slip": 0.4411,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5640.2,
+          "slip": 0.419,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5679.82,
+          "slip": 0.4499,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5648.69,
+          "slip": 0.4764,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5671.33,
+          "slip": 0.4632,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 0.98333,
+      "speed_ms": 20.105,
+      "slip": 0.435,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5709.93,
+          "slip": 0.4133,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5750.04,
+          "slip": 0.4437,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5718.53,
+          "slip": 0.4698,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5741.45,
+          "slip": 0.4567,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 1.0,
+      "speed_ms": 20.351,
+      "slip": 0.4286,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5779.7,
+          "slip": 0.4072,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5820.3,
+          "slip": 0.4372,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5788.4,
+          "slip": 0.4629,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5811.6,
+          "slip": 0.45,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 1.01667,
+      "speed_ms": 20.164,
+      "slip": 0.422,
+      "submersion": 0.1222,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5726.54,
+          "slip": 0.4009,
+          "submersion": 0.1222
+        },
+        {
+          "id": "FR",
+          "rpm": 5766.77,
+          "slip": 0.4304,
+          "submersion": 0.1222
+        },
+        {
+          "id": "RL",
+          "rpm": 5735.16,
+          "slip": 0.4558,
+          "submersion": 0.1124
+        },
+        {
+          "id": "RR",
+          "rpm": 5758.15,
+          "slip": 0.4431,
+          "submersion": 0.1124
+        }
+      ]
+    },
+    {
+      "t": 1.03333,
+      "speed_ms": 19.977,
+      "slip": 0.4152,
+      "submersion": 0.2444,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5673.42,
+          "slip": 0.3944,
+          "submersion": 0.2444
+        },
+        {
+          "id": "FR",
+          "rpm": 5713.27,
+          "slip": 0.4235,
+          "submersion": 0.2444
+        },
+        {
+          "id": "RL",
+          "rpm": 5681.96,
+          "slip": 0.4484,
+          "submersion": 0.2248
+        },
+        {
+          "id": "RR",
+          "rpm": 5704.73,
+          "slip": 0.436,
+          "submersion": 0.2248
+        }
+      ]
+    },
+    {
+      "t": 1.05,
+      "speed_ms": 19.789,
+      "slip": 0.4081,
+      "submersion": 0.3667,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5620.26,
+          "slip": 0.3877,
+          "submersion": 0.3667
+        },
+        {
+          "id": "FR",
+          "rpm": 5659.74,
+          "slip": 0.4163,
+          "submersion": 0.3667
+        },
+        {
+          "id": "RL",
+          "rpm": 5628.72,
+          "slip": 0.4407,
+          "submersion": 0.3374
+        },
+        {
+          "id": "RR",
+          "rpm": 5651.28,
+          "slip": 0.4285,
+          "submersion": 0.3374
+        }
+      ]
+    },
+    {
+      "t": 1.06667,
+      "speed_ms": 19.602,
+      "slip": 0.4009,
+      "submersion": 0.4889,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5567.1,
+          "slip": 0.3809,
+          "submersion": 0.4889
+        },
+        {
+          "id": "FR",
+          "rpm": 5606.21,
+          "slip": 0.4089,
+          "submersion": 0.4889
+        },
+        {
+          "id": "RL",
+          "rpm": 5575.48,
+          "slip": 0.433,
+          "submersion": 0.4498
+        },
+        {
+          "id": "RR",
+          "rpm": 5597.83,
+          "slip": 0.4209,
+          "submersion": 0.4498
+        }
+      ]
+    },
+    {
+      "t": 1.08333,
+      "speed_ms": 19.415,
+      "slip": 0.3934,
+      "submersion": 0.6111,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5513.98,
+          "slip": 0.3737,
+          "submersion": 0.6111
+        },
+        {
+          "id": "FR",
+          "rpm": 5552.71,
+          "slip": 0.4013,
+          "submersion": 0.6111
+        },
+        {
+          "id": "RL",
+          "rpm": 5522.28,
+          "slip": 0.4249,
+          "submersion": 0.5622
+        },
+        {
+          "id": "RR",
+          "rpm": 5544.41,
+          "slip": 0.4131,
+          "submersion": 0.5622
+        }
+      ]
+    },
+    {
+      "t": 1.1,
+      "speed_ms": 19.228,
+      "slip": 0.3858,
+      "submersion": 0.7333,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5460.82,
+          "slip": 0.3665,
+          "submersion": 0.7333
+        },
+        {
+          "id": "FR",
+          "rpm": 5499.18,
+          "slip": 0.3935,
+          "submersion": 0.7333
+        },
+        {
+          "id": "RL",
+          "rpm": 5469.04,
+          "slip": 0.4167,
+          "submersion": 0.6746
+        },
+        {
+          "id": "RR",
+          "rpm": 5490.96,
+          "slip": 0.4051,
+          "submersion": 0.6746
+        }
+      ]
+    },
+    {
+      "t": 1.11667,
+      "speed_ms": 19.041,
+      "slip": 0.378,
+      "submersion": 0.8556,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5407.66,
+          "slip": 0.3591,
+          "submersion": 0.8556
+        },
+        {
+          "id": "FR",
+          "rpm": 5445.65,
+          "slip": 0.3856,
+          "submersion": 0.8556
+        },
+        {
+          "id": "RL",
+          "rpm": 5415.8,
+          "slip": 0.4082,
+          "submersion": 0.7872
+        },
+        {
+          "id": "RR",
+          "rpm": 5437.51,
+          "slip": 0.3969,
+          "submersion": 0.7872
+        }
+      ]
+    },
+    {
+      "t": 1.13333,
+      "speed_ms": 18.854,
+      "slip": 0.37,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5354.54,
+          "slip": 0.3515,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5392.15,
+          "slip": 0.3774,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5362.6,
+          "slip": 0.3996,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5384.09,
+          "slip": 0.3885,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.15,
+      "speed_ms": 18.667,
+      "slip": 0.3619,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5301.38,
+          "slip": 0.3438,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5338.62,
+          "slip": 0.3691,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5309.36,
+          "slip": 0.3909,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5330.64,
+          "slip": 0.38,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.16667,
+      "speed_ms": 18.479,
+      "slip": 0.3537,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5248.22,
+          "slip": 0.336,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5285.09,
+          "slip": 0.3608,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5256.12,
+          "slip": 0.382,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5277.19,
+          "slip": 0.3714,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.18333,
+      "speed_ms": 18.292,
+      "slip": 0.3454,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5195.1,
+          "slip": 0.3281,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5231.59,
+          "slip": 0.3523,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5202.92,
+          "slip": 0.373,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5223.77,
+          "slip": 0.3627,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.2,
+      "speed_ms": 18.105,
+      "slip": 0.3369,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5141.94,
+          "slip": 0.3201,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5178.06,
+          "slip": 0.3436,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5149.68,
+          "slip": 0.3639,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5170.32,
+          "slip": 0.3537,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.21667,
+      "speed_ms": 17.918,
+      "slip": 0.3284,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5088.78,
+          "slip": 0.312,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5124.53,
+          "slip": 0.335,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5096.44,
+          "slip": 0.3547,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5116.87,
+          "slip": 0.3448,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.23333,
+      "speed_ms": 17.731,
+      "slip": 0.3197,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5035.66,
+          "slip": 0.3037,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5071.03,
+          "slip": 0.3261,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 5043.24,
+          "slip": 0.3453,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5063.45,
+          "slip": 0.3357,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.25,
+      "speed_ms": 17.544,
+      "slip": 0.311,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4982.5,
+          "slip": 0.2954,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 5017.5,
+          "slip": 0.3172,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4990.0,
+          "slip": 0.3359,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 5010.0,
+          "slip": 0.3266,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.26667,
+      "speed_ms": 17.357,
+      "slip": 0.3023,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4929.34,
+          "slip": 0.2872,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4963.97,
+          "slip": 0.3083,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4936.76,
+          "slip": 0.3265,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4956.55,
+          "slip": 0.3174,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.28333,
+      "speed_ms": 17.17,
+      "slip": 0.2935,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4876.22,
+          "slip": 0.2788,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4910.47,
+          "slip": 0.2994,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4883.56,
+          "slip": 0.317,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4903.13,
+          "slip": 0.3082,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.3,
+      "speed_ms": 16.982,
+      "slip": 0.2848,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4823.06,
+          "slip": 0.2706,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4856.94,
+          "slip": 0.2905,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4830.32,
+          "slip": 0.3076,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4849.68,
+          "slip": 0.299,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.31667,
+      "speed_ms": 16.795,
+      "slip": 0.2841,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4769.9,
+          "slip": 0.2699,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4803.41,
+          "slip": 0.2898,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4777.08,
+          "slip": 0.3068,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4796.23,
+          "slip": 0.2983,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.33333,
+      "speed_ms": 16.608,
+      "slip": 0.2928,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4716.78,
+          "slip": 0.2782,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4749.91,
+          "slip": 0.2987,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4723.88,
+          "slip": 0.3162,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4742.81,
+          "slip": 0.3074,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.35,
+      "speed_ms": 16.421,
+      "slip": 0.3016,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4663.62,
+          "slip": 0.2865,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4696.38,
+          "slip": 0.3076,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4670.64,
+          "slip": 0.3257,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4689.36,
+          "slip": 0.3167,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.36667,
+      "speed_ms": 16.234,
+      "slip": 0.3104,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4610.46,
+          "slip": 0.2949,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4642.85,
+          "slip": 0.3166,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4617.4,
+          "slip": 0.3352,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4635.91,
+          "slip": 0.3259,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.38333,
+      "speed_ms": 16.047,
+      "slip": 0.319,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4557.34,
+          "slip": 0.303,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4589.35,
+          "slip": 0.3254,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4564.2,
+          "slip": 0.3445,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4582.49,
+          "slip": 0.335,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.4,
+      "speed_ms": 15.86,
+      "slip": 0.3277,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4504.18,
+          "slip": 0.3113,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4535.82,
+          "slip": 0.3343,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4510.96,
+          "slip": 0.3539,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4529.04,
+          "slip": 0.3441,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.41667,
+      "speed_ms": 15.672,
+      "slip": 0.3362,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4451.02,
+          "slip": 0.3194,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4482.29,
+          "slip": 0.3429,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4457.72,
+          "slip": 0.3631,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4475.59,
+          "slip": 0.353,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.43333,
+      "speed_ms": 15.485,
+      "slip": 0.3447,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4397.9,
+          "slip": 0.3275,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4428.79,
+          "slip": 0.3516,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4404.52,
+          "slip": 0.3723,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4422.17,
+          "slip": 0.3619,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.45,
+      "speed_ms": 15.298,
+      "slip": 0.353,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4344.74,
+          "slip": 0.3353,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4375.26,
+          "slip": 0.3601,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4351.28,
+          "slip": 0.3812,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4368.72,
+          "slip": 0.3706,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.46667,
+      "speed_ms": 15.111,
+      "slip": 0.3613,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4291.58,
+          "slip": 0.3432,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4321.73,
+          "slip": 0.3685,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4298.04,
+          "slip": 0.3902,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4315.27,
+          "slip": 0.3794,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.48333,
+      "speed_ms": 14.924,
+      "slip": 0.3694,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4238.46,
+          "slip": 0.3509,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4268.23,
+          "slip": 0.3768,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4244.84,
+          "slip": 0.399,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4261.85,
+          "slip": 0.3879,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.5,
+      "speed_ms": 14.737,
+      "slip": 0.3774,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4185.3,
+          "slip": 0.3585,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4214.7,
+          "slip": 0.3849,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4191.6,
+          "slip": 0.4076,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4208.4,
+          "slip": 0.3963,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.51667,
+      "speed_ms": 14.55,
+      "slip": 0.3852,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4132.14,
+          "slip": 0.3659,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4161.17,
+          "slip": 0.3929,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4138.36,
+          "slip": 0.416,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4154.95,
+          "slip": 0.4045,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.53333,
+      "speed_ms": 14.363,
+      "slip": 0.3928,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4079.02,
+          "slip": 0.3732,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4107.67,
+          "slip": 0.4007,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4085.16,
+          "slip": 0.4242,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4101.53,
+          "slip": 0.4124,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.55,
+      "speed_ms": 14.175,
+      "slip": 0.4003,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4025.86,
+          "slip": 0.3803,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4054.14,
+          "slip": 0.4083,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 4031.92,
+          "slip": 0.4323,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 4048.08,
+          "slip": 0.4203,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.56667,
+      "speed_ms": 13.988,
+      "slip": 0.4075,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3972.7,
+          "slip": 0.3871,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 4000.61,
+          "slip": 0.4156,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3978.68,
+          "slip": 0.4401,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3994.63,
+          "slip": 0.4279,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.58333,
+      "speed_ms": 13.801,
+      "slip": 0.4146,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3919.58,
+          "slip": 0.3939,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3947.11,
+          "slip": 0.4229,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3925.48,
+          "slip": 0.4478,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3941.21,
+          "slip": 0.4353,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.6,
+      "speed_ms": 13.614,
+      "slip": 0.4215,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3866.42,
+          "slip": 0.4004,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3893.58,
+          "slip": 0.4299,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3872.24,
+          "slip": 0.4552,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3887.76,
+          "slip": 0.4426,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.61667,
+      "speed_ms": 13.427,
+      "slip": 0.4281,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3813.26,
+          "slip": 0.4067,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3840.05,
+          "slip": 0.4367,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3819.0,
+          "slip": 0.4623,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3834.31,
+          "slip": 0.4495,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.63333,
+      "speed_ms": 13.24,
+      "slip": 0.4345,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3760.14,
+          "slip": 0.4128,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3786.55,
+          "slip": 0.4432,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3765.8,
+          "slip": 0.4693,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3780.89,
+          "slip": 0.4562,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.65,
+      "speed_ms": 13.053,
+      "slip": 0.4406,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3706.98,
+          "slip": 0.4186,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3733.02,
+          "slip": 0.4494,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3712.56,
+          "slip": 0.4758,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3727.44,
+          "slip": 0.4626,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.66667,
+      "speed_ms": 12.865,
+      "slip": 0.4465,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3653.82,
+          "slip": 0.4242,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3679.49,
+          "slip": 0.4554,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3659.32,
+          "slip": 0.4822,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3673.99,
+          "slip": 0.4688,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.68333,
+      "speed_ms": 12.678,
+      "slip": 0.4521,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3600.7,
+          "slip": 0.4295,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3625.99,
+          "slip": 0.4611,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3606.12,
+          "slip": 0.4883,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3620.57,
+          "slip": 0.4747,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.7,
+      "speed_ms": 12.491,
+      "slip": 0.4575,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3547.54,
+          "slip": 0.4346,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3572.46,
+          "slip": 0.4667,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3552.88,
+          "slip": 0.4941,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3567.12,
+          "slip": 0.4804,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.71667,
+      "speed_ms": 12.304,
+      "slip": 0.4625,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3494.38,
+          "slip": 0.4394,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3518.93,
+          "slip": 0.4718,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3499.64,
+          "slip": 0.4995,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3513.67,
+          "slip": 0.4856,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.73333,
+      "speed_ms": 12.117,
+      "slip": 0.4673,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3441.26,
+          "slip": 0.4439,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3465.43,
+          "slip": 0.4766,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3446.44,
+          "slip": 0.5047,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3460.25,
+          "slip": 0.4907,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.75,
+      "speed_ms": 11.93,
+      "slip": 0.4717,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3388.1,
+          "slip": 0.4481,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3411.9,
+          "slip": 0.4811,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3393.2,
+          "slip": 0.5094,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3406.8,
+          "slip": 0.4953,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.76667,
+      "speed_ms": 11.743,
+      "slip": 0.4759,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3334.94,
+          "slip": 0.4521,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3358.37,
+          "slip": 0.4854,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3339.96,
+          "slip": 0.514,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3353.35,
+          "slip": 0.4997,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.78333,
+      "speed_ms": 11.556,
+      "slip": 0.4798,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3281.82,
+          "slip": 0.4558,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3304.87,
+          "slip": 0.4894,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3286.76,
+          "slip": 0.5182,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3299.93,
+          "slip": 0.5038,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.8,
+      "speed_ms": 11.368,
+      "slip": 0.4833,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3228.66,
+          "slip": 0.4591,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3251.34,
+          "slip": 0.493,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3233.52,
+          "slip": 0.522,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3246.48,
+          "slip": 0.5075,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.81667,
+      "speed_ms": 11.181,
+      "slip": 0.4865,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3175.5,
+          "slip": 0.4622,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3197.81,
+          "slip": 0.4962,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3180.28,
+          "slip": 0.5254,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3193.03,
+          "slip": 0.5108,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.83333,
+      "speed_ms": 10.994,
+      "slip": 0.4894,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3122.38,
+          "slip": 0.4649,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3144.31,
+          "slip": 0.4992,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3127.08,
+          "slip": 0.5286,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3139.61,
+          "slip": 0.5139,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.85,
+      "speed_ms": 10.807,
+      "slip": 0.4919,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3069.22,
+          "slip": 0.4673,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3090.78,
+          "slip": 0.5017,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3073.84,
+          "slip": 0.5313,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3086.16,
+          "slip": 0.5165,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.86667,
+      "speed_ms": 10.62,
+      "slip": 0.4941,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3016.06,
+          "slip": 0.4694,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 3037.25,
+          "slip": 0.504,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 3020.6,
+          "slip": 0.5336,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 3032.71,
+          "slip": 0.5188,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.88333,
+      "speed_ms": 10.433,
+      "slip": 0.4959,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2962.94,
+          "slip": 0.4711,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2983.75,
+          "slip": 0.5058,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2967.4,
+          "slip": 0.5356,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2979.29,
+          "slip": 0.5207,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.9,
+      "speed_ms": 10.246,
+      "slip": 0.4975,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2909.78,
+          "slip": 0.4726,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2930.22,
+          "slip": 0.5074,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2914.16,
+          "slip": 0.5373,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2925.84,
+          "slip": 0.5224,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.91667,
+      "speed_ms": 10.058,
+      "slip": 0.4986,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2856.62,
+          "slip": 0.4737,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2876.69,
+          "slip": 0.5086,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2860.92,
+          "slip": 0.5385,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2872.39,
+          "slip": 0.5235,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.93333,
+      "speed_ms": 9.871,
+      "slip": 0.4994,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2803.5,
+          "slip": 0.4744,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2823.19,
+          "slip": 0.5094,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2807.72,
+          "slip": 0.5394,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2818.97,
+          "slip": 0.5244,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.95,
+      "speed_ms": 9.684,
+      "slip": 0.4999,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2750.34,
+          "slip": 0.4749,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2769.66,
+          "slip": 0.5099,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2754.48,
+          "slip": 0.5399,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2765.52,
+          "slip": 0.5249,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.96667,
+      "speed_ms": 9.497,
+      "slip": 0.5,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2697.18,
+          "slip": 0.475,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2716.13,
+          "slip": 0.51,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2701.24,
+          "slip": 0.54,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2712.07,
+          "slip": 0.525,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 1.98333,
+      "speed_ms": 9.31,
+      "slip": 0.4998,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2644.06,
+          "slip": 0.4748,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2662.63,
+          "slip": 0.5098,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2648.04,
+          "slip": 0.5398,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2658.65,
+          "slip": 0.5248,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.0,
+      "speed_ms": 9.123,
+      "slip": 0.4992,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2590.9,
+          "slip": 0.4742,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2609.1,
+          "slip": 0.5092,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2594.8,
+          "slip": 0.5391,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2605.2,
+          "slip": 0.5242,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.01667,
+      "speed_ms": 9.357,
+      "slip": 0.4982,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2657.35,
+          "slip": 0.4733,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2676.01,
+          "slip": 0.5082,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2661.35,
+          "slip": 0.5381,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2672.01,
+          "slip": 0.5231,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.03333,
+      "speed_ms": 9.591,
+      "slip": 0.4969,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2723.75,
+          "slip": 0.4721,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2742.89,
+          "slip": 0.5068,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2727.85,
+          "slip": 0.5367,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2738.79,
+          "slip": 0.5217,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.05,
+      "speed_ms": 9.825,
+      "slip": 0.4953,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2790.2,
+          "slip": 0.4705,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2809.8,
+          "slip": 0.5052,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2794.4,
+          "slip": 0.5349,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2805.6,
+          "slip": 0.5201,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.06667,
+      "speed_ms": 10.059,
+      "slip": 0.4933,
+      "submersion": 0.88,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2856.65,
+          "slip": 0.4686,
+          "submersion": 0.88
+        },
+        {
+          "id": "FR",
+          "rpm": 2876.71,
+          "slip": 0.5032,
+          "submersion": 0.88
+        },
+        {
+          "id": "RL",
+          "rpm": 2860.95,
+          "slip": 0.5328,
+          "submersion": 0.8096
+        },
+        {
+          "id": "RR",
+          "rpm": 2872.41,
+          "slip": 0.518,
+          "submersion": 0.8096
+        }
+      ]
+    },
+    {
+      "t": 2.08333,
+      "speed_ms": 10.292,
+      "slip": 0.491,
+      "submersion": 0.8556,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2923.05,
+          "slip": 0.4664,
+          "submersion": 0.8556
+        },
+        {
+          "id": "FR",
+          "rpm": 2943.59,
+          "slip": 0.5008,
+          "submersion": 0.8556
+        },
+        {
+          "id": "RL",
+          "rpm": 2927.45,
+          "slip": 0.5303,
+          "submersion": 0.7872
+        },
+        {
+          "id": "RR",
+          "rpm": 2939.19,
+          "slip": 0.5156,
+          "submersion": 0.7872
+        }
+      ]
+    },
+    {
+      "t": 2.1,
+      "speed_ms": 10.526,
+      "slip": 0.4883,
+      "submersion": 0.7333,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 2989.5,
+          "slip": 0.4639,
+          "submersion": 0.7333
+        },
+        {
+          "id": "FR",
+          "rpm": 3010.5,
+          "slip": 0.4981,
+          "submersion": 0.7333
+        },
+        {
+          "id": "RL",
+          "rpm": 2994.0,
+          "slip": 0.5274,
+          "submersion": 0.6746
+        },
+        {
+          "id": "RR",
+          "rpm": 3006.0,
+          "slip": 0.5127,
+          "submersion": 0.6746
+        }
+      ]
+    },
+    {
+      "t": 2.11667,
+      "speed_ms": 10.76,
+      "slip": 0.4853,
+      "submersion": 0.6111,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3055.95,
+          "slip": 0.461,
+          "submersion": 0.6111
+        },
+        {
+          "id": "FR",
+          "rpm": 3077.41,
+          "slip": 0.495,
+          "submersion": 0.6111
+        },
+        {
+          "id": "RL",
+          "rpm": 3060.55,
+          "slip": 0.5241,
+          "submersion": 0.5622
+        },
+        {
+          "id": "RR",
+          "rpm": 3072.81,
+          "slip": 0.5096,
+          "submersion": 0.5622
+        }
+      ]
+    },
+    {
+      "t": 2.13333,
+      "speed_ms": 10.994,
+      "slip": 0.482,
+      "submersion": 0.4889,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3122.35,
+          "slip": 0.4579,
+          "submersion": 0.4889
+        },
+        {
+          "id": "FR",
+          "rpm": 3144.29,
+          "slip": 0.4916,
+          "submersion": 0.4889
+        },
+        {
+          "id": "RL",
+          "rpm": 3127.05,
+          "slip": 0.5206,
+          "submersion": 0.4498
+        },
+        {
+          "id": "RR",
+          "rpm": 3139.59,
+          "slip": 0.5061,
+          "submersion": 0.4498
+        }
+      ]
+    },
+    {
+      "t": 2.15,
+      "speed_ms": 11.228,
+      "slip": 0.4783,
+      "submersion": 0.3667,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3188.8,
+          "slip": 0.4544,
+          "submersion": 0.3667
+        },
+        {
+          "id": "FR",
+          "rpm": 3211.2,
+          "slip": 0.4879,
+          "submersion": 0.3667
+        },
+        {
+          "id": "RL",
+          "rpm": 3193.6,
+          "slip": 0.5166,
+          "submersion": 0.3374
+        },
+        {
+          "id": "RR",
+          "rpm": 3206.4,
+          "slip": 0.5022,
+          "submersion": 0.3374
+        }
+      ]
+    },
+    {
+      "t": 2.16667,
+      "speed_ms": 11.462,
+      "slip": 0.4744,
+      "submersion": 0.2444,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3255.25,
+          "slip": 0.4507,
+          "submersion": 0.2444
+        },
+        {
+          "id": "FR",
+          "rpm": 3278.11,
+          "slip": 0.4839,
+          "submersion": 0.2444
+        },
+        {
+          "id": "RL",
+          "rpm": 3260.15,
+          "slip": 0.5124,
+          "submersion": 0.2248
+        },
+        {
+          "id": "RR",
+          "rpm": 3273.21,
+          "slip": 0.4981,
+          "submersion": 0.2248
+        }
+      ]
+    },
+    {
+      "t": 2.18333,
+      "speed_ms": 11.696,
+      "slip": 0.4701,
+      "submersion": 0.1222,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3321.65,
+          "slip": 0.4466,
+          "submersion": 0.1222
+        },
+        {
+          "id": "FR",
+          "rpm": 3344.99,
+          "slip": 0.4795,
+          "submersion": 0.1222
+        },
+        {
+          "id": "RL",
+          "rpm": 3326.65,
+          "slip": 0.5077,
+          "submersion": 0.1124
+        },
+        {
+          "id": "RR",
+          "rpm": 3339.99,
+          "slip": 0.4936,
+          "submersion": 0.1124
+        }
+      ]
+    },
+    {
+      "t": 2.2,
+      "speed_ms": 11.93,
+      "slip": 0.4655,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3388.1,
+          "slip": 0.4422,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3411.9,
+          "slip": 0.4748,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3393.2,
+          "slip": 0.5027,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3406.8,
+          "slip": 0.4888,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.21667,
+      "speed_ms": 12.164,
+      "slip": 0.4606,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3454.55,
+          "slip": 0.4376,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3478.81,
+          "slip": 0.4698,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3459.75,
+          "slip": 0.4974,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3473.61,
+          "slip": 0.4836,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.23333,
+      "speed_ms": 12.398,
+      "slip": 0.4555,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3520.95,
+          "slip": 0.4327,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3545.69,
+          "slip": 0.4646,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3526.25,
+          "slip": 0.4919,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3540.39,
+          "slip": 0.4783,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.25,
+      "speed_ms": 12.632,
+      "slip": 0.45,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3587.4,
+          "slip": 0.4275,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3612.6,
+          "slip": 0.459,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3592.8,
+          "slip": 0.486,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3607.2,
+          "slip": 0.4725,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.26667,
+      "speed_ms": 12.866,
+      "slip": 0.4443,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3653.85,
+          "slip": 0.4221,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3679.51,
+          "slip": 0.4532,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3659.35,
+          "slip": 0.4798,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3674.01,
+          "slip": 0.4665,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.28333,
+      "speed_ms": 13.099,
+      "slip": 0.4383,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3720.25,
+          "slip": 0.4164,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3746.39,
+          "slip": 0.4471,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3725.85,
+          "slip": 0.4734,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3740.79,
+          "slip": 0.4602,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.3,
+      "speed_ms": 13.333,
+      "slip": 0.4321,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3786.7,
+          "slip": 0.4105,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3813.3,
+          "slip": 0.4407,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3792.4,
+          "slip": 0.4667,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3807.6,
+          "slip": 0.4537,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.31667,
+      "speed_ms": 13.567,
+      "slip": 0.4256,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3853.15,
+          "slip": 0.4043,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3880.21,
+          "slip": 0.4341,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3858.95,
+          "slip": 0.4596,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3874.41,
+          "slip": 0.4469,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.33333,
+      "speed_ms": 13.801,
+      "slip": 0.4189,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3919.55,
+          "slip": 0.398,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 3947.09,
+          "slip": 0.4273,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3925.45,
+          "slip": 0.4524,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 3941.19,
+          "slip": 0.4398,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.35,
+      "speed_ms": 14.035,
+      "slip": 0.4119,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 3986.0,
+          "slip": 0.3913,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4014.0,
+          "slip": 0.4201,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 3992.0,
+          "slip": 0.4449,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4008.0,
+          "slip": 0.4325,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.36667,
+      "speed_ms": 14.269,
+      "slip": 0.4048,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4052.45,
+          "slip": 0.3846,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4080.91,
+          "slip": 0.4129,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4058.55,
+          "slip": 0.4372,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4074.81,
+          "slip": 0.425,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.38333,
+      "speed_ms": 14.503,
+      "slip": 0.3975,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4118.85,
+          "slip": 0.3776,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4147.79,
+          "slip": 0.4055,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4125.05,
+          "slip": 0.4293,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4141.59,
+          "slip": 0.4174,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.4,
+      "speed_ms": 14.737,
+      "slip": 0.3899,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4185.3,
+          "slip": 0.3704,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4214.7,
+          "slip": 0.3977,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4191.6,
+          "slip": 0.4211,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4208.4,
+          "slip": 0.4094,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.41667,
+      "speed_ms": 14.971,
+      "slip": 0.3822,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4251.75,
+          "slip": 0.3631,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4281.61,
+          "slip": 0.3898,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4258.15,
+          "slip": 0.4128,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4275.21,
+          "slip": 0.4013,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.43333,
+      "speed_ms": 15.205,
+      "slip": 0.3743,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4318.15,
+          "slip": 0.3556,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4348.49,
+          "slip": 0.3818,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4324.65,
+          "slip": 0.4042,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4341.99,
+          "slip": 0.393,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.45,
+      "speed_ms": 15.439,
+      "slip": 0.3663,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4384.6,
+          "slip": 0.348,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4415.4,
+          "slip": 0.3736,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4391.2,
+          "slip": 0.3956,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4408.8,
+          "slip": 0.3846,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.46667,
+      "speed_ms": 15.673,
+      "slip": 0.3582,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4451.05,
+          "slip": 0.3403,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4482.31,
+          "slip": 0.3654,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4457.75,
+          "slip": 0.3869,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4475.61,
+          "slip": 0.3761,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.48333,
+      "speed_ms": 15.906,
+      "slip": 0.3499,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4517.45,
+          "slip": 0.3324,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4549.19,
+          "slip": 0.3569,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4524.25,
+          "slip": 0.3779,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4542.39,
+          "slip": 0.3674,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.5,
+      "speed_ms": 16.14,
+      "slip": 0.3415,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4583.9,
+          "slip": 0.3244,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4616.1,
+          "slip": 0.3483,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4590.8,
+          "slip": 0.3688,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4609.2,
+          "slip": 0.3586,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.51667,
+      "speed_ms": 16.374,
+      "slip": 0.333,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4650.35,
+          "slip": 0.3164,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4683.01,
+          "slip": 0.3397,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4657.35,
+          "slip": 0.3596,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4676.01,
+          "slip": 0.3497,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.53333,
+      "speed_ms": 16.608,
+      "slip": 0.3244,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4716.75,
+          "slip": 0.3082,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4749.89,
+          "slip": 0.3309,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4723.85,
+          "slip": 0.3504,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4742.79,
+          "slip": 0.3406,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.55,
+      "speed_ms": 16.842,
+      "slip": 0.3157,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4783.2,
+          "slip": 0.2999,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4816.8,
+          "slip": 0.322,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4790.4,
+          "slip": 0.341,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4809.6,
+          "slip": 0.3315,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.56667,
+      "speed_ms": 17.076,
+      "slip": 0.307,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4849.65,
+          "slip": 0.2916,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4883.71,
+          "slip": 0.3131,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4856.95,
+          "slip": 0.3316,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4876.41,
+          "slip": 0.3224,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.58333,
+      "speed_ms": 17.31,
+      "slip": 0.2983,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4916.05,
+          "slip": 0.2834,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 4950.59,
+          "slip": 0.3043,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4923.45,
+          "slip": 0.3222,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 4943.19,
+          "slip": 0.3132,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.6,
+      "speed_ms": 17.544,
+      "slip": 0.2895,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 4982.5,
+          "slip": 0.275,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5017.5,
+          "slip": 0.2953,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 4990.0,
+          "slip": 0.3127,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5010.0,
+          "slip": 0.304,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.61667,
+      "speed_ms": 17.778,
+      "slip": 0.2807,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5048.95,
+          "slip": 0.2667,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5084.41,
+          "slip": 0.2863,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5056.55,
+          "slip": 0.3032,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5076.81,
+          "slip": 0.2947,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.63333,
+      "speed_ms": 18.012,
+      "slip": 0.2881,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5115.35,
+          "slip": 0.2737,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5151.29,
+          "slip": 0.2939,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5123.05,
+          "slip": 0.3111,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5143.59,
+          "slip": 0.3025,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.65,
+      "speed_ms": 18.246,
+      "slip": 0.2969,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5181.8,
+          "slip": 0.2821,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5218.2,
+          "slip": 0.3028,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5189.6,
+          "slip": 0.3207,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5210.4,
+          "slip": 0.3117,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.66667,
+      "speed_ms": 18.48,
+      "slip": 0.3056,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5248.25,
+          "slip": 0.2903,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5285.11,
+          "slip": 0.3117,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5256.15,
+          "slip": 0.33,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5277.21,
+          "slip": 0.3209,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.68333,
+      "speed_ms": 18.713,
+      "slip": 0.3144,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5314.65,
+          "slip": 0.2987,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5351.99,
+          "slip": 0.3207,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5322.65,
+          "slip": 0.3396,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5343.99,
+          "slip": 0.3301,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.7,
+      "speed_ms": 18.947,
+      "slip": 0.323,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5381.1,
+          "slip": 0.3069,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5418.9,
+          "slip": 0.3295,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5389.2,
+          "slip": 0.3488,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5410.8,
+          "slip": 0.3392,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.71667,
+      "speed_ms": 19.181,
+      "slip": 0.3316,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5447.55,
+          "slip": 0.315,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5485.81,
+          "slip": 0.3382,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5455.75,
+          "slip": 0.3581,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5477.61,
+          "slip": 0.3482,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.73333,
+      "speed_ms": 19.415,
+      "slip": 0.3401,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5513.95,
+          "slip": 0.3231,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5552.69,
+          "slip": 0.3469,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5522.25,
+          "slip": 0.3673,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5544.39,
+          "slip": 0.3571,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.75,
+      "speed_ms": 19.649,
+      "slip": 0.3485,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5580.4,
+          "slip": 0.3311,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5619.6,
+          "slip": 0.3555,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5588.8,
+          "slip": 0.3764,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5611.2,
+          "slip": 0.3659,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.76667,
+      "speed_ms": 19.883,
+      "slip": 0.3568,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5646.85,
+          "slip": 0.339,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5686.51,
+          "slip": 0.3639,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5655.35,
+          "slip": 0.3853,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5678.01,
+          "slip": 0.3746,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.78333,
+      "speed_ms": 20.117,
+      "slip": 0.365,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5713.25,
+          "slip": 0.3468,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5753.39,
+          "slip": 0.3723,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5721.85,
+          "slip": 0.3942,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5744.79,
+          "slip": 0.3832,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.8,
+      "speed_ms": 20.351,
+      "slip": 0.3731,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5779.7,
+          "slip": 0.3544,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5820.3,
+          "slip": 0.3806,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5788.4,
+          "slip": 0.4029,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5811.6,
+          "slip": 0.3918,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.81667,
+      "speed_ms": 20.585,
+      "slip": 0.381,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5846.15,
+          "slip": 0.3619,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5887.21,
+          "slip": 0.3886,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5854.95,
+          "slip": 0.4115,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5878.41,
+          "slip": 0.4001,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.83333,
+      "speed_ms": 20.819,
+      "slip": 0.3887,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5912.55,
+          "slip": 0.3693,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 5954.09,
+          "slip": 0.3965,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5921.45,
+          "slip": 0.4198,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 5945.19,
+          "slip": 0.4081,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.85,
+      "speed_ms": 21.053,
+      "slip": 0.3963,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 5979.0,
+          "slip": 0.3765,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6021.0,
+          "slip": 0.4042,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 5988.0,
+          "slip": 0.428,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6012.0,
+          "slip": 0.4161,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.86667,
+      "speed_ms": 21.287,
+      "slip": 0.4036,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6045.45,
+          "slip": 0.3834,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6087.91,
+          "slip": 0.4117,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6054.55,
+          "slip": 0.4359,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6078.81,
+          "slip": 0.4238,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.88333,
+      "speed_ms": 21.52,
+      "slip": 0.4108,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6111.85,
+          "slip": 0.3903,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6154.79,
+          "slip": 0.419,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6121.05,
+          "slip": 0.4437,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6145.59,
+          "slip": 0.4313,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.9,
+      "speed_ms": 21.754,
+      "slip": 0.4178,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6178.3,
+          "slip": 0.3969,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6221.7,
+          "slip": 0.4262,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6187.6,
+          "slip": 0.4512,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6212.4,
+          "slip": 0.4387,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.91667,
+      "speed_ms": 21.988,
+      "slip": 0.4245,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6244.75,
+          "slip": 0.4033,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6288.61,
+          "slip": 0.433,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6254.15,
+          "slip": 0.4585,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6279.21,
+          "slip": 0.4457,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.93333,
+      "speed_ms": 22.222,
+      "slip": 0.4311,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6311.15,
+          "slip": 0.4095,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6355.49,
+          "slip": 0.4397,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6320.65,
+          "slip": 0.4656,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6345.99,
+          "slip": 0.4527,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.95,
+      "speed_ms": 22.456,
+      "slip": 0.4373,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6377.6,
+          "slip": 0.4154,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6422.4,
+          "slip": 0.446,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6387.2,
+          "slip": 0.4723,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6412.8,
+          "slip": 0.4592,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.96667,
+      "speed_ms": 22.69,
+      "slip": 0.4434,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6444.05,
+          "slip": 0.4212,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6489.31,
+          "slip": 0.4523,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6453.75,
+          "slip": 0.4789,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6479.61,
+          "slip": 0.4656,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 2.98333,
+      "speed_ms": 22.924,
+      "slip": 0.4491,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6510.45,
+          "slip": 0.4266,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6556.19,
+          "slip": 0.4581,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6520.25,
+          "slip": 0.485,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6546.39,
+          "slip": 0.4716,
+          "submersion": 0.0
+        }
+      ]
+    },
+    {
+      "t": 3.0,
+      "speed_ms": 23.158,
+      "slip": 0.4546,
+      "submersion": 0.0,
+      "wheels": [
+        {
+          "id": "FL",
+          "rpm": 6576.9,
+          "slip": 0.4319,
+          "submersion": 0.0
+        },
+        {
+          "id": "FR",
+          "rpm": 6623.1,
+          "slip": 0.4637,
+          "submersion": 0.0
+        },
+        {
+          "id": "RL",
+          "rpm": 6586.8,
+          "slip": 0.491,
+          "submersion": 0.0
+        },
+        {
+          "id": "RR",
+          "rpm": 6613.2,
+          "slip": 0.4773,
+          "submersion": 0.0
+        }
+      ]
+    }
+  ],
+  "rock_impacts": [
+    {
+      "t": 0.42,
+      "intensity": 0.82
+    },
+    {
+      "t": 0.92,
+      "intensity": 0.7
+    },
+    {
+      "t": 2.48,
+      "intensity": 0.94
+    }
+  ]
+}

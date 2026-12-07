@@ -1,71 +1,44 @@
 [
   {
-    "task_id": "ed_pcg_spatial",
-    "caps": [
-      "pcg.biome.spatial_exclusion"
-    ],
-    "defect_ids": [],
-    "negative_controls": [
-      "kb_static_creek_no_carve",
-      "kb_corridor_collision"
-    ],
-    "pilot_p": 0.68
-  },
-  {
-    "task_id": "ed_jolt_rocks",
-    "caps": [
-      "godot.physics.jolt_4wheel_rocks"
-    ],
-    "defect_ids": [],
-    "negative_controls": [
-      "kb_kinematic_rails",
-      "kb_frozen_boulders"
-    ]
-  },
-  {
     "task_id": "ed_opal_transfer_house",
-    "caps": [
-      "blender.material.substrate_opal"
-    ],
+    "caps": ["blender.material.substrate_opal"],
     "defect_ids": [],
-    "negative_controls": [
-      "kb_flat_diffuse",
-      "kb_dust_under_clearcoat"
-    ]
-  },
-  {
-    "task_id": "ed_lightfx_transfer_garden",
-    "caps": [
-      "blender.lightfx.canopy_volumetric_caustics"
-    ],
-    "defect_ids": [],
-    "negative_controls": [
-      "kb_milky_uniform_fog",
-      "kb_static_baked_relight"
-    ]
+    "negative_controls": ["kb_flat_diffuse", "kb_dust_under_clearcoat"],
+    "pilot_p": 0.72
   },
   {
     "task_id": "teardown_voxel_bfs",
-    "caps": [
-      "sim.voxel.connectivity_fracture"
-    ],
+    "caps": ["sim.voxel.connectivity_fracture"],
     "defect_ids": [],
-    "negative_controls": [
-      "kb_floating_roof",
-      "kb_mass_leak"
-    ],
+    "negative_controls": ["kb_floating_roof", "kb_mass_leak"],
     "pilot_p": 0.65
   },
   {
     "task_id": "noita_falling_sand",
-    "caps": [
-      "threejs.ca.multiphase_sand"
-    ],
+    "caps": ["threejs.ca.multiphase_sand"],
     "defect_ids": [],
-    "negative_controls": [
-      "kb_race_mass_loss",
-      "kb_inverted_buoyancy"
-    ],
-    "pilot_p": 0.55
+    "negative_controls": ["kb_race_mass_loss", "kb_inverted_buoyancy"],
+    "pilot_p": 0.58
+  },
+  {
+    "task_id": "beamng_node_beam_plastic",
+    "caps": ["sim.softbody.node_beam_plastic"],
+    "defect_ids": [],
+    "negative_controls": ["kb_rigid_bounce_no_plasticity", "kb_symplectic_blowup"],
+    "pilot_p": 0.60
+  },
+  {
+    "task_id": "ocean_fft_jonswap",
+    "caps": ["godot.ocean.fft_jonswap_cascade"],
+    "defect_ids": [],
+    "negative_controls": ["kb_sine_sum_nonspectral", "kb_foam_in_troughs"],
+    "pilot_p": 0.62
+  },
+  {
+    "task_id": "matrix_interior_parallax",
+    "caps": ["threejs.arch.interior_parallax_wet"],
+    "defect_ids": [],
+    "negative_controls": ["kb_flat_window_sticker", "kb_overlapping_buildings"],
+    "pilot_p": 0.66
   }
 ]

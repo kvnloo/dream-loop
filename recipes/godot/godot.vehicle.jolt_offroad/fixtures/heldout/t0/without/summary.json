@@ -1,0 +1,31 @@
+{
+  "boulders_displaced_gt_015m": 0,
+  "end_z_m": 16.11,
+  "fern_recovery_ratio": 1.0,
+  "fps": 60,
+  "frame_count": 180,
+  "incline_climb_speed_ms": 0.0,
+  "max_boulder_vel": 0.0,
+  "max_creek_peak_h": 0.0,
+  "max_creek_wake_rms": 0.0,
+  "max_fern_bend_deg": 0.0,
+  "max_tilt_deg": 0.0,
+  "mean_comp": 0.35,
+  "min_chassis_clearance_m": 0.5,
+  "nan_count": 0,
+  "params": {
+    "boulder_count": 36,
+    "creek_z_end": 20.0,
+    "creek_z_start": 6.0,
+    "duration_s": 5.0,
+    "incline_deg": 21.0,
+    "seed": 107,
+    "steer_amp": 0.16,
+    "throttle": 0.88
+  },
+  "physics_engine": "GodotPhysics3D",
+  "rock_impact_count": 0,
+  "std_comp": 0.0,
+  "tire_force_pearson_r": 0.0,
+  "torque_yaw_rate_rad_s": 0.0
+}
