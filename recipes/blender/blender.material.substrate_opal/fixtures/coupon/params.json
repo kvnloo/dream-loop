@@ -1,0 +1,10 @@
+{
+  "coat_depth": 0.28,
+  "dust_amount": 0.58,
+  "flake_scale": 44.0,
+  "mud_streak_amount": 0.78,
+  "parallax_depth": 0.022,
+  "resolution": 112,
+  "samples": 10,
+  "seed": 42
+}

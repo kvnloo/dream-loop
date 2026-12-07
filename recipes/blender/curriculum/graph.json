@@ -1,0 +1,81 @@
+{
+ "nodes": {
+  "blender.lightfx.canopy_volumetric_caustics": {
+   "a": 4.0,
+   "b": 1.0,
+   "cap_id": "blender.lightfx.canopy_volumetric_caustics",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.0,
+   "last_practiced": 1796590300,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.8,
+   "skill_ids": [
+    "blender.lightfx.canopy_volumetric_caustics"
+   ]
+  },
+  "blender.lookdev.electric_dreams_opal_showcase": {
+   "a": 3.0,
+   "b": 1.0,
+   "cap_id": "blender.lookdev.electric_dreams_opal_showcase",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.0,
+   "last_practiced": 1796590450,
+   "level_state": null,
+   "n_trials": 2,
+   "n_unknown": 0,
+   "p_hat": 0.75,
+   "skill_ids": [
+    "blender.lookdev.electric_dreams_opal_showcase"
+   ]
+  },
+  "blender.material.substrate_opal": {
+   "a": 3.0,
+   "b": 2.0,
+   "cap_id": "blender.material.substrate_opal",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.999826193,
+   "last_practiced": 1796590100,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.6,
+   "skill_ids": [
+    "blender.material.substrate_opal"
+   ]
+  },
+  "godot.physics.jolt_4wheel_rocks": {
+   "a": 3.0,
+   "b": 2.0,
+   "cap_id": "godot.physics.jolt_4wheel_rocks",
+   "defect_ids": [],
+   "domain": "godot",
+   "gap_weight": 0.999986629,
+   "last_practiced": 1796590700,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.6,
+   "skill_ids": []
+  },
+  "pcg.biome.spatial_exclusion": {
+   "a": 2.0,
+   "b": 2.0,
+   "cap_id": "pcg.biome.spatial_exclusion",
+   "defect_ids": [],
+   "domain": "sim",
+   "gap_weight": 1.999879665,
+   "last_practiced": 1796590550,
+   "level_state": null,
+   "n_trials": 2,
+   "n_unknown": 0,
+   "p_hat": 0.5,
+   "skill_ids": []
+  }
+ },
+ "now": 1796590700
+}

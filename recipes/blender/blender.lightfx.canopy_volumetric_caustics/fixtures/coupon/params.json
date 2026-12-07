@@ -1,0 +1,11 @@
+{
+  "caustic_strength": 720.0,
+  "fog_anisotropy": 0.78,
+  "fog_density": 0.032,
+  "resolution_x": 144,
+  "resolution_y": 90,
+  "samples": 10,
+  "seed": 42,
+  "sun_azimuth_deg": 128.0,
+  "sun_elevation_deg": 36.0
+}

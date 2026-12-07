@@ -12,14 +12,14 @@ import json
 import sys
 from pathlib import Path
 
-GATED = {'blender', 'threejs'}
+GATED = {'blender', 'threejs', 'godot'}
 
 
 def module_sha(mod_dir):
-    """Canonical hash over impl + verify + fixtures + contract (contract's own content_sha256 field excluded)."""
+    """Canonical hash over impl + verify + fixtures + contract + SKILL.md (status & content_sha256 excluded)."""
     h = hashlib.sha256()
     for p in sorted(x for x in Path(mod_dir).rglob('*') if x.is_file() and not {'receipts', 'tests', '__pycache__'}
-                    & set(x.relative_to(mod_dir).parts) and x.name != 'SKILL.md'):
+                    & set(x.relative_to(mod_dir).parts)):
         data = p.read_bytes()
         if p.name == 'skill.contract.json':
             c = json.loads(data)

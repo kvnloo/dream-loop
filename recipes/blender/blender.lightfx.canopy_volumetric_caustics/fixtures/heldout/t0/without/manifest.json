@@ -1,0 +1,12 @@
+{
+  "fog_anisotropy": 0.78,
+  "resolution": [
+    144,
+    90
+  ],
+  "samples": 10,
+  "seed": 42,
+  "skill": "blender.lightfx.canopy_volumetric_caustics",
+  "sun_azimuth_deg": 128.0,
+  "version": "1.0.0"
+}
