@@ -1,0 +1,61 @@
+[
+  {
+    "task_id": "comfy_gen_effect_node",
+    "caps": [
+      "glsl.gen_effect.comfyui_uniform_compiler"
+    ],
+    "defect_ids": [],
+    "negative_controls": [
+      "kb_missing_uniform_sliders",
+      "kb_invalid_glsl_es300"
+    ],
+    "pilot_p": 0.65
+  },
+  {
+    "task_id": "acerola_godot_compute_fx",
+    "caps": [
+      "godot.compute.acerola_postfx_pass"
+    ],
+    "defect_ids": [],
+    "negative_controls": [
+      "kb_uninitialized_rd_uniform",
+      "kb_bypassed_compositor"
+    ],
+    "pilot_p": 0.62
+  },
+  {
+    "task_id": "forma_cad_hero_import",
+    "caps": [
+      "cad.forma.parametric_hero_rig"
+    ],
+    "defect_ids": [],
+    "negative_controls": [
+      "kb_nonmanifold_csg",
+      "kb_unit_scale_mismatch"
+    ],
+    "pilot_p": 0.68
+  },
+  {
+    "task_id": "odiff_simd_frame_gate",
+    "caps": [
+      "video.odiff.perceptual_frame_gate"
+    ],
+    "defect_ids": [],
+    "negative_controls": [
+      "kb_false_zero_diff",
+      "kb_unmatched_dims"
+    ],
+    "pilot_p": 0.7
+  },
+  {
+    "task_id": "weave_transfer_watch_ad",
+    "caps": [
+      "blender.commercial.weave_concept_to_photoshoot"
+    ],
+    "defect_ids": [],
+    "negative_controls": [
+      "kb_silhouette_drift",
+      "kb_blank_dag_panel"
+    ]
+  }
+]

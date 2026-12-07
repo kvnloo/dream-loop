@@ -1,0 +1,127 @@
+{
+  "accent_hex": "#F5F5F0",
+  "brand_name": "DAKAR-T5",
+  "dag": {
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "height": 360,
+    "nodes": [
+      {
+        "bbox": [
+          9,
+          194,
+          54,
+          64
+        ],
+        "stage_key": "01_base_form",
+        "title": "CAR DESIGN"
+      },
+      {
+        "bbox": [
+          9,
+          273,
+          54,
+          68
+        ],
+        "stage_key": null,
+        "title": "STYLE REF"
+      },
+      {
+        "bbox": [
+          76,
+          205,
+          57,
+          61
+        ],
+        "stage_key": "02_livery_pass",
+        "title": "LIVERY PASS"
+      },
+      {
+        "bbox": [
+          76,
+          277,
+          57,
+          61
+        ],
+        "stage_key": "03_sponsor_lock",
+        "title": "SPONSOR LOCK"
+      },
+      {
+        "bbox": [
+          150,
+          205,
+          67,
+          75
+        ],
+        "stage_key": "04_contact_sheet",
+        "title": "CONTACT SHEET"
+      },
+      {
+        "bbox": [
+          150,
+          291,
+          67,
+          50
+        ],
+        "stage_key": null,
+        "title": "DRONE LOGIC"
+      },
+      {
+        "bbox": [
+          233,
+          212,
+          76,
+          118
+        ],
+        "stage_key": "05_photoshoot_gen_effect",
+        "title": "PHOTOSHOOT+FX"
+      }
+    ],
+    "width": 320
+  },
+  "gen_effect_preset": "halation_film",
+  "gen_effect_uniforms": {
+    "chroma_shift": 0.0045,
+    "halation_strength": 0.36,
+    "scanline_mix": 0.0,
+    "vignette_power": 0.42,
+    "warm_grade": 0.16
+  },
+  "location_preset": "desert_canyon",
+  "primary_hex": "#D91E2A",
+  "schema": "weave.commercial.dag.v1",
+  "seed": 42,
+  "stages": [
+    "01_base_form.png",
+    "02_livery_pass.png",
+    "03_sponsor_lock.png",
+    "04_contact_sheet.png",
+    "05_photoshoot_gen_effect.png",
+    "06_weave_split_ad.png"
+  ],
+  "vehicle_profile": "rally_truck"
+}

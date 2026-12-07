@@ -1,0 +1,12 @@
+{
+  "seed": 202,
+  "brand_name": "NSX-CONCEPT",
+  "vehicle_profile": "coupe_nsx",
+  "primary_hex": "#18D8B0",
+  "accent_hex": "#1B2028",
+  "location_preset": "obsidian_studio",
+  "gen_effect_preset": "prism_chrome",
+  "res_w": 320,
+  "res_h": 180,
+  "samples": 10
+}

@@ -1,0 +1,77 @@
+{
+ "nodes": {
+  "blender.commercial.weave_concept_to_photoshoot": {
+   "a": 4.0,
+   "b": 1.0,
+   "cap_id": "blender.commercial.weave_concept_to_photoshoot",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.0,
+   "last_practiced": 1796614000,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.8,
+   "skill_ids": [
+    "blender.commercial.weave_concept_to_photoshoot"
+   ]
+  },
+  "cad.forma.parametric_hero_rig": {
+   "a": 1.0,
+   "b": 2.0,
+   "cap_id": "cad.forma.parametric_hero_rig",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 1.999951865,
+   "last_practiced": 1796614110,
+   "level_state": null,
+   "n_trials": 1,
+   "n_unknown": 0,
+   "p_hat": 0.3333333333333333,
+   "skill_ids": []
+  },
+  "glsl.gen_effect.comfyui_uniform_compiler": {
+   "a": 1.0,
+   "b": 2.0,
+   "cap_id": "glsl.gen_effect.comfyui_uniform_compiler",
+   "defect_ids": [],
+   "domain": "threejs",
+   "gap_weight": 0.999959888,
+   "last_practiced": 1796614050,
+   "level_state": null,
+   "n_trials": 1,
+   "n_unknown": 0,
+   "p_hat": 0.3333333333333333,
+   "skill_ids": []
+  },
+  "godot.compute.acerola_postfx_pass": {
+   "a": 1.0,
+   "b": 2.0,
+   "cap_id": "godot.compute.acerola_postfx_pass",
+   "defect_ids": [],
+   "domain": "godot",
+   "gap_weight": 0.99996791,
+   "last_practiced": 1796614080,
+   "level_state": null,
+   "n_trials": 1,
+   "n_unknown": 0,
+   "p_hat": 0.3333333333333333,
+   "skill_ids": []
+  },
+  "video.odiff.perceptual_frame_gate": {
+   "a": 1.0,
+   "b": 2.0,
+   "cap_id": "video.odiff.perceptual_frame_gate",
+   "defect_ids": [],
+   "domain": "sim",
+   "gap_weight": 0.999983955,
+   "last_practiced": 1796614140,
+   "level_state": null,
+   "n_trials": 1,
+   "n_unknown": 0,
+   "p_hat": 0.3333333333333333,
+   "skill_ids": []
+  }
+ },
+ "now": 1796614200.0
+}

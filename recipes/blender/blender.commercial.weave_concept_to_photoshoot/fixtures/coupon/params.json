@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "brand_name": "DAKAR-T5",
+  "vehicle_profile": "rally_truck",
+  "primary_hex": "#D91E2A",
+  "accent_hex": "#F5F5F0",
+  "location_preset": "desert_canyon",
+  "gen_effect_preset": "halation_film",
+  "res_w": 320,
+  "res_h": 180,
+  "samples": 10
+}

@@ -1,0 +1,12 @@
+{
+  "seed": 303,
+  "brand_name": "SOLARIS-ROVER",
+  "vehicle_profile": "cyber_rover",
+  "primary_hex": "#F59E0B",
+  "accent_hex": "#27303F",
+  "location_preset": "neon_wet_tarmac",
+  "gen_effect_preset": "crt_scanline",
+  "res_w": 320,
+  "res_h": 180,
+  "samples": 10
+}

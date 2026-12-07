@@ -1,0 +1,7 @@
+{"ts": 1796613800, "cap": "blender.commercial.weave_concept_to_photoshoot", "domain": "blender", "skill_id": "blender.commercial.weave_concept_to_photoshoot", "outcome": "success"}
+{"ts": 1796613900, "cap": "blender.commercial.weave_concept_to_photoshoot", "domain": "blender", "skill_id": "blender.commercial.weave_concept_to_photoshoot", "outcome": "success"}
+{"ts": 1796614000, "cap": "blender.commercial.weave_concept_to_photoshoot", "domain": "blender", "skill_id": "blender.commercial.weave_concept_to_photoshoot", "outcome": "success"}
+{"ts": 1796614050, "cap": "glsl.gen_effect.comfyui_uniform_compiler", "domain": "threejs", "outcome": "fail", "failure_type": "F3"}
+{"ts": 1796614080, "cap": "godot.compute.acerola_postfx_pass", "domain": "godot", "outcome": "fail", "failure_type": "F3"}
+{"ts": 1796614110, "cap": "cad.forma.parametric_hero_rig", "domain": "blender", "outcome": "fail", "failure_type": "F2"}
+{"ts": 1796614140, "cap": "video.odiff.perceptual_frame_gate", "domain": "sim", "outcome": "fail", "failure_type": "F4"}

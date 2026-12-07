@@ -1,0 +1,70 @@
+{
+  "schema": "comfy_api.v3.gen_effect_manifest",
+  "node_id": "WeaveGenEffect_halation_film",
+  "display_name": "Weave Gen Effect (halation_film)",
+  "category": "director/weave/gen_effect",
+  "shader_language": "glsl_es_300",
+  "nodes_2_0_vue_widgets": true,
+  "app_mode_ready": true,
+  "inputs": [
+    {
+      "name": "image",
+      "comfy_io_type": "io.Image"
+    },
+    {
+      "name": "halation_strength",
+      "comfy_io_type": "io.Float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.36,
+      "step": 0.01,
+      "app_mode_exposed": true
+    },
+    {
+      "name": "chroma_shift",
+      "comfy_io_type": "io.Float",
+      "min": 0.0,
+      "max": 0.02,
+      "default": 0.0045,
+      "step": 0.0005,
+      "app_mode_exposed": true
+    },
+    {
+      "name": "scanline_mix",
+      "comfy_io_type": "io.Float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "step": 0.01,
+      "app_mode_exposed": true
+    },
+    {
+      "name": "vignette_power",
+      "comfy_io_type": "io.Float",
+      "min": 0.0,
+      "max": 1.5,
+      "default": 0.42,
+      "step": 0.02,
+      "app_mode_exposed": true
+    },
+    {
+      "name": "warm_grade",
+      "comfy_io_type": "io.Float",
+      "min": -0.5,
+      "max": 0.5,
+      "default": 0.16,
+      "step": 0.02,
+      "app_mode_exposed": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "image",
+      "comfy_io_type": "io.Image"
+    },
+    {
+      "name": "shader_source",
+      "comfy_io_type": "io.String"
+    }
+  ]
+}

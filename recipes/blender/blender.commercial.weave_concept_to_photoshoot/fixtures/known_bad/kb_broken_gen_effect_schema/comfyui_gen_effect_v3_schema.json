@@ -1,0 +1,25 @@
+{
+  "schema": "comfy_api.v3.gen_effect_manifest",
+  "node_id": "WeaveGenEffect_halation_film",
+  "display_name": "Weave Gen Effect (halation_film)",
+  "category": "director/weave/gen_effect",
+  "shader_language": "glsl_es_300",
+  "nodes_2_0_vue_widgets": true,
+  "app_mode_ready": true,
+  "inputs": [
+    {
+      "name": "image",
+      "comfy_io_type": "io.Image"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "image",
+      "comfy_io_type": "io.Image"
+    },
+    {
+      "name": "shader_source",
+      "comfy_io_type": "io.String"
+    }
+  ]
+}

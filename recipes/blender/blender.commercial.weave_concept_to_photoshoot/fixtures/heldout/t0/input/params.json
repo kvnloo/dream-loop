@@ -1,0 +1,12 @@
+{
+  "seed": 101,
+  "brand_name": "MARLBORO-T5-ANALOG",
+  "vehicle_profile": "rally_truck",
+  "primary_hex": "#C8102E",
+  "accent_hex": "#FAFAFA",
+  "location_preset": "desert_canyon",
+  "gen_effect_preset": "halation_film",
+  "res_w": 320,
+  "res_h": 180,
+  "samples": 10
+}
