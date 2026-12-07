@@ -42,6 +42,7 @@ Never rely on flaky real-time screen recordings for final film plates. Use deter
 
 ## 4. People & Character Animation
 
+- **Never cut a multi-shot film or game trailer around a primitive or flat-cutout hero:** Before compositing multi-beat edits or 4K masters, gate the hero character asset in isolation at `>= 40%` frame height (`front / 3/4 / side`) with `scripts/prefilter_gate.py TARGET CANDIDATE --character-crop x0,y0,x1,y1 --require-closeup`. Follow the real 3D character production ladder in [games.md](games.md#1-hero-character-craft--real-asset-floor) and [three-d-and-twins.md](three-d-and-twins.md#1-real-asset-pbr--human-realism-floor) (multi-view `Hunyuan3D-2mv` / `TRELLIS.2` / `fal-3d` -> Blender sculpt/rig/cloth/PBR) instead of shipping cones, spheres, or stiff black silhouettes.
 - **Isolate people methods on one fixed shot first:** Swap candidate generators/renders inside the same composition binary before scaling to a full multi-shot cut.
 - **Check stock licensing:** Verify explicit commercial licence flags (e.g. `"Free"` vs restricted licences) and rate limits when sourcing real footage; avoid ambiguous implied endorsement.
 - **Catch frozen characters cleanly:** Disable animated film grain/noise during `ffmpeg freezedetect` passes so synthetic sensor grain never hides frozen frames; verify idle sway/breathing on subject crops.

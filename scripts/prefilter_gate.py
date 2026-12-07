@@ -4,7 +4,10 @@
 Mechanically blocks wasted critic tokens on:
   1. Sameness / tint-sweep candidates (candidate vs parent mean |dRGB| < min_delta_rgb)
   2. Flat untextured primitive stand-ins against a textured target (mid-band texture ratio
-     and edge-density ratio — enforces S3_REAL_ASSETS_AND_CRAFT_NOT_PRIMITIVES)
+     and edge-density ratio — enforces S3_REAL_ASSETS_AND_CRAFT_NOT_PRIMITIVES), plus optional
+     dedicated --character-crop inspection blocking stiff flat-black cutouts and smooth cone/sphere
+     hero stand-ins even inside richly textured backgrounds (CHARACTER_PRIMITIVE_OR_CUTOUT_FAIL)
+     and enforcing >=40% close-up framing (--require-closeup -> CHARACTER_TOO_SMALL_FOR_INSPECTION)
   3. Optical clipped-white blowout (RGB >= 250 share > max_blowout_share)
   4. Severe coarse luminance/palette mismatch against target
   5. 2-strike mechanism stall detection from rounds.jsonl (forces mechanism escalation
@@ -158,6 +161,10 @@ def evaluate(
     candidate_path: Path,
     parent_path: Path | None = None,
     crop: tuple[int, int, int, int] | None = None,
+    character_crop: tuple[int, int, int, int] | None = None,
+    require_closeup: bool = False,
+    min_char_height_share: float = 0.40,
+    min_char_luma_std: float = 10.0,
     min_delta_rgb: float = 3.0,
     min_midband_ratio: float = 0.35,
     min_edge_ratio: float = 0.35,
@@ -219,6 +226,54 @@ def evaluate(
             "escalate mechanism from untextured primitives to real CAD/Hunyuan3D/Blender Cycles + PBR textures."
         )
 
+    # 2b. Dedicated Hero Character Crop Gate (catches cone+sphere heroes and stiff flat-black cutouts
+    # even when the surrounding world/background is richly textured).
+    char_metrics: dict[str, float | None] = {
+        "char_height_share": None,
+        "char_midband_ratio": None,
+        "char_edge_ratio": None,
+        "char_luma_std": None,
+        "target_char_luma_std": None,
+    }
+    if character_crop is not None:
+        cx0, cy0, cx1, cy1 = character_crop
+        char_height_share = float(max(0, min(h, cy1) - max(0, cy0))) / float(max(h, 1))
+        t_char = _crop_array(target_full, character_crop)
+        c_char = _crop_array(cand_full, character_crop)
+        t_char_mid = _midband_texture_rms(t_char)
+        c_char_mid = _midband_texture_rms(c_char)
+        char_midband_ratio = float(c_char_mid / t_char_mid) if t_char_mid > 1.5 else 1.0
+        _, t_char_edge = _edge_stats(t_char)
+        _, c_char_edge = _edge_stats(c_char)
+        char_edge_ratio = float(c_char_edge / t_char_edge) if t_char_edge > 0.015 else 1.0
+        t_char_luma_std = float(np.std(_luma(t_char)))
+        c_char_luma_std = float(np.std(_luma(c_char)))
+        char_metrics = {
+            "char_height_share": round(char_height_share, 4),
+            "char_midband_ratio": round(char_midband_ratio, 3),
+            "char_edge_ratio": round(char_edge_ratio, 3),
+            "char_luma_std": round(c_char_luma_std, 3),
+            "target_char_luma_std": round(t_char_luma_std, 3),
+        }
+        if require_closeup and char_height_share < min_char_height_share:
+            failures.append("CHARACTER_TOO_SMALL_FOR_INSPECTION")
+            actions.append(
+                f"Hero character height share={char_height_share*100:.1f}% < {min_char_height_share*100:.0f}% closeup floor; "
+                "render a dedicated >=40%-height Round-0 character turnaround before staging or trailer cuts."
+            )
+        if (t_char_mid > 2.5 or t_char_luma_std > 12.0) and (
+            char_midband_ratio < min_midband_ratio
+            or char_edge_ratio < min_edge_ratio
+            or c_char_luma_std < min_char_luma_std
+        ):
+            failures.append("CHARACTER_PRIMITIVE_OR_CUTOUT_FAIL")
+            actions.append(
+                f"Hero character crop failed craft floor (midband={char_midband_ratio:.2f}, edge={char_edge_ratio:.2f}, "
+                f"luma_std={c_char_luma_std:.1f} vs target {t_char_luma_std:.1f}); "
+                "replace primitive/flat-cutout hero using multi-view Hunyuan3D-2mv/TRELLIS.2/fal-3d + Blender sculpt, "
+                "layered cloth/PBR, and skeletal rig before scene integration or video editing."
+            )
+
     # 3. Optical clipped-white blowout gate
     blow = blowout_gate.gate(candidate_path, max_share=max_blowout_share)
     if not blow["ok"]:
@@ -259,6 +314,7 @@ def evaluate(
             "candidate_edge_density": round(cand_edge, 4),
             "edge_density_ratio": round(edge_ratio, 3),
             "hero_edge_ratio": round(hero_edge_ratio, 3),
+            **char_metrics,
             "coarse_structure_corr": round(structure_corr, 4),
             "clipped_white_share": blow["clipped_white_share"],
             "mean_luma": blow["mean_luma"],
@@ -282,6 +338,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("candidate", type=Path, help="Candidate render image to gate")
     p.add_argument("--parent", type=Path, default=None, help="Parent render image for anti-sameness check")
     p.add_argument("--crop", type=str, default=None, help="Subject crop x0,y0,x1,y1")
+    p.add_argument("--character-crop", type=str, default=None, help="Hero character bounding box x0,y0,x1,y1")
+    p.add_argument("--require-closeup", action="store_true", help="Fail if --character-crop height share < --min-char-height-share")
+    p.add_argument("--min-char-height-share", type=float, default=0.40)
+    p.add_argument("--min-char-luma-std", type=float, default=10.0)
     p.add_argument("--min-delta-rgb", type=float, default=3.0)
     p.add_argument("--min-midband-ratio", type=float, default=0.35)
     p.add_argument("--min-edge-ratio", type=float, default=0.35)
@@ -297,6 +357,10 @@ def main(argv: list[str] | None = None) -> int:
             candidate_path=a.candidate,
             parent_path=a.parent,
             crop=_parse_crop(a.crop),
+            character_crop=_parse_crop(a.character_crop),
+            require_closeup=a.require_closeup,
+            min_char_height_share=a.min_char_height_share,
+            min_char_luma_std=a.min_char_luma_std,
             min_delta_rgb=a.min_delta_rgb,
             min_midband_ratio=a.min_midband_ratio,
             min_edge_ratio=a.min_edge_ratio,
