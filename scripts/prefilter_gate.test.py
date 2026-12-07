@@ -126,6 +126,42 @@ class PrefilterGateTests(unittest.TestCase):
             self.assertIn("TWO_STRIKE_STALL_ESCALATE_MECHANISM", data["failures"])
             self.assertEqual(data["stall_check"]["next_mechanism"], "FORM_SUBD")
 
+    def test_character_crop_rejects_flat_black_cutout_inside_rich_background(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            t = _save_img(d / "target.png", _make_textured_scene(1))
+            # Rich textured world background, but stiff flat-black cutout hero inside character bbox
+            arr = _make_textured_scene(5)
+            arr[60:190, 96:160] = [10.0, 10.0, 12.0]
+            c = _save_img(d / "cand.png", arr)
+            rc, data = self._run(str(t), str(c), "--character-crop", "96,60,160,190", "--require-closeup")
+            self.assertEqual(rc, 2)
+            self.assertIn("CHARACTER_PRIMITIVE_OR_CUTOUT_FAIL", data["failures"])
+            self.assertNotIn("CHARACTER_TOO_SMALL_FOR_INSPECTION", data["failures"])
+            self.assertLess(data["metrics"]["char_luma_std"], 10.0)
+
+    def test_character_crop_rejects_tiny_hero_when_closeup_required(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            t = _save_img(d / "target.png", _make_textured_scene(1))
+            c = _save_img(d / "cand.png", _make_textured_scene(3))
+            # Only 40px tall out of 256px (15.6% < 40%)
+            rc, data = self._run(str(t), str(c), "--character-crop", "100,150,140,190", "--require-closeup")
+            self.assertEqual(rc, 2)
+            self.assertIn("CHARACTER_TOO_SMALL_FOR_INSPECTION", data["failures"])
+            self.assertLess(data["metrics"]["char_height_share"], 0.40)
+
+    def test_character_crop_passes_framed_detailed_hero(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            t = _save_img(d / "target.png", _make_textured_scene(1))
+            c = _save_img(d / "cand.png", _make_textured_scene(3))
+            # 128px tall out of 256px (50% >= 40%) with rich shading & texture
+            rc, data = self._run(str(t), str(c), "--character-crop", "88,64,168,192", "--require-closeup")
+            self.assertEqual(rc, 0)
+            self.assertEqual(data["failures"], [])
+            self.assertGreaterEqual(data["metrics"]["char_height_share"], 0.40)
+
 
 if __name__ == "__main__":
     unittest.main()

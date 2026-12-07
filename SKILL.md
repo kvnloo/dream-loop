@@ -34,7 +34,7 @@ Load the single Domain Pack matching your medium **before** writing code, render
 | **Websites & Interactive UI** | [websites-ui.md](references/domains/websites-ui.md) | 3-target concept lock, `.dream-loop/themes/` branching, Plate-First hero vs. app UI, ease-out/glass craft, blowout & nav QA, 2-part cohesion judge |
 | **Still Images & Mockups** | [still-images.md](references/domains/still-images.md) | Round 0 `>=3/255` look pass, spec-driven factual prompts, high-res blank-glass mockups, `x4`->`x2` gigapixel tiling + mid-band merges, LOOK vs. CLEAR |
 | **3D, Blender & Digital Twins** | [three-d-and-twins.md](references/domains/three-d-and-twins.md) | PBR & rigged-human floor, lookdev causal order, code-only Three.js sets, camera-edited `TARGET.json`, in-world telemetry, real GPU fps receipts |
-| **Games & Key Art** | [games.md](references/domains/games.md) | Game structure before taste, in-page warps + `10 fps` frame scan, capped-`dt` reveals, exhaustive difficulty solvers, clip flicker & swapped-order noise gates |
+| **Games, Heroes & Trailers** | [games.md](references/domains/games.md) | Hard ban on primitive/cutout heroes (Round-0 `>=40%` turntable + `prefilter_gate.py --character-crop`), unified game+trailer `/10` rubric, in-page warps + `10 fps` glitch scan, capped-`dt` reveals, solvers |
 
 ## Prerequisites & Quick Reference
 
