@@ -1,0 +1,10 @@
+{
+  "seed": 107,
+  "duration_s": 5.0,
+  "throttle": 0.88,
+  "steer_amp": 0.16,
+  "boulder_count": 36,
+  "creek_z_start": 6.0,
+  "creek_z_end": 20.0,
+  "incline_deg": 21.0
+}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/electric_dreams_world.gd" id="1"]
+
+[node name="ElectricDreamsMain" type="Node3D"]
+script = ExtResource("1")

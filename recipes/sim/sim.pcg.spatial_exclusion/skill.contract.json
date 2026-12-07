@@ -1,0 +1,87 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "sim.pcg.spatial_exclusion",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "sim",
+  "description": "Deterministic spatial-communicating PCG canyon kernel for UE 5.2 Electric Dreams: 1km x 1km tiled heightfield, C2 assembly-repelled creek and drivable vehicle corridor splines, zero-overlap ecological spawning, causal shift proof, and OpenUSD PointInstancer export.",
+  "entry": {
+    "file": "impl/spatial_pcg.py",
+    "symbol": "generate_pcg_world",
+    "runtime": "python3.12"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "seed": {"type": "integer"},
+      "world_size_m": {"type": "number"},
+      "hero_core_m": {"type": "number"},
+      "assembly_x": {"type": "number"},
+      "assembly_z": {"type": "number"},
+      "assembly_radius_m": {"type": "number"},
+      "rockslide_bias": {"type": "number"},
+      "tree_density": {"type": "number"},
+      "cliff_density": {"type": "number"},
+      "enable_fallen_trees": {"type": "boolean"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "pcg_world_json": {"type": "string"},
+      "assembly_shift_eval_json": {"type": "string"},
+      "pcg_world_usda": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "pcg",
+      "spatial exclusion",
+      "procedural.*canyon",
+      "poisson.*scatter",
+      "electric dreams",
+      "creek.*spline",
+      "pointinstancer"
+    ],
+    "tool_apis": [
+      "PointInstancer",
+      "terrain_height",
+      "generate_pcg_world"
+    ],
+    "artifact_kinds": [
+      "pcg",
+      "sim",
+      "world",
+      "usd",
+      "canyon"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "calendar",
+      "email"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 60,
+    "cost_hint": "cpu_coupon_1s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 0.5
+  },
+  "provenance": {
+    "trace_ids": ["ue52-electric-dreams:-lkEOEEKYD0"],
+    "failure_ids": ["DLF-0002"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

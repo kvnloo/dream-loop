@@ -1,0 +1,17 @@
+{
+  "coat_depth_sweep": [
+    0.08,
+    1.4
+  ],
+  "dust_amount": 0.58,
+  "exports": [
+    "substrate_opal.gdshader",
+    "substrate_opal_threejs.glsl"
+  ],
+  "mud_streak_amount": 0.78,
+  "resolution": 112,
+  "samples": 10,
+  "seed": 42,
+  "skill": "blender.material.substrate_opal",
+  "version": "1.0.0"
+}

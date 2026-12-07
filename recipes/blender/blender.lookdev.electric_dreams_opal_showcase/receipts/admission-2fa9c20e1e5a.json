@@ -1,0 +1,57 @@
+{
+ "content_sha256": "2fa9c20e1e5a59af9d2bce5a3e8631a21df2c5f9f100e50b2a3907153bd9ef9e",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "e2fb151724eeca0a62815a1a33fd06020baaebb43b77d93494b0b945bd7739f6",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "b57c2cfbcc092a1db36c28f8784b1e9efe0c9d5ab95dd2bfc0c2ba404f6d7074",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.lookdev.electric_dreams_opal_showcase",
+ "ok": true,
+ "runtime": "3.12.16",
+ "sandbox": "sandbox-exec"
+}

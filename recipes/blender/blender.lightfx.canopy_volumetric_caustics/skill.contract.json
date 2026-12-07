@@ -1,0 +1,86 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "blender.lightfx.canopy_volumetric_caustics",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "blender",
+  "description": "Electric Dreams jungle Light FX rig: physical multiple-scattering sky, 3D translucent canopy leaf-gobo dapples, anisotropic Mie volumetric sunbeams, RGB-dispersed water caustics, and wet mossy rock shader.",
+  "entry": {
+    "file": "impl/canopy_lightfx.py",
+    "symbol": "setup_canopy_lightfx",
+    "runtime": "blender-bpy"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "seed": {"type": "integer"},
+      "sun_elevation_deg": {"type": "number"},
+      "sun_azimuth_deg": {"type": "number"},
+      "fog_density": {"type": "number"},
+      "fog_anisotropy": {"type": "number"},
+      "caustic_strength": {"type": "number"},
+      "canopy_density": {"type": "number"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "lightfx_hero_png": {"type": "string"},
+      "lightfx_null_png": {"type": "string"},
+      "lightfx_relight90_png": {"type": "string"},
+      "manifest_json": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "blender": "5.3.0",
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "light\\s*fx",
+      "volumetric",
+      "god[ -]?ray",
+      "caustic",
+      "canopy.*light",
+      "dappled.*sun",
+      "electric dreams"
+    ],
+    "tool_apis": [
+      "ShaderNodeVolumePrincipled",
+      "ShaderNodeTexSky",
+      "ShaderNodeBsdfTranslucent"
+    ],
+    "artifact_kinds": [
+      "lighting",
+      "atmosphere",
+      "lookdev",
+      "3d",
+      "blender"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "calendar",
+      "email"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 120,
+    "cost_hint": "cpu_coupon_5s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 6.0
+  },
+  "provenance": {
+    "trace_ids": ["ue52-electric-dreams:-lkEOEEKYD0"],
+    "failure_ids": ["DLF-0001"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

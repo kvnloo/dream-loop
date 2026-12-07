@@ -1,0 +1,57 @@
+{
+ "content_sha256": "dcff57cae36e143e8586235751499a4de616ae7f182876dc46eb9f7e30d42dbd",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "def62e8d2581cbefaae032c11a8b4a025fcf9bcb047b6ed6cb319881947eb219",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "aa971dfa749943466cd37443ed34ecf9bbaca0278d0399171e4fc16b461c1eca",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.lightfx.canopy_volumetric_caustics",
+ "ok": true,
+ "runtime": "3.12.16",
+ "sandbox": "sandbox-exec"
+}

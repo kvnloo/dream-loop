@@ -1,0 +1,57 @@
+{
+ "content_sha256": "bb152d5f2db79569d1d29ce931da4f0a5c9ee8d3198f4e6bd2eaae081b7b1337",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "fff7a6d689cd6d3df31298e0c14335b4a83827aba2537830d4b914c66a4140e8",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "d8ab1255a8d4a3f497dd67abf64c81fd6aae9446aaea6af4a275f2580f519d0f",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.etude.electric_dreams_full_demo",
+ "ok": true,
+ "runtime": "3.12.16",
+ "sandbox": "sandbox-exec"
+}

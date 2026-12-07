@@ -1,0 +1,11 @@
+{
+  "coat_depth": 0.34,
+  "dust_amount": 0.65,
+  "flake_scale": 50.0,
+  "mud_streak_amount": 0.75,
+  "parallax_depth": 0.024,
+  "resolution": 96,
+  "samples": 8,
+  "seed": 202,
+  "sun_azimuth_deg": 78.0
+}

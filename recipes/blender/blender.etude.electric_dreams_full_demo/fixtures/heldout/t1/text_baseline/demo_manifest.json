@@ -1,0 +1,28 @@
+{
+  "acts": [
+    "act1_creek_drive.png",
+    "act2_opal_clean.png",
+    "act2_opal_dust.png",
+    "act3_pcg_left.png",
+    "act3_pcg_right.png",
+    "act4_scale_reveal.png"
+  ],
+  "audio": "electric_dreams_audio.wav",
+  "composed_from": [
+    "blender.lookdev.electric_dreams_opal_showcase",
+    "sim.pcg.spatial_exclusion",
+    "godot.vehicle.jolt_offroad",
+    "audio.dsp.electric_jungle_ambisonics"
+  ],
+  "mode": "keyframes",
+  "pcg_instances": 523,
+  "resolution": [
+    160,
+    90
+  ],
+  "samples": 6,
+  "seed": 42,
+  "skill": "blender.etude.electric_dreams_full_demo",
+  "telemetry_frames": 300,
+  "version": "1.0.0"
+}

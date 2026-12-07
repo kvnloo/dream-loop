@@ -1,0 +1,97 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "audio.dsp.electric_jungle_ambisonics",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "audio",
+  "description": "Cinema-grade 48 kHz 16-bit stereo MetaSounds-parity DSP synthesizer for Electric Dreams: 4-wheel independent EV inverter whine, tire-gravel and modal rock-clatter foley, interactive creek water splash, and 1st-order Ambisonics (B-format W/X/Y/Z) binaural jungle soundscape with ILD and fractional-sample ITD.",
+  "entry": {
+    "file": "impl/motor_ambisonics.py",
+    "symbol": "synthesize_electric_jungle_ambisonics",
+    "runtime": "python3.12"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "seed": {"type": "integer"},
+      "duration_s": {"type": "number"},
+      "sample_rate": {"type": "integer"},
+      "rpm_curve": {
+        "type": "array",
+        "items": {"type": "array", "items": {"type": "number"}}
+      },
+      "creek_window": {
+        "type": "array",
+        "items": {"type": "number"}
+      },
+      "slip_level": {"type": "number"},
+      "ambisonic_jungle_gain": {"type": "number"},
+      "rock_impacts": {
+        "type": "array",
+        "items": {"type": "object"}
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "audio_wav": {"type": "string"},
+      "audio_manifest_json": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "python": "3.12",
+    "sample_rate": 48000
+  },
+  "triggers": {
+    "task_regex": [
+      "ambisonic",
+      "binaural",
+      "electric motor.*audio",
+      "metasound",
+      "creek.*splash.*audio",
+      "jungle.*soundscape",
+      "electric dreams.*audio",
+      "procedural.*wav"
+    ],
+    "tool_apis": [
+      "wave.open",
+      "array.array",
+      "b_format_encode",
+      "binaural_decode"
+    ],
+    "artifact_kinds": [
+      "audio",
+      "wav",
+      "dsp",
+      "ambisonics",
+      "soundscape"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "calendar",
+      "email",
+      "shader"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 60,
+    "cost_hint": "cpu_coupon_1s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 1.5
+  },
+  "provenance": {
+    "trace_ids": ["ue52-electric-dreams:-lkEOEEKYD0"],
+    "failure_ids": ["DLF-0001"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

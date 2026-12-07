@@ -1,0 +1,25 @@
+{
+  "composed_from": [
+    "blender.material.substrate_opal",
+    "blender.lightfx.canopy_volumetric_caustics"
+  ],
+  "exports": [
+    "substrate_opal.gdshader",
+    "substrate_opal_threejs.glsl"
+  ],
+  "resolution": [
+    160,
+    90
+  ],
+  "samples": 8,
+  "seed": 42,
+  "shots": [
+    "01_car_paint.png",
+    "02_opal_clean.png",
+    "03_opal_dust.png",
+    "04_relight_90deg.png",
+    "05_hero_macro_crop.png"
+  ],
+  "skill": "blender.lookdev.electric_dreams_opal_showcase",
+  "version": "1.0.0"
+}

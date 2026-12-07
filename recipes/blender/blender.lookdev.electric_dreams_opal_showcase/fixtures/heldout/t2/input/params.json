@@ -1,0 +1,11 @@
+{
+  "dust_amount": 0.58,
+  "exposure": 0.3,
+  "flake_scale": 40.0,
+  "mud_streak_amount": 0.8,
+  "resolution_x": 144,
+  "resolution_y": 81,
+  "samples": 8,
+  "seed": 303,
+  "sun_azimuth_deg": 114.0
+}

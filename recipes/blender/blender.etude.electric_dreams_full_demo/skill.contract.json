@@ -1,0 +1,95 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "blender.etude.electric_dreams_full_demo",
+  "version": "1.0.0",
+  "level": 3,
+  "domain": "blender",
+  "description": "Full 4-act Unreal Engine 5.2 Electric Dreams OSS vertical-slice etude composing Substrate Black Opal v2, Canopy Volumetric/Caustics Light FX, Spatial-Communicating PCG Karst Canyon, Godot Jolt 4-Wheel Off-Road Telemetry, and 48 kHz Procedural Motor+Jungle Ambisonics.",
+  "entry": {
+    "runtime": "blender-bpy",
+    "file": "impl/electric_dreams_full_demo.py"
+  },
+  "inputs": {
+    "params.json": "Scene resolution, samples, seed, mode (keyframes|cinema), PCG assembly parameters, and optional Jolt telemetry.json"
+  },
+  "outputs": {
+    "act1_creek_drive.png": "Act 1 off-road Rivian R1T driving through sunlit jungle creek with Jolt tumbling boulders and bending ferns",
+    "act2_opal_clean.png": "Act 2 live Substrate Black Opal v2 door hero macro",
+    "act2_opal_dust.png": "Act 2 Substrate Black Opal v2 + C1 top-layer dust & diagonal lower-door mud streaks",
+    "act3_pcg_left.png": "Act 3 spatial-communicating PCG canyon with movable assembly shifted left",
+    "act3_pcg_right.png": "Act 3 spatial-communicating PCG canyon with movable assembly shifted right (re-carved creek & path)",
+    "act4_scale_reveal.png": "Act 4 sweeping high-altitude reveal of layered mossy limestone karst spires & misty valley",
+    "electric_dreams_audio.wav": "Synchronized 48 kHz 16-bit stereo MetaSounds-parity 4-motor + creek + jungle Ambisonics audio",
+    "pcg_world.json": "Deterministic spatial PCG canyon World IR",
+    "pcg_world.usda": "OpenUSD ASCII PointInstancer scene manifest",
+    "demo_manifest.json": "Full composition metadata and verification receipts"
+  },
+  "requires": [
+    {
+      "id": "blender.lookdev.electric_dreams_opal_showcase",
+      "min_version": "1.0.0"
+    },
+    {
+      "id": "sim.pcg.spatial_exclusion",
+      "min_version": "1.0.0"
+    },
+    {
+      "id": "godot.vehicle.jolt_offroad",
+      "min_version": "1.0.0"
+    },
+    {
+      "id": "audio.dsp.electric_jungle_ambisonics",
+      "min_version": "1.0.0"
+    }
+  ],
+  "env_pin": {
+    "blender": "5.3.0",
+    "godot": "4.7.2",
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "electric dreams",
+      "full.*demo",
+      "unreal 5\\.2.*demo",
+      "off-?road.*opal.*pcg",
+      "4-act.*tech demo"
+    ],
+    "tool_apis": [
+      "bpy.ops.render.render",
+      "build_substrate_opal_material",
+      "generate_pcg_world",
+      "synthesize_electric_jungle_ambisonics"
+    ],
+    "artifact_kinds": [
+      "etude",
+      "demo",
+      "lookdev",
+      "cinema",
+      "blender"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "calendar",
+      "email"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "timeout_s": 120
+  },
+  "effects": {
+    "network": false,
+    "filesystem": "out_dir_only"
+  },
+  "provenance": {
+    "source": "UE 5.2 Electric Dreams case study (-lkEOEEKYD0)",
+    "failure_ids": [
+      "DLF-0011",
+      "DLF-0012",
+      "DLF-0013"
+    ]
+  },
+  "license": "MIT"
+}

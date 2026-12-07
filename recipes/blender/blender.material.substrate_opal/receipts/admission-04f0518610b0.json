@@ -1,0 +1,57 @@
+{
+ "content_sha256": "04f0518610b0907d44bf2268618b033775fa32f3ce4fc1046c380e9d892dfcca",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "2f7511204a0f1e41561433c857e4615affc06b6bb6f0440153cd075e1127c4cc",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "a61596ba738427480a24359a4e280f9774de1f6ec7bd38e25096cf0538e56b18",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.material.substrate_opal",
+ "ok": true,
+ "runtime": "3.12.16",
+ "sandbox": "sandbox-exec"
+}

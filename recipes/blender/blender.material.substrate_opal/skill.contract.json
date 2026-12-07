@@ -1,0 +1,85 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "blender.material.substrate_opal",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "blender",
+  "description": "Substrate-grade 3-slab Black Opal material (Snell-parallax faceted crystal iridescence, Beer-Lambert clearcoat absorption, C1 top-layer dust/mud streaks) for Blender 5.3 + Godot/Three.js shader export.",
+  "entry": {
+    "file": "impl/substrate_opal.py",
+    "symbol": "build_substrate_opal_material",
+    "runtime": "blender-bpy"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "seed": {"type": "integer"},
+      "opal_mode": {"type": "string", "enum": ["paint", "opal", "opal_dust"]},
+      "flake_scale": {"type": "number"},
+      "parallax_depth": {"type": "number"},
+      "coat_depth": {"type": "number"},
+      "dust_amount": {"type": "number"},
+      "mud_streak_amount": {"type": "number"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "metrics_json": {"type": "string"},
+      "opal_clean_png": {"type": "string"},
+      "opal_dust_png": {"type": "string"},
+      "godot_shader": {"type": "string"},
+      "threejs_shader": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "blender": "5.3.0",
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "opal",
+      "substrate",
+      "iridescen",
+      "layered material",
+      "clearcoat.*dust",
+      "electric dreams"
+    ],
+    "tool_apis": [
+      "ShaderNodeBsdfPrincipled",
+      "ShaderNodeTexVoronoi",
+      "ShaderNodeMixShader"
+    ],
+    "artifact_kinds": [
+      "material",
+      "lookdev",
+      "3d",
+      "blender"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "calendar",
+      "email"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 120,
+    "cost_hint": "cpu_coupon_3s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 4.0
+  },
+  "provenance": {
+    "trace_ids": ["ue52-electric-dreams:-lkEOEEKYD0"],
+    "failure_ids": ["DLF-0001"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

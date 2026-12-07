@@ -1,0 +1,57 @@
+{
+ "content_sha256": "f2731831ed9d676adba142859690c491bcefde15c40e35c2530ec47483ae0b0e",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "dae5ea359d6af725cc9755b8449d13eff631ae615a2e5c90c432cac92130242f",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "1d4f78db8cfc117e0278a05163d96d5c01e1747c6d4a0773648e2b0aa89ebb71",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "sim.pcg.spatial_exclusion",
+ "ok": true,
+ "runtime": "3.12.16",
+ "sandbox": "sandbox-exec"
+}
