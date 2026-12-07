@@ -1,6 +1,6 @@
 # Domain Pack: Games, Playable Arenas & Game Key Art
 
-When to load: building or refining WebGL/HTML5 browser games, playable levels/arenas, or game key-art iteration loops.
+When to load: building or refining Godot, WebGL/HTML5, or native games, playable levels/arenas, or game key-art iteration loops.
 
 ## Contents
 
@@ -8,6 +8,7 @@ When to load: building or refining WebGL/HTML5 browser games, playable levels/ar
 - [2. Deterministic Capture & Glitch-Free Warps](#2-deterministic-capture--glitch-free-warps)
 - [3. Playable Mechanics, Solvers & Touch Controls](#3-playable-mechanics-solvers--touch-controls)
 - [4. Judging Clips, Multi-Beat Runs & Post-Process Effects](#4-judging-clips-multi-beat-runs--post-process-effects)
+- [5. Reference Games & Engine Resources](#5-reference-games--engine-resources)
 
 ---
 
@@ -34,3 +35,12 @@ When to load: building or refining WebGL/HTML5 browser games, playable levels/ar
 - **Guard against swapped-order flip & LLM score noise:** When side-by-side A/B judges flip picks on swapped order, add independent candidate-vs-target scoring averaged across `>= 2` fresh sessions per arm plus a byte-identical parent-vs-parent null pair to establish the noise floor (`+-0.7` to `0.9` swing on untouched beats is normal in single reads). Capture stochastic/live clips deterministically before scoring.
 - **Match edit scope to keep rules:** Local asset kits move worked close-up crops by `+0.4..+0.6` while moving a 6-beat global average by under `+0.2` — pick whole-frame or multi-beat upgrades when promotion averages across shots.
 - **Gate post-process "magic" passes quantitatively:** Score light shafts, fog rays, and GPU particle/streak passes on identical fixed shots against the parent *plus* mean luminance diff; drop washes that simply lift black levels `+5..10 L` or streak fields that read as sensor scratches after at most two variants.
+
+## 5. Reference Games & Engine Resources
+
+Curated game craft benchmarks and build workflows to study before choosing an engine, art pipeline, or UI/HUD language:
+
+- **Drawings → Playable Stylized Action-RPG in 6 Weeks (Opus 5.5 + Godot)** — [Post (`@Jakeronthia_`)](https://x.com/Jakeronthia_/status/2129834022889230550) · [Original Video (`@kaizennpro`)](https://x.com/kaizennpro/status/2129690546931212289) *(added 2026-12-07)*
+  - **Engine & scope:** Native **Godot** stylized top-down/isometric action-RPG built from hand drawings in 6 weeks with Claude Opus 5.5 (no prior coding or game-dev background), demonstrating rapid end-to-end world, combat, weather, co-op, and UI craft without defaulting to raw browser Canvas/Three.js.
+  - **Visual & shader craft to study:** Lush painterly waving grass/foliage shaders, lavender/flower biome patches, dirt-path terrain blending, mossy carved-stone ruins and giant stone-hand landmarks, high-contrast red-cloak hero silhouette readability, and dynamic weather/lighting transitions (sunny meadow → dark misty night with glowing monster eyes).
+  - **Combat, multiplayer & diegetic UI:** Crisp melee slash arcs + floating damage numbers, up-to-4-player co-op monster hunting (`Hunt together`), and a hand-illustrated parchment **Forge / Armor** crafting menu (stat delta preview `0 → 12 +12`, rarity badge, perk, ingredient counts, bottom hotkey strip) styled to match the game world rather than generic dark-glass overlays.
