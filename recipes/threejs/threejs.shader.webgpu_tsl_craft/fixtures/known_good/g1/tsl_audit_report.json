@@ -1,0 +1,10 @@
+{
+  "error_count": 0,
+  "findings": [],
+  "material_count": 2,
+  "ok": true,
+  "schema": "director.webgpu_tsl.audit.v1",
+  "storage_buffer_count": 2,
+  "uniform_count": 3,
+  "warning_count": 0
+}

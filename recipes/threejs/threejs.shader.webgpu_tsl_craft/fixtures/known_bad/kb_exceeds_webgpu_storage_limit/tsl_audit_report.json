@@ -1,0 +1,17 @@
+{
+  "error_count": 1,
+  "findings": [
+    {
+      "code": "storage_binding_exceeds_limit",
+      "detail": "buffer positions (160000000 B) exceeds effective maxStorageBufferBindingSize (134217728 B); request higher requiredLimits",
+      "scope": "compute:positions",
+      "severity": "error"
+    }
+  ],
+  "material_count": 1,
+  "ok": false,
+  "schema": "director.webgpu_tsl.audit.v1",
+  "storage_buffer_count": 1,
+  "uniform_count": 1,
+  "warning_count": 0
+}

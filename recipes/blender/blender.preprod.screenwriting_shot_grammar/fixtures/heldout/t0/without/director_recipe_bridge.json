@@ -1,0 +1,131 @@
+{
+  "downstream_skills": [
+    "blender.motion.curve_doctrine",
+    "threejs.shader.webgpu_tsl_craft"
+  ],
+  "format": "commercial_15s",
+  "fps": 30,
+  "render_tasks": [
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        0,
+        36
+      ],
+      "framing": "ECU",
+      "props": [
+        "clay_chassis"
+      ],
+      "render_target": "blender",
+      "scene_id": "ClayHook",
+      "shot_id": "S01"
+    },
+    {
+      "camera_move": "orbit",
+      "frame_range": [
+        36,
+        90
+      ],
+      "framing": "WS",
+      "props": [
+        "livery_decal"
+      ],
+      "render_target": "blender",
+      "scene_id": "ClayHook",
+      "shot_id": "S02"
+    },
+    {
+      "camera_move": "track",
+      "frame_range": [
+        90,
+        165
+      ],
+      "framing": "MACRO",
+      "props": [
+        "sponsor_emblem"
+      ],
+      "render_target": "blender",
+      "scene_id": "Lookdev Proof",
+      "shot_id": "S03"
+    },
+    {
+      "camera_move": "pull_out",
+      "frame_range": [
+        165,
+        240
+      ],
+      "framing": "TOP_DOWN",
+      "props": [
+        "contact_grid"
+      ],
+      "render_target": "blender",
+      "scene_id": "Lookdev Proof",
+      "shot_id": "S04"
+    },
+    {
+      "camera_move": "dolly_zoom",
+      "frame_range": [
+        240,
+        330
+      ],
+      "framing": "MS",
+      "props": [
+        "headlights"
+      ],
+      "render_target": "blender",
+      "scene_id": "Lookdev Proof",
+      "shot_id": "S05"
+    },
+    {
+      "camera_move": "rack_focus",
+      "frame_range": [
+        330,
+        384
+      ],
+      "framing": "CU",
+      "props": [
+        "halation_shader"
+      ],
+      "render_target": "blender",
+      "scene_id": "SplitPayoff",
+      "shot_id": "S06"
+    },
+    {
+      "camera_move": "static",
+      "frame_range": [
+        384,
+        450
+      ],
+      "framing": "WS",
+      "props": [
+        "brand_mark"
+      ],
+      "render_target": "fframes",
+      "scene_id": "SplitPayoff",
+      "shot_id": "S07"
+    }
+  ],
+  "schema": "director.recipe_bridge.v1",
+  "seam_skeleton": [
+    {
+      "axis": "x",
+      "cut": 3.0,
+      "cut_frame": 90,
+      "dir": -1,
+      "id": "ClayHook->Lookdev Proof",
+      "technique": "cut_the_curve",
+      "third_element": "motion_vector"
+    },
+    {
+      "axis": "z",
+      "cut": 11.0,
+      "cut_frame": 330,
+      "dir": -1,
+      "id": "Lookdev Proof->SplitPayoff",
+      "technique": "inverse_zoom_through",
+      "third_element": "match_cut"
+    }
+  ],
+  "title": "Dakar T5 Carbon Reveal",
+  "total_frames": 450
+}

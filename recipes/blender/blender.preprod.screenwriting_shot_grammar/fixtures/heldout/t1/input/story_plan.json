@@ -1,0 +1,194 @@
+{
+  "beats": {
+    "hook_s": 1.4
+  },
+  "format": "commercial_30s",
+  "fps": 30,
+  "premise": {
+    "controlling_cause": "code-driven seams and shaders hold frame-exact continuity",
+    "controlling_value": "deterministic craft outpaces ad-hoc editing",
+    "final_image": "Silk-smooth 60fps multi-scene film landing on a clean wordmark hold",
+    "logline": "A designer abandons brittle slide-deck videos when a deterministic Rust engine compiles motion curves in real time.",
+    "opening_image": "Cluttered timeline freezing mid-export with a glaring white flash frame",
+    "premise_count": 1
+  },
+  "scenes": [
+    {
+      "act": 1,
+      "duration_s": 6.0,
+      "id": "PainHook",
+      "shots": [
+        {
+          "action": "Export meter stalls at ninety-nine percent as white flash clips the preview",
+          "audio_cue": "glitch_stop",
+          "camera_move": "push_in",
+          "duration_s": 1.4,
+          "framing": "CU",
+          "id": "C01",
+          "props": [
+            "progress_ui"
+          ],
+          "render_target": "fframes",
+          "subject": "Progress bar"
+        },
+        {
+          "action": "Pointer sweeps up from off-screen and slams the compile trigger",
+          "audio_cue": "cursor_click",
+          "camera_move": "pan",
+          "duration_s": 2.4,
+          "framing": "MCU",
+          "id": "C02",
+          "props": [
+            "cursor"
+          ],
+          "render_target": "fframes",
+          "subject": "Oversized cursor"
+        },
+        {
+          "action": "Scene cards snap onto a single leftward current line",
+          "audio_cue": "snap_cascade",
+          "camera_move": "track",
+          "duration_s": 2.2,
+          "framing": "MS",
+          "id": "C03",
+          "props": [
+            "ledger_card"
+          ],
+          "render_target": "fframes",
+          "subject": "Vector ledger"
+        }
+      ],
+      "turning_point_mechanism": "action",
+      "value_at_stake": "flow vs friction",
+      "value_close": "-",
+      "value_open": "+"
+    },
+    {
+      "act": 2,
+      "duration_s": 16.0,
+      "id": "EngineDemo",
+      "is_act_climax": true,
+      "shots": [
+        {
+          "action": "WebGPU TSL shader sweeps metallic reflections across the product chassis",
+          "audio_cue": "synth_arp",
+          "camera_move": "orbit",
+          "duration_s": 3.5,
+          "framing": "WS",
+          "id": "C04",
+          "props": [
+            "tsl_rig"
+          ],
+          "render_target": "threejs",
+          "subject": "3D product rig"
+        },
+        {
+          "action": "Feature rows nudge left in three phases to reveal live loudness meters",
+          "audio_cue": "whoosh_soft",
+          "camera_move": "track",
+          "duration_s": 4.0,
+          "framing": "INSERT",
+          "id": "C05",
+          "props": [
+            "lufs_meter"
+          ],
+          "render_target": "fframes",
+          "subject": "Nudge curve"
+        },
+        {
+          "action": "Reference and candidate frames align pixel-for-pixel across a vertical wipe",
+          "audio_cue": "wipe_chime",
+          "camera_move": "push_in",
+          "duration_s": 4.5,
+          "framing": "MS",
+          "id": "C06",
+          "props": [
+            "wipe_bar"
+          ],
+          "render_target": "blender",
+          "subject": "Split compare"
+        },
+        {
+          "action": "Word-timed rail glides across bottom center while climax word locks behind subject",
+          "audio_cue": "perc_build",
+          "camera_move": "rack_focus",
+          "duration_s": 4.0,
+          "framing": "CU",
+          "id": "C07",
+          "props": [
+            "caption_rail"
+          ],
+          "render_target": "fframes",
+          "subject": "Caption rail"
+        }
+      ],
+      "transition_in": {
+        "axis": "x",
+        "dir": -1,
+        "technique": "cut_the_curve",
+        "third_element": "motion_vector"
+      },
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "drift vs precision",
+      "value_close": "+",
+      "value_open": "-"
+    },
+    {
+      "act": 3,
+      "duration_s": 8.0,
+      "id": "LaunchClose",
+      "shots": [
+        {
+          "action": "Twelve finished scenes interlock into one continuous reel at full speed",
+          "audio_cue": "drop_hit",
+          "camera_move": "pull_out",
+          "duration_s": 3.0,
+          "framing": "EWS",
+          "id": "C08",
+          "props": [
+            "film_strip"
+          ],
+          "render_target": "fframes",
+          "subject": "Full film strip"
+        },
+        {
+          "action": "Green zero-error verification stamp locks beside the final render hash",
+          "audio_cue": "lock_tone",
+          "camera_move": "push_in",
+          "duration_s": 2.5,
+          "framing": "MS",
+          "id": "C09",
+          "props": [
+            "receipt_badge"
+          ],
+          "render_target": "fframes",
+          "subject": "CLI receipt"
+        },
+        {
+          "action": "Clean wordmark and install command hold steady on dark studio ground",
+          "audio_cue": "tail_reverb",
+          "camera_move": "static",
+          "duration_s": 2.5,
+          "framing": "WS",
+          "id": "C10",
+          "props": [
+            "wordmark"
+          ],
+          "render_target": "fframes",
+          "subject": "Wordmark CTA"
+        }
+      ],
+      "transition_in": {
+        "axis": "z",
+        "dir": -1,
+        "technique": "inverse_zoom_through",
+        "third_element": "sound_bridge"
+      },
+      "turning_point_mechanism": "action",
+      "value_at_stake": "uncertainty vs confidence",
+      "value_close": "-",
+      "value_open": "+"
+    }
+  ],
+  "title": "Zero-Slop Engine 30s Launch"
+}

@@ -87,6 +87,12 @@ is not an OS sandbox; only run reviewed project code.
 `scripts/loop-state.mjs` retains the fork's v1 append-only API; see [evals](evals.md)
 for v2 sidecars and single-writer limits. No offline replay optimizer ships here.
 
+## Craft validators & compilers (VESL-backed)
+
+- `motion_curve_doctrine.py SPEC.json [--out-dir DIR] [--json]` — validates motion-doctrine seam vector laws, Z scale-sign continuity, anti-linear easing, 3-phase nudge curves, beat grids, and caption safe-area geometry; compiles `blender_fcurves.json`, `seam_ledger_compiled.json`, and `energy_curve.json` (exit `0` ok, `2` violations, `1` bad input). See [motion curve doctrine](craft/motion-curve-doctrine.md).
+- `webgpu_tsl_craft.py BUNDLE.json [--source SHADER.js] [--out-dir DIR] [--json]` — lints Three.js WebGPU/TSL shader idioms (silent `If()` JS reassignment, deprecated r178–r183 APIs, blocking `await device.lost`), PBR node-material invariants, and WGSL-aligned storage buffer limits; emits `material_uniform_manifest.json`, `webgpu_limits_plan.json`, and `normalized_tsl_header.js` (exit `0` ok, `2` violations, `1` bad input). See [WebGPU / TSL craft](craft/webgpu-tsl-craft.md).
+- `screenwriting_shot_grammar.py STORY_PLAN.json|yaml [--out-dir DIR] [--validate-schema] [--json]` — lints commercial spots (`15s`/`30s`/`60s`) and 3-act narratives for controlling idea, beat proportions, scene value turns, filmable action lines, and third-element transitions; emits [shot-plan.schema.json](shot-plan.schema.json)-compliant `shot_plan.json`, `director_recipe_bridge.json`, and `shots_table.md` (exit `0` ok, `2` violations, `1` bad input). See [screenwriting & shot grammar](craft/screenwriting-shot-grammar.md).
+
 ## Retained helper boundaries
 
 [Compatibility](compatibility.md) indexes legacy schemas, image-backend discovery, Classic/Pro/Plus, Fal and local capture. Main's Fal and preview implementations/tests are retained, including path/download checks and `/__compare`; these are not replaced by earlier v2 copies. [Tiled mesh maps](tiled-mesh.md) use `tile_grid.py` (split/stitch, with documented divisible-grid and scaled-overlap limits), distinct from the native diagnostic tile splitter above.

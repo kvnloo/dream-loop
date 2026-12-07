@@ -1,0 +1,98 @@
+{
+  "bins": [
+    {
+      "active_curves": 1,
+      "energy": 0.18,
+      "seam_energy": 0.0,
+      "second": 0
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 1
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 2
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.3909,
+      "seam_energy": 0.3909,
+      "second": 3
+    },
+    {
+      "active_curves": 1,
+      "energy": 0.5709,
+      "seam_energy": 0.3909,
+      "second": 4
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 5
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 6
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 7
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 8
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.5,
+      "seam_energy": 0.5,
+      "second": 9
+    },
+    {
+      "active_curves": 1,
+      "energy": 0.68,
+      "seam_energy": 0.5,
+      "second": 10
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 11
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 12
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 13
+    },
+    {
+      "active_curves": 0,
+      "energy": 0.0,
+      "seam_energy": 0.0,
+      "second": 14
+    }
+  ],
+  "bpm": 120.0,
+  "duration_s": 15.0,
+  "fps": 30,
+  "schema": "director.energy_curve.v1"
+}

@@ -16,13 +16,45 @@
     "blender.commercial.weave_concept_to_photoshoot"
    ]
   },
+  "blender.motion.curve_doctrine": {
+   "a": 4.0,
+   "b": 1.0,
+   "cap_id": "blender.motion.curve_doctrine",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.0,
+   "last_practiced": 1796620300,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.8,
+   "skill_ids": [
+    "blender.motion.curve_doctrine"
+   ]
+  },
+  "blender.preprod.screenwriting_shot_grammar": {
+   "a": 4.0,
+   "b": 1.0,
+   "cap_id": "blender.preprod.screenwriting_shot_grammar",
+   "defect_ids": [],
+   "domain": "blender",
+   "gap_weight": 0.0,
+   "last_practiced": 1796620900,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.8,
+   "skill_ids": [
+    "blender.preprod.screenwriting_shot_grammar"
+   ]
+  },
   "cad.forma.parametric_hero_rig": {
    "a": 1.0,
    "b": 2.0,
    "cap_id": "cad.forma.parametric_hero_rig",
    "defect_ids": [],
    "domain": "blender",
-   "gap_weight": 1.999951865,
+   "gap_weight": 1.996318374,
    "last_practiced": 1796614110,
    "level_state": null,
    "n_trials": 1,
@@ -36,7 +68,7 @@
    "cap_id": "glsl.gen_effect.comfyui_uniform_compiler",
    "defect_ids": [],
    "domain": "threejs",
-   "gap_weight": 0.999959888,
+   "gap_weight": 0.998143172,
    "last_practiced": 1796614050,
    "level_state": null,
    "n_trials": 1,
@@ -50,7 +82,7 @@
    "cap_id": "godot.compute.acerola_postfx_pass",
    "defect_ids": [],
    "domain": "godot",
-   "gap_weight": 0.99996791,
+   "gap_weight": 0.998151179,
    "last_practiced": 1796614080,
    "level_state": null,
    "n_trials": 1,
@@ -58,13 +90,29 @@
    "p_hat": 0.3333333333333333,
    "skill_ids": []
   },
+  "threejs.shader.webgpu_tsl_craft": {
+   "a": 4.0,
+   "b": 1.0,
+   "cap_id": "threejs.shader.webgpu_tsl_craft",
+   "defect_ids": [],
+   "domain": "threejs",
+   "gap_weight": 0.0,
+   "last_practiced": 1796620600,
+   "level_state": null,
+   "n_trials": 3,
+   "n_unknown": 0,
+   "p_hat": 0.8,
+   "skill_ids": [
+    "threejs.shader.webgpu_tsl_craft"
+   ]
+  },
   "video.odiff.perceptual_frame_gate": {
    "a": 1.0,
    "b": 2.0,
    "cap_id": "video.odiff.perceptual_frame_gate",
    "defect_ids": [],
    "domain": "sim",
-   "gap_weight": 0.999983955,
+   "gap_weight": 0.998167195,
    "last_practiced": 1796614140,
    "level_state": null,
    "n_trials": 1,
@@ -73,5 +121,5 @@
    "skill_ids": []
   }
  },
- "now": 1796614200.0
+ "now": 1796621000.0
 }

@@ -1,0 +1,30 @@
+{
+  "error_count": 3,
+  "findings": [
+    {
+      "code": "passive_act2_entry",
+      "detail": "protagonist must actively choose Break into Act 2 (protagonist_chose_act2=true)",
+      "scope": "beats",
+      "severity": "error"
+    },
+    {
+      "code": "midpoint_ail_same_polarity",
+      "detail": "midpoint (false_victory) and all_is_lost (false_victory) must be polar opposites (Snyder)",
+      "scope": "beats",
+      "severity": "error"
+    },
+    {
+      "code": "deus_ex_machina_after_midpoint",
+      "detail": "coincidence_after_midpoint forbidden (McKee: never resolve post-midpoint turns by coincidence)",
+      "scope": "beats",
+      "severity": "error"
+    }
+  ],
+  "format": "three_act_short",
+  "ok": false,
+  "scene_count": 4,
+  "schema": "director.screenwriting_shot_grammar.report.v1",
+  "shot_count": 8,
+  "total_duration_s": 120.0,
+  "warning_count": 0
+}

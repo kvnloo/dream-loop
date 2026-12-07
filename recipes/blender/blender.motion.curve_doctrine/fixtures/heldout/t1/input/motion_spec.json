@@ -1,0 +1,150 @@
+{
+  "canvas": {
+    "bpm": 128.0,
+    "composition_center_y": 960.0,
+    "critical_text_boxes": [],
+    "face_boxes": [
+      {
+        "x0": 300,
+        "x1": 780,
+        "y0": 260,
+        "y1": 820
+      }
+    ],
+    "fps": 30,
+    "height": 1920,
+    "stage_ground_opaque": true,
+    "width": 1080
+  },
+  "captions": [
+    {
+      "box": {
+        "x0": 120,
+        "x1": 960,
+        "y0": 1120,
+        "y1": 1220
+      },
+      "end": 3.5,
+      "font_px": 48,
+      "id": "p1",
+      "kind": "rail",
+      "start": 0.3,
+      "text": "Portrait safe area stops above UI"
+    },
+    {
+      "end": 3.9,
+      "font_px": 48,
+      "id": "p2",
+      "kind": "drop",
+      "start": 3.5,
+      "text": "um uh"
+    }
+  ],
+  "cascades": [
+    {
+      "id": "title_waterfall",
+      "items": [
+        {
+          "dur": 0.18,
+          "ease": "power4.out",
+          "opacity_fade_dur": 0.0,
+          "start_time": 0.1,
+          "target": "#w1",
+          "y_offset": 72.0
+        },
+        {
+          "dur": 0.15,
+          "ease": "power4.out",
+          "opacity_fade_dur": 0.0,
+          "start_time": 0.26,
+          "target": "#w2",
+          "y_offset": 46.0
+        },
+        {
+          "dur": 0.12,
+          "ease": "expo.out",
+          "opacity_fade_dur": 0.0,
+          "start_time": 0.39,
+          "target": "#w3",
+          "y_offset": 38.0
+        }
+      ],
+      "kind": "waterfall_entry"
+    }
+  ],
+  "current_dir": {
+    "axis": "x",
+    "dir": -1
+  },
+  "scenes": [
+    {
+      "duration_s": 5.0,
+      "id": "ColdOpen",
+      "sustained_route": "staged_reveals",
+      "tweens": []
+    },
+    {
+      "duration_s": 12.0,
+      "id": "FeatureWalk",
+      "sustained_route": "cursor_led_action",
+      "tweens": []
+    },
+    {
+      "climax_pause_s": 0.5,
+      "duration_s": 13.0,
+      "id": "ClimaxReveal",
+      "sustained_route": "animated_sequences",
+      "tweens": []
+    }
+  ],
+  "seams": [
+    {
+      "cut": 5.0,
+      "entry": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.38,
+        "ease": "power4.out",
+        "from": 130.0,
+        "selector": "#el-walk",
+        "to": 0.0
+      },
+      "exit": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.3,
+        "ease": "power4.in",
+        "from": 0.0,
+        "selector": "#el-open",
+        "to": -130.0
+      },
+      "id": "open->walk",
+      "technique": "cut_the_curve",
+      "type": "cut"
+    },
+    {
+      "cut": 17.0,
+      "entry": {
+        "axis": "y",
+        "dir": -1,
+        "dur": 0.42,
+        "ease": "power4.out",
+        "from": 220.0,
+        "selector": "#el-climax",
+        "to": 0.0
+      },
+      "exit": {
+        "axis": "y",
+        "dir": -1,
+        "dur": 0.34,
+        "ease": "power4.in",
+        "from": 0.0,
+        "selector": "#el-walk",
+        "to": -220.0
+      },
+      "id": "walk->climax",
+      "technique": "cut_the_curve",
+      "type": "cut"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"domain": "threejs", "method": "vesl-admitted", "skills": [{"content_sha256": "766149f820cfcfb04c80c9e52a837caab111467c9c41824c857954c1175c3499", "id": "threejs.shader.webgpu_tsl_craft", "version": "1.0.0"}], "task_id": "admitted_threejs_shader_webgpu_tsl_craft"}

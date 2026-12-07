@@ -1,0 +1,74 @@
+{
+  "compute": {
+    "storage_buffers": [
+      {
+        "access": "read_write",
+        "count": 50000,
+        "element_type": "vec3",
+        "name": "positions"
+      },
+      {
+        "access": "read_write",
+        "count": 50000,
+        "element_type": "vec3",
+        "name": "velocities"
+      }
+    ],
+    "workgroup_size": [
+      64
+    ]
+  },
+  "materials": [
+    {
+      "base_color_linear": [
+        0.78,
+        0.84,
+        0.88
+      ],
+      "ior": 1.52,
+      "material_class": "MeshPhysicalNodeMaterial",
+      "metalness": 0.0,
+      "name": "hero_glass",
+      "roughness": 0.08,
+      "thickness": 0.45,
+      "transmission": 0.92
+    },
+    {
+      "base_color_linear": [
+        0.72,
+        0.74,
+        0.78
+      ],
+      "material_class": "MeshStandardNodeMaterial",
+      "metalness": 1.0,
+      "name": "brushed_chassis",
+      "roughness": 0.32
+    }
+  ],
+  "required_limits": {},
+  "source_code": "\nimport * as THREE from 'three/webgpu';\nimport { color, float, Fn, mrt, output, emissive, pass, normalWorld, positionWorld, cameraPosition, uniform } from 'three/tsl';\nimport { bloom } from 'three/addons/tsl/display/BloomNode.js';\n\nconst renderer = new THREE.WebGPURenderer({ antialias: true });\nawait renderer.init();\nrenderer.backend.device.lost.then((info) => { if (info.reason === 'unknown') renderer.dispose(); });\n\nconst fresnel = Fn(([power = 3.0]) => {\n  const viewDir = cameraPosition.sub(positionWorld).normalize();\n  return float(1.0).sub(normalWorld.dot(viewDir).saturate()).pow(power);\n});\n\nconst glassMat = new THREE.MeshPhysicalNodeMaterial();\nglassMat.colorNode = color(0xdce8f2);\nglassMat.transmissionNode = float(0.92);\nglassMat.roughnessNode = float(0.08);\nglassMat.iorNode = float(1.52);\nglassMat.thicknessNode = float(0.45);\nglassMat.emissiveNode = color(0x18a8ff).mul(fresnel(3.0));\n\nconst renderPipeline = new THREE.RenderPipeline(renderer);\nconst scenePass = pass(scene, camera);\nscenePass.setMRT(mrt({ output, emissive }));\nconst bloomPass = bloom(scenePass.getTextureNode('emissive'));\nrenderPipeline.outputNode = scenePass.getTextureNode('output').add(bloomPass);\nrenderPipeline.render();\n",
+  "uniforms": [
+    {
+      "default": 3.0,
+      "max": 8.0,
+      "min": 1.0,
+      "name": "uFresnelPower",
+      "type": "float",
+      "update_mode": "manual"
+    },
+    {
+      "default": "#18a8ff",
+      "name": "uRimTint",
+      "type": "color",
+      "update_mode": "static"
+    },
+    {
+      "default": 1.0,
+      "max": 4.0,
+      "min": 0.0,
+      "name": "uTimeScale",
+      "type": "float",
+      "update_mode": "onFrameUpdate"
+    }
+  ]
+}

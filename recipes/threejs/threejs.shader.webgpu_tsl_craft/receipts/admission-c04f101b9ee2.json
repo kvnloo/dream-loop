@@ -1,0 +1,57 @@
+{
+ "content_sha256": "c04f101b9ee2101ce84d35e289019158d0712d7c92e3b9ee4cb6294113813800",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "ecaf431bba48770a39618c247d99940482f79d5da0a14644c7a9449563662b19",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "7862fa5b8be6f979072f4ace87a4ed2fc3899413eeb5f202ec7ed1a72da0537e",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "threejs.shader.webgpu_tsl_craft",
+ "ok": true,
+ "runtime": "3.15.2",
+ "sandbox": "sandbox-exec"
+}

@@ -1,0 +1,429 @@
+{
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "schema": "director.blender_fcurves.v1",
+  "track_count": 10,
+  "tracks": [
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#headline",
+      "role": "entrance",
+      "segment": {
+        "bezier_norm": [
+          0.16,
+          1.0,
+          0.3,
+          1.0
+        ],
+        "ease": "expo.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 3.0,
+            "handle_left": [
+              -0.375,
+              60.0
+            ],
+            "handle_right": [
+              5.16,
+              0.0
+            ],
+            "value": 60.0
+          },
+          {
+            "frame": 16.5,
+            "handle_left": [
+              7.05,
+              0.0
+            ],
+            "handle_right": [
+              19.875,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#panel",
+      "role": "entrance",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 132.0,
+            "handle_left": [
+              128.1,
+              120.0
+            ],
+            "handle_right": [
+              135.9,
+              0.0
+            ],
+            "value": 120.0
+          },
+          {
+            "frame": 147.6,
+            "handle_left": [
+              139.8,
+              0.0
+            ],
+            "handle_right": [
+              151.5,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "scale",
+      "object": "#cta",
+      "role": "entrance",
+      "segment": {
+        "bezier_norm": [
+          0.34,
+          1.56,
+          0.64,
+          1.0
+        ],
+        "ease": "back.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 318.0,
+            "handle_left": [
+              315.15,
+              0.92
+            ],
+            "handle_right": [
+              321.876,
+              1.0448
+            ],
+            "value": 0.92
+          },
+          {
+            "frame": 329.4,
+            "handle_left": [
+              325.296,
+              1.0
+            ],
+            "handle_right": [
+              332.25,
+              1.0
+            ],
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#el-hook",
+      "role": "seam_exit",
+      "seam_id": "hook->demo",
+      "segment": {
+        "bezier_norm": [
+          0.5,
+          0.0,
+          0.75,
+          0.0
+        ],
+        "ease": "power4.in",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 109.8,
+            "handle_left": [
+              107.25,
+              0.0
+            ],
+            "handle_right": [
+              114.9,
+              0.0
+            ],
+            "value": 0.0
+          },
+          {
+            "frame": 120.0,
+            "handle_left": [
+              117.45,
+              0.0
+            ],
+            "handle_right": [
+              122.55,
+              -230.0
+            ],
+            "value": -230.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#el-demo",
+      "role": "seam_entry",
+      "seam_id": "hook->demo",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 120.0,
+            "handle_left": [
+              116.85,
+              230.0
+            ],
+            "handle_right": [
+              123.15,
+              0.0
+            ],
+            "value": 230.0
+          },
+          {
+            "frame": 132.6,
+            "handle_left": [
+              126.3,
+              0.0
+            ],
+            "handle_right": [
+              135.75,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "scale",
+      "object": "#el-demo",
+      "role": "seam_exit",
+      "seam_id": "demo->payoff",
+      "segment": {
+        "bezier_norm": [
+          0.32,
+          0.0,
+          0.67,
+          0.0
+        ],
+        "ease": "power3.in",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 293.7,
+            "handle_left": [
+              292.125,
+              1.0
+            ],
+            "handle_right": [
+              295.716,
+              1.0
+            ],
+            "value": 1.0
+          },
+          {
+            "frame": 300.0,
+            "handle_left": [
+              297.921,
+              1.0
+            ],
+            "handle_right": [
+              301.575,
+              0.8
+            ],
+            "value": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "scale",
+      "object": "#el-payoff",
+      "role": "seam_entry",
+      "seam_id": "demo->payoff",
+      "segment": {
+        "bezier_norm": [
+          0.16,
+          1.0,
+          0.3,
+          1.0
+        ],
+        "ease": "expo.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 300.0,
+            "handle_left": [
+              296.25,
+              1.25
+            ],
+            "handle_right": [
+              302.4,
+              1.0
+            ],
+            "value": 1.25
+          },
+          {
+            "frame": 315.0,
+            "handle_left": [
+              304.5,
+              1.0
+            ],
+            "handle_right": [
+              318.75,
+              1.0
+            ],
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#text-row",
+      "role": "nudge_ramp",
+      "segment": {
+        "bezier_norm": [
+          0.32,
+          0.0,
+          0.67,
+          0.0
+        ],
+        "ease": "power3.in",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 54.0,
+            "handle_left": [
+              53.1,
+              0.0
+            ],
+            "handle_right": [
+              55.152,
+              0.0
+            ],
+            "value": 0.0
+          },
+          {
+            "frame": 57.6,
+            "handle_left": [
+              56.412,
+              0.0
+            ],
+            "handle_right": [
+              58.5,
+              -30.0
+            ],
+            "value": -30.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#text-row",
+      "role": "nudge_burst",
+      "segment": {
+        "ease": "linear",
+        "interpolation": "LINEAR",
+        "keyframes": [
+          {
+            "frame": 57.6,
+            "handle_left": [
+              57.6,
+              -30.0
+            ],
+            "handle_right": [
+              58.6,
+              -90.0
+            ],
+            "value": -30.0
+          },
+          {
+            "frame": 60.6,
+            "handle_left": [
+              59.6,
+              -150.0
+            ],
+            "handle_right": [
+              60.6,
+              -210.0
+            ],
+            "value": -210.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#text-row",
+      "role": "nudge_tail",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 60.6,
+            "handle_left": [
+              57.9,
+              -210.0
+            ],
+            "handle_right": [
+              63.3,
+              -270.0
+            ],
+            "value": -210.0
+          },
+          {
+            "frame": 71.4,
+            "handle_left": [
+              66.0,
+              -270.0
+            ],
+            "handle_right": [
+              74.1,
+              -270.0
+            ],
+            "value": -270.0
+          }
+        ]
+      }
+    }
+  ]
+}

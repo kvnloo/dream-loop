@@ -1,0 +1,196 @@
+{
+  "act_proportions": {
+    "act1": 0.2,
+    "act2": 0.5333,
+    "act3": 0.2667
+  },
+  "format": "commercial_15s",
+  "fps": 30,
+  "premise": {
+    "controlling_idea": "precision engineering commands raw terrain because locked 3D chassis geometry survives every livery and environment shift",
+    "final_image": "Sun-drenched rally truck tearing across red canyon dust with split-screen live DAG",
+    "logline": "A matte clay rally prototype sheds its studio shell mid-spin to conquer desert tarmac in fifteen seconds.",
+    "opening_image": "Unlit matte clay silhouette alone in obsidian studio darkness"
+  },
+  "scenes": [
+    {
+      "act": 1,
+      "duration_s": 3.0,
+      "end_s": 3.0,
+      "id": "ClayHook",
+      "shot_count": 2,
+      "start_s": 0.0,
+      "turning_point_mechanism": "action",
+      "value_at_stake": "obscurity vs reveal",
+      "value_turn": "-->+"
+    },
+    {
+      "act": 2,
+      "duration_s": 8.0,
+      "end_s": 11.0,
+      "id": "LookdevProof",
+      "shot_count": 3,
+      "start_s": 3.0,
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "static studio vs live speed",
+      "value_turn": "+->-"
+    },
+    {
+      "act": 3,
+      "duration_s": 4.0,
+      "end_s": 15.0,
+      "id": "SplitPayoff",
+      "shot_count": 2,
+      "start_s": 11.0,
+      "turning_point_mechanism": "action",
+      "value_at_stake": "chaos vs verified craft",
+      "value_turn": "-->+"
+    }
+  ],
+  "schema": "director.shot_plan.v1",
+  "shots": [
+    {
+      "act": 1,
+      "action": "Rim light slices across raw clay fender as studio shutters snap open",
+      "audio_cue": "sub_impact",
+      "camera_move": "push_in",
+      "duration_s": 1.2,
+      "end_frame": 36,
+      "end_s": 1.2,
+      "framing": "ECU",
+      "id": "S01",
+      "index": 1,
+      "props": [
+        "clay_chassis"
+      ],
+      "render_target": "blender",
+      "scene_id": "ClayHook",
+      "start_frame": 0,
+      "start_s": 0.0,
+      "subject": "Carbon grille"
+    },
+    {
+      "act": 1,
+      "action": "Turntable accelerates while red livery stripes sweep over the locked mesh",
+      "audio_cue": "whoosh_rise",
+      "camera_move": "orbit",
+      "duration_s": 1.8,
+      "end_frame": 90,
+      "end_s": 3.0,
+      "framing": "WS",
+      "id": "S02",
+      "index": 2,
+      "props": [
+        "livery_decal"
+      ],
+      "render_target": "blender",
+      "scene_id": "ClayHook",
+      "start_frame": 36,
+      "start_s": 1.2,
+      "subject": "Rally truck"
+    },
+    {
+      "act": 2,
+      "action": "Sponsor lock stamp snaps onto the quarter panel under raking key light",
+      "audio_cue": "mechanical_lock",
+      "camera_move": "track",
+      "duration_s": 2.5,
+      "end_frame": 165,
+      "end_s": 5.5,
+      "framing": "MACRO",
+      "id": "S03",
+      "index": 3,
+      "props": [
+        "sponsor_emblem"
+      ],
+      "render_target": "blender",
+      "scene_id": "LookdevProof",
+      "start_frame": 90,
+      "start_s": 3.0,
+      "subject": "Sponsor badge"
+    },
+    {
+      "act": 2,
+      "action": "Four synchronized studio angles lock onto grid without silhouette drift",
+      "audio_cue": "quad_click",
+      "camera_move": "pull_out",
+      "duration_s": 2.5,
+      "end_frame": 240,
+      "end_s": 8.0,
+      "framing": "TOP_DOWN",
+      "id": "S04",
+      "index": 4,
+      "props": [
+        "contact_grid"
+      ],
+      "render_target": "blender",
+      "scene_id": "LookdevProof",
+      "start_frame": 165,
+      "start_s": 5.5,
+      "subject": "2x2 contact sheet"
+    },
+    {
+      "act": 2,
+      "action": "Studio cyc shatters into desert dust as headlights pierce the storm",
+      "audio_cue": "canyon_roar",
+      "camera_move": "dolly_zoom",
+      "duration_s": 3.0,
+      "end_frame": 330,
+      "end_s": 11.0,
+      "framing": "MS",
+      "id": "S05",
+      "index": 5,
+      "props": [
+        "headlights"
+      ],
+      "render_target": "blender",
+      "scene_id": "LookdevProof",
+      "start_frame": 240,
+      "start_s": 8.0,
+      "subject": "Canyon transfer"
+    },
+    {
+      "act": 3,
+      "action": "Amber film halation blooms over tire spray as shader sliders dial live",
+      "audio_cue": "bass_drop",
+      "camera_move": "rack_focus",
+      "duration_s": 1.8,
+      "end_frame": 384,
+      "end_s": 12.8,
+      "framing": "CU",
+      "id": "S06",
+      "index": 6,
+      "props": [
+        "halation_shader"
+      ],
+      "render_target": "blender",
+      "scene_id": "SplitPayoff",
+      "start_frame": 330,
+      "start_s": 11.0,
+      "subject": "Halation lens"
+    },
+    {
+      "act": 3,
+      "action": "Hero canyon frame locks above color-coded provenance DAG and brand mark",
+      "audio_cue": "resolve_chord",
+      "camera_move": "static",
+      "duration_s": 2.2,
+      "end_frame": 450,
+      "end_s": 15.0,
+      "framing": "WS",
+      "id": "S07",
+      "index": 7,
+      "props": [
+        "brand_mark"
+      ],
+      "render_target": "fframes",
+      "scene_id": "SplitPayoff",
+      "start_frame": 384,
+      "start_s": 12.8,
+      "subject": "Split DAG CTA"
+    }
+  ],
+  "title": "Dakar T5 Carbon Reveal",
+  "total_duration_s": 15.0,
+  "total_frames": 450
+}

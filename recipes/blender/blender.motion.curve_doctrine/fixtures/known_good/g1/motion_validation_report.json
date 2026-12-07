@@ -1,0 +1,61 @@
+{
+  "canvas": {
+    "bpm": 120.0,
+    "composition_center_y": 540.0,
+    "fps": 30,
+    "height": 1080,
+    "stage_ground_opaque": true,
+    "width": 1920
+  },
+  "error_count": 0,
+  "findings": [],
+  "ok": true,
+  "schema": "director.motion_curve_doctrine.report.v1",
+  "seams": [
+    {
+      "axis": "x",
+      "cut_frame": 120,
+      "cut_s": 4.0,
+      "dir": -1,
+      "entry_ease": "power4.out",
+      "entry_window_s": [
+        4.0333,
+        4.1
+      ],
+      "exit_ease": "power4.in",
+      "exit_window_s": [
+        3.9,
+        3.9667
+      ],
+      "id": "hook->demo",
+      "speed_ratio": 0.9222,
+      "technique": "cut_the_curve",
+      "type": "cut",
+      "v_entry": -1315.8082,
+      "v_exit": -1426.794
+    },
+    {
+      "axis": "z",
+      "cut_frame": 300,
+      "cut_s": 10.0,
+      "dir": -1,
+      "entry_ease": "expo.out",
+      "entry_window_s": [
+        10.0333,
+        10.1
+      ],
+      "exit_ease": "power3.in",
+      "exit_window_s": [
+        9.9,
+        9.9667
+      ],
+      "id": "demo->payoff",
+      "speed_ratio": 1.0526,
+      "technique": "inverse_zoom_through",
+      "type": "cut",
+      "v_entry": -1.4262,
+      "v_exit": -1.355
+    }
+  ],
+  "warning_count": 0
+}

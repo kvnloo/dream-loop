@@ -1,0 +1,35 @@
+{
+  "error_count": 3,
+  "findings": [
+    {
+      "code": "deprecated_postprocessing",
+      "detail": "THREE.PostProcessing was renamed to THREE.RenderPipeline in r183",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "deprecated_transformed_normal_view",
+      "detail": "transformedNormalView renamed to normalView in r178+",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "blocking_await_device_lost",
+      "detail": "never `await device.lost` directly (blocks forever); attach `.lost.then(...)`",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "missing_device_loss_handler",
+      "detail": "WebGPURenderer lacks a `.backend.device.lost.then(...)` recovery listener",
+      "scope": "tsl:source",
+      "severity": "warn"
+    }
+  ],
+  "material_count": 2,
+  "ok": false,
+  "schema": "director.webgpu_tsl.audit.v1",
+  "storage_buffer_count": 0,
+  "uniform_count": 1,
+  "warning_count": 1
+}

@@ -1,0 +1,40 @@
+{
+  "compute": {
+    "storage_buffers": [
+      {
+        "access": "read_write",
+        "count": 10000000,
+        "element_type": "vec3",
+        "name": "positions"
+      }
+    ],
+    "workgroup_size": [
+      64
+    ]
+  },
+  "materials": [
+    {
+      "material_class": "PointsNodeMaterial",
+      "metalness": 0.0,
+      "name": "spark_points",
+      "opacity": 0.85,
+      "roughness": 0.5,
+      "transparent": true
+    }
+  ],
+  "required_limits": {
+    "maxBufferSize": 536870912,
+    "maxStorageBufferBindingSize": 268435456
+  },
+  "source_code": "\nimport * as THREE from 'three/webgpu';\nimport { Fn, If, instancedArray, instanceIndex, uniform, vec3, float, TWO_PI } from 'three/tsl';\n\nconst renderer = new THREE.WebGPURenderer({\n  requiredLimits: { maxBufferSize: 536870912, maxStorageBufferBindingSize: 268435456 }\n});\nawait renderer.init();\nrenderer.backend.device.lost.then((info) => { console.error(info.reason); });\n\nconst count = 10000000;\nconst positions = instancedArray(count, 'vec3');\nconst dt = uniform(0.016);\nconst update = Fn(() => {\n  const pos = positions.element(instanceIndex);\n  const speed = float(1.0).toVar();\n  If(pos.y.lessThan(0.0), () => {\n    speed.assign(speed.mul(0.8));\n    pos.y.assign(0.0);\n  });\n  pos.x.addAssign(speed.mul(dt).mul(TWO_PI));\n})().compute(count, [64]);\nrenderer.compute(update);\n",
+  "uniforms": [
+    {
+      "default": 0.016,
+      "max": 0.1,
+      "min": 0.0,
+      "name": "uDelta",
+      "type": "float",
+      "update_mode": "onFrameUpdate"
+    }
+  ]
+}

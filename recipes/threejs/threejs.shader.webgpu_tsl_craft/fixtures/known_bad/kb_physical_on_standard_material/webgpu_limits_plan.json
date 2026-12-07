@@ -1,0 +1,48 @@
+{
+  "buffers": [
+    {
+      "access": "read_write",
+      "count": 50000,
+      "element_type": "vec3",
+      "name": "positions",
+      "total_bytes": 800000,
+      "wgsl_stride_bytes": 16
+    },
+    {
+      "access": "read_write",
+      "count": 50000,
+      "element_type": "vec3",
+      "name": "velocities",
+      "total_bytes": 800000,
+      "wgsl_stride_bytes": 16
+    }
+  ],
+  "default_limits": {
+    "maxBufferSize": 268435456,
+    "maxColorAttachments": 8,
+    "maxComputeInvocationsPerWorkgroup": 128,
+    "maxComputeWorkgroupSizeX": 128,
+    "maxComputeWorkgroupSizeY": 128,
+    "maxComputeWorkgroupSizeZ": 64,
+    "maxStorageBufferBindingSize": 134217728,
+    "maxStorageBuffersPerShaderStage": 8
+  },
+  "effective_limits": {
+    "maxBufferSize": 268435456,
+    "maxColorAttachments": 8,
+    "maxComputeInvocationsPerWorkgroup": 128,
+    "maxComputeWorkgroupSizeX": 128,
+    "maxComputeWorkgroupSizeY": 128,
+    "maxComputeWorkgroupSizeZ": 64,
+    "maxStorageBufferBindingSize": 134217728,
+    "maxStorageBuffersPerShaderStage": 8
+  },
+  "max_single_buffer_bytes": 800000,
+  "requested_limits": {},
+  "schema": "director.webgpu_limits_plan.v1",
+  "storage_buffer_count": 2,
+  "total_storage_bytes": 1600000,
+  "workgroup_size": [
+    64
+  ]
+}

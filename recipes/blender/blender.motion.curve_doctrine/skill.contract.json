@@ -1,0 +1,102 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "blender.motion.curve_doctrine",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "blender",
+  "description": "Deterministic motion-doctrine, cut-the-curve seam velocity, anti-linear easing, caption overlay safe-area validator and Blender F-Curve cubic Bezier keyframe generator distilled from heygen-com/hyperframes.",
+  "entry": {
+    "file": "impl/motion_curve_doctrine.py",
+    "symbol": "run_motion_curve_doctrine",
+    "runtime": "python3.12"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "canvas": {
+        "type": "object",
+        "properties": {
+          "width": {"type": "integer"},
+          "height": {"type": "integer"},
+          "fps": {"type": "integer"},
+          "bpm": {"type": "number"},
+          "stage_ground_opaque": {"type": "boolean"},
+          "composition_center_y": {"type": "number"}
+        }
+      },
+      "current_dir": {"type": "object"},
+      "scenes": {"type": "array"},
+      "seams": {"type": "array"},
+      "cascades": {"type": "array"},
+      "nudges": {"type": "array"},
+      "captions": {"type": "array"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "motion_validation_report": {"type": "string"},
+      "blender_fcurves": {"type": "string"},
+      "seam_ledger_compiled": {"type": "string"},
+      "energy_curve": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "motion[- ]doctrine",
+      "cut[- ]the[- ]curve",
+      "seam[- ]gate",
+      "f[- ]?curve",
+      "easing",
+      "caption.*safe",
+      "keyframe.*curve",
+      "nudge curve"
+    ],
+    "tool_apis": [
+      "ActionFCurves",
+      "KeyframePoints",
+      "BezierInterpolation"
+    ],
+    "artifact_kinds": [
+      "video",
+      "motion",
+      "animation",
+      "blender",
+      "fframes"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "email",
+      "sql"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 30,
+    "cost_hint": "cpu_stdlib_0.1s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 0.1
+  },
+  "provenance": {
+    "trace_ids": [
+      "github:heygen-com/hyperframes@8ffac1efd6e9bf09a175e111b3d4372817703da6:.agents/skills/motion-doctrine/SKILL.md",
+      "github:heygen-com/hyperframes@8ffac1efd6e9bf09a175e111b3d4372817703da6:.agents/skills/cut-the-curve/SKILL.md",
+      "github:heygen-com/hyperframes@8ffac1efd6e9bf09a175e111b3d4372817703da6:.agents/skills/seam-craft/SKILL.md",
+      "github:heygen-com/hyperframes@8ffac1efd6e9bf09a175e111b3d4372817703da6:.agents/skills/captions-overlay/SKILL.md",
+      "github:heygen-com/hyperframes@8ffac1efd6e9bf09a175e111b3d4372817703da6:.agents/skills/oversized-cursor/SKILL.md"
+    ],
+    "failure_ids": ["DLF-0002"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

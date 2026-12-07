@@ -1,0 +1,47 @@
+{
+  "error_count": 5,
+  "findings": [
+    {
+      "code": "wrong_three_import",
+      "detail": "imports from 'three' instead of 'three/webgpu' while using WebGPU/TSL APIs",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "missing_renderer_init",
+      "detail": "WebGPURenderer constructed without `await renderer.init()` before compute/render",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "deprecated_compute_async",
+      "detail": "computeAsync() is deprecated since r181; await renderer.init() then call renderer.compute()",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "js_var_reassignment_in_tsl_branch",
+      "detail": "JS variable 'val' reassigned inside If() without .toVar()/.assign(); TSL silently ignores JS variable reassignment",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "deprecated_pi2",
+      "detail": "PI2 is deprecated since r178; import and use TWO_PI",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "missing_device_loss_handler",
+      "detail": "WebGPURenderer lacks a `.backend.device.lost.then(...)` recovery listener",
+      "scope": "tsl:source",
+      "severity": "warn"
+    }
+  ],
+  "material_count": 1,
+  "ok": false,
+  "schema": "director.webgpu_tsl.audit.v1",
+  "storage_buffer_count": 1,
+  "uniform_count": 1,
+  "warning_count": 1
+}

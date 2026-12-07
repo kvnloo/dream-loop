@@ -1,0 +1,24 @@
+{
+  "materials": [
+    {
+      "material_class": "PointsNodeMaterial",
+      "metalness": 0.0,
+      "name": "spark_points",
+      "physical_features": [],
+      "roughness": 0.5,
+      "transparent": true
+    }
+  ],
+  "schema": "director.webgpu_tsl.manifest.v1",
+  "uniforms": [
+    {
+      "default": 0.016,
+      "max": 0.1,
+      "min": 0.0,
+      "name": "uDelta",
+      "tsl_type": "float",
+      "update_mode": "onFrameUpdate",
+      "wgsl_type": "f32"
+    }
+  ]
+}

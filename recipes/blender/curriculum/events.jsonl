@@ -5,3 +5,12 @@
 {"ts": 1796614080, "cap": "godot.compute.acerola_postfx_pass", "domain": "godot", "outcome": "fail", "failure_type": "F3"}
 {"ts": 1796614110, "cap": "cad.forma.parametric_hero_rig", "domain": "blender", "outcome": "fail", "failure_type": "F2"}
 {"ts": 1796614140, "cap": "video.odiff.perceptual_frame_gate", "domain": "sim", "outcome": "fail", "failure_type": "F4"}
+{"ts": 1796620100, "cap": "blender.motion.curve_doctrine", "domain": "blender", "skill_id": "blender.motion.curve_doctrine", "outcome": "success"}
+{"ts": 1796620200, "cap": "blender.motion.curve_doctrine", "domain": "blender", "skill_id": "blender.motion.curve_doctrine", "outcome": "success"}
+{"ts": 1796620300, "cap": "blender.motion.curve_doctrine", "domain": "blender", "skill_id": "blender.motion.curve_doctrine", "outcome": "success"}
+{"ts": 1796620400, "cap": "threejs.shader.webgpu_tsl_craft", "domain": "threejs", "skill_id": "threejs.shader.webgpu_tsl_craft", "outcome": "success"}
+{"ts": 1796620500, "cap": "threejs.shader.webgpu_tsl_craft", "domain": "threejs", "skill_id": "threejs.shader.webgpu_tsl_craft", "outcome": "success"}
+{"ts": 1796620600, "cap": "threejs.shader.webgpu_tsl_craft", "domain": "threejs", "skill_id": "threejs.shader.webgpu_tsl_craft", "outcome": "success"}
+{"ts": 1796620700, "cap": "blender.preprod.screenwriting_shot_grammar", "domain": "blender", "skill_id": "blender.preprod.screenwriting_shot_grammar", "outcome": "success"}
+{"ts": 1796620800, "cap": "blender.preprod.screenwriting_shot_grammar", "domain": "blender", "skill_id": "blender.preprod.screenwriting_shot_grammar", "outcome": "success"}
+{"ts": 1796620900, "cap": "blender.preprod.screenwriting_shot_grammar", "domain": "blender", "skill_id": "blender.preprod.screenwriting_shot_grammar", "outcome": "success"}

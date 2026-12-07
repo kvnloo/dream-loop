@@ -1,0 +1,57 @@
+{
+ "content_sha256": "b5bcc44fdccd2b1162006bd1ae75d0b57e3c17e970eac412295138fcf5a8108d",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "df0943d280cf8a548b2ee12608e60450f37b1463d74efa779b984e901db2699f",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "34bf61babdcd51b4019744b95627799c1500386dd4e3814c12e3c95a16a2acd2",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.preprod.screenwriting_shot_grammar",
+ "ok": true,
+ "runtime": "3.15.2",
+ "sandbox": "sandbox-exec"
+}

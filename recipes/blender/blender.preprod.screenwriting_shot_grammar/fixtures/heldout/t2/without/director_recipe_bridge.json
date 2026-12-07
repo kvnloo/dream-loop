@@ -1,0 +1,154 @@
+{
+  "downstream_skills": [
+    "blender.motion.curve_doctrine",
+    "threejs.shader.webgpu_tsl_craft"
+  ],
+  "format": "three_act_short",
+  "fps": 24,
+  "render_tasks": [
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        0,
+        288
+      ],
+      "framing": "WS",
+      "props": [
+        "film_reel"
+      ],
+      "render_target": "blender",
+      "scene_id": "EmptyBooth",
+      "shot_id": "N01"
+    },
+    {
+      "camera_move": "orbit",
+      "frame_range": [
+        288,
+        672
+      ],
+      "framing": "CU",
+      "props": [
+        "canister_tag"
+      ],
+      "render_target": "blender",
+      "scene_id": "EmptyBooth",
+      "shot_id": "N02"
+    },
+    {
+      "camera_move": "track",
+      "frame_range": [
+        672,
+        1104
+      ],
+      "framing": "MLS",
+      "props": [
+        "tin_cans"
+      ],
+      "render_target": "blender",
+      "scene_id": "ArchiveChase",
+      "shot_id": "N03"
+    },
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        1104,
+        1536
+      ],
+      "framing": "MCU",
+      "props": [
+        "reel_four"
+      ],
+      "render_target": "blender",
+      "scene_id": "ArchiveChase",
+      "shot_id": "N04"
+    },
+    {
+      "camera_move": "handheld_micro",
+      "frame_range": [
+        1536,
+        1920
+      ],
+      "framing": "CU",
+      "props": [
+        "arc_lamp"
+      ],
+      "render_target": "blender",
+      "scene_id": "ReelScorch",
+      "shot_id": "N05"
+    },
+    {
+      "camera_move": "pull_out",
+      "frame_range": [
+        1920,
+        2304
+      ],
+      "framing": "MS",
+      "props": [
+        "splicer"
+      ],
+      "render_target": "blender",
+      "scene_id": "ReelScorch",
+      "shot_id": "N06"
+    },
+    {
+      "camera_move": "rack_focus",
+      "frame_range": [
+        2304,
+        2640
+      ],
+      "framing": "ECU",
+      "props": [
+        "brass_press"
+      ],
+      "render_target": "blender",
+      "scene_id": "DawnProjection",
+      "shot_id": "N07"
+    },
+    {
+      "camera_move": "crane",
+      "frame_range": [
+        2640,
+        2880
+      ],
+      "framing": "EWS",
+      "props": [
+        "projector_beam"
+      ],
+      "render_target": "blender",
+      "scene_id": "DawnProjection",
+      "shot_id": "N08"
+    }
+  ],
+  "schema": "director.recipe_bridge.v1",
+  "seam_skeleton": [
+    {
+      "axis": "x",
+      "cut": 28.0,
+      "cut_frame": 672,
+      "dir": -1,
+      "id": "EmptyBooth->ArchiveChase",
+      "technique": "cut_the_curve",
+      "third_element": "shared_object"
+    },
+    {
+      "axis": "x",
+      "cut": 64.0,
+      "cut_frame": 1536,
+      "dir": -1,
+      "id": "ArchiveChase->ReelScorch",
+      "technique": "cut_the_curve",
+      "third_element": "light_quality"
+    },
+    {
+      "axis": "z",
+      "cut": 96.0,
+      "cut_frame": 2304,
+      "dir": -1,
+      "id": "ReelScorch->DawnProjection",
+      "technique": "inverse_zoom_through",
+      "third_element": "sound_bridge"
+    }
+  ],
+  "title": "The Last Frame",
+  "total_frames": 2880
+}

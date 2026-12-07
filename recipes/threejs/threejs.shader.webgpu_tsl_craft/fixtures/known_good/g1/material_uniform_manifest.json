@@ -1,0 +1,54 @@
+{
+  "materials": [
+    {
+      "material_class": "MeshPhysicalNodeMaterial",
+      "metalness": 0.0,
+      "name": "hero_glass",
+      "physical_features": [
+        "ior",
+        "thickness",
+        "transmission"
+      ],
+      "roughness": 0.08,
+      "transparent": false
+    },
+    {
+      "material_class": "MeshStandardNodeMaterial",
+      "metalness": 1.0,
+      "name": "brushed_chassis",
+      "physical_features": [],
+      "roughness": 0.32,
+      "transparent": false
+    }
+  ],
+  "schema": "director.webgpu_tsl.manifest.v1",
+  "uniforms": [
+    {
+      "default": 3.0,
+      "max": 8.0,
+      "min": 1.0,
+      "name": "uFresnelPower",
+      "tsl_type": "float",
+      "update_mode": "manual",
+      "wgsl_type": "f32"
+    },
+    {
+      "default": "#18a8ff",
+      "max": null,
+      "min": null,
+      "name": "uRimTint",
+      "tsl_type": "color",
+      "update_mode": "static",
+      "wgsl_type": "vec3<f32>"
+    },
+    {
+      "default": 1.0,
+      "max": 4.0,
+      "min": 0.0,
+      "name": "uTimeScale",
+      "tsl_type": "float",
+      "update_mode": "onFrameUpdate",
+      "wgsl_type": "f32"
+    }
+  ]
+}

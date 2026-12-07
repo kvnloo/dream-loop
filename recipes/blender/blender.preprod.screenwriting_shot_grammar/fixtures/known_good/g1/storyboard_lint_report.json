@@ -1,0 +1,11 @@
+{
+  "error_count": 0,
+  "findings": [],
+  "format": "commercial_15s",
+  "ok": true,
+  "scene_count": 3,
+  "schema": "director.screenwriting_shot_grammar.report.v1",
+  "shot_count": 7,
+  "total_duration_s": 15.0,
+  "warning_count": 0
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "blender.preprod.screenwriting_shot_grammar",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "blender",
+  "description": "Deterministic screenwriting beat-sheet, 3-act & 15s/30s/60s commercial-spot shot-list linter and @director render-recipe bridge compiler distilled from jtydhr88/screenwriting-skills.",
+  "entry": {
+    "file": "impl/screenwriting_shot_grammar.py",
+    "symbol": "run_screenwriting_shot_grammar",
+    "runtime": "python3.12"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "title": {"type": "string"},
+      "format": {"type": "string", "enum": ["commercial_15s", "commercial_30s", "commercial_60s", "three_act_short", "three_act_feature"]},
+      "fps": {"type": "integer"},
+      "premise": {"type": "object"},
+      "beats": {"type": "object"},
+      "scenes": {"type": "array"},
+      "subplots": {"type": "array"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "storyboard_lint_report": {"type": "string"},
+      "shot_plan": {"type": "string"},
+      "director_recipe_bridge": {"type": "string"},
+      "shots_table": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "screenwriting",
+      "beat[- ]sheet",
+      "shot[- ]list",
+      "storyboard",
+      "3[- ]act",
+      "commercial.*spot",
+      "pre[- ]?production",
+      "shot[- ]grammar"
+    ],
+    "tool_apis": [
+      "ShotPlanSchema",
+      "BeatSheetLinter",
+      "DirectorRecipeBridge"
+    ],
+    "artifact_kinds": [
+      "storyboard",
+      "shotlist",
+      "commercial",
+      "script",
+      "blender",
+      "video"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "email",
+      "database-migration"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 30,
+    "cost_hint": "cpu_stdlib_0.1s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 0.1
+  },
+  "provenance": {
+    "trace_ids": [
+      "github:jtydhr88/screenwriting-skills@3b165e6a412d84ba37db364348e5f95f97e18367:plugins/screenwriting/skills/sw-story-structure/SKILL.md",
+      "github:jtydhr88/screenwriting-skills@3b165e6a412d84ba37db364348e5f95f97e18367:plugins/screenwriting/skills/sw-scene-craft/SKILL.md",
+      "github:jtydhr88/screenwriting-skills@3b165e6a412d84ba37db364348e5f95f97e18367:plugins/screenwriting/skills/sw-premise-theme/SKILL.md",
+      "github:jtydhr88/screenwriting-skills@3b165e6a412d84ba37db364348e5f95f97e18367:plugins/screenwriting/skills/sw-format-adaptation/SKILL.md",
+      "github:jtydhr88/screenwriting-skills@3b165e6a412d84ba37db364348e5f95f97e18367:plugins/screenwriting/skills/sw-workflow/SKILL.md"
+    ],
+    "failure_ids": ["DLF-0004"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

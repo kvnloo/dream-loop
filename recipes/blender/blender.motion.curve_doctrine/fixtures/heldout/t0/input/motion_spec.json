@@ -1,0 +1,191 @@
+{
+  "canvas": {
+    "bpm": 120.0,
+    "composition_center_y": 540.0,
+    "critical_text_boxes": [],
+    "face_boxes": [
+      {
+        "x0": 760,
+        "x1": 1160,
+        "y0": 180,
+        "y1": 620
+      }
+    ],
+    "fps": 30,
+    "height": 1080,
+    "stage_ground_opaque": true,
+    "width": 1920
+  },
+  "captions": [
+    {
+      "box": {
+        "x0": 320,
+        "x1": 1600,
+        "y0": 930,
+        "y1": 1000
+      },
+      "end": 2.4,
+      "font_px": 46,
+      "id": "c1",
+      "kind": "rail",
+      "start": 0.2,
+      "text": "Cut at peak velocity across every scene"
+    },
+    {
+      "beat_id": "payoff",
+      "box": {
+        "x0": 540,
+        "x1": 1380,
+        "y0": 420,
+        "y1": 580
+      },
+      "end": 12.2,
+      "font_px": 120,
+      "id": "c2",
+      "kind": "embed",
+      "start": 10.6,
+      "text": "SHIPPED"
+    }
+  ],
+  "current_dir": {
+    "axis": "x",
+    "dir": -1
+  },
+  "nudges": [
+    {
+      "axis": "x",
+      "id": "row_make_room",
+      "phases": [
+        {
+          "delta": -30.0,
+          "dur": 0.12,
+          "ease": "power3.in"
+        },
+        {
+          "delta": -180.0,
+          "dur": 0.1,
+          "ease": "linear"
+        },
+        {
+          "delta": -60.0,
+          "dur": 0.36,
+          "ease": "power4.out"
+        }
+      ],
+      "selector": "#text-row",
+      "start_time": 1.8,
+      "start_value": 0.0
+    }
+  ],
+  "scenes": [
+    {
+      "duration_s": 4.0,
+      "id": "HookScene",
+      "sustained_route": "staged_reveals",
+      "tweens": [
+        {
+          "axis_index": 1,
+          "dur": 0.45,
+          "ease": "expo.out",
+          "from": 60.0,
+          "property": "location",
+          "role": "entrance",
+          "start_time": 0.1,
+          "target": "#headline",
+          "to": 0.0
+        }
+      ]
+    },
+    {
+      "climax_pause_s": 0.45,
+      "duration_s": 6.0,
+      "id": "DemoScene",
+      "sustained_route": "sequenced_ui_life",
+      "tweens": [
+        {
+          "axis_index": 0,
+          "dur": 0.52,
+          "ease": "power4.out",
+          "from": 120.0,
+          "property": "location",
+          "role": "entrance",
+          "start_time": 4.4,
+          "target": "#panel",
+          "to": 0.0
+        }
+      ]
+    },
+    {
+      "duration_s": 5.0,
+      "id": "PayoffScene",
+      "sustained_route": "camera_with_intent",
+      "tweens": [
+        {
+          "axis_index": 0,
+          "dur": 0.38,
+          "ease": "back.out",
+          "from": 0.92,
+          "property": "scale",
+          "role": "entrance",
+          "start_time": 10.6,
+          "target": "#cta",
+          "to": 1.0
+        }
+      ]
+    }
+  ],
+  "seams": [
+    {
+      "cut": 4.0,
+      "entry": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.42,
+        "ease": "power4.out",
+        "from": 230.0,
+        "selector": "#el-demo",
+        "to": 0.0
+      },
+      "exit": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.34,
+        "ease": "power4.in",
+        "from": 0.0,
+        "selector": "#el-hook",
+        "to": -230.0
+      },
+      "id": "hook->demo",
+      "technique": "cut_the_curve",
+      "type": "cut"
+    },
+    {
+      "blur_px": 18.0,
+      "cut": 10.0,
+      "entry": {
+        "axis": "z",
+        "dir": -1,
+        "dur": 0.5,
+        "ease": "expo.out",
+        "from": 1.25,
+        "incoming_entrances": [],
+        "selector": "#el-payoff",
+        "to": 1.0
+      },
+      "exit": {
+        "axis": "z",
+        "dir": -1,
+        "dur": 0.21,
+        "ease": "power3.in",
+        "from": 1.0,
+        "opacity_ease": "linear",
+        "selector": "#el-demo",
+        "to": 0.8
+      },
+      "id": "demo->payoff",
+      "subject_scale": "full_frame",
+      "technique": "inverse_zoom_through",
+      "type": "cut"
+    }
+  ]
+}

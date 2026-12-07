@@ -1,0 +1,36 @@
+{
+  "materials": [
+    {
+      "base_color_linear": [
+        0.62,
+        0.04,
+        0.06
+      ],
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.06,
+      "material_class": "MeshPhysicalNodeMaterial",
+      "metalness": 0.1,
+      "name": "car_paint",
+      "roughness": 0.28
+    },
+    {
+      "material_class": "MeshStandardNodeMaterial",
+      "metalness": 0.0,
+      "name": "hud_veil",
+      "opacity": 0.45,
+      "roughness": 0.4,
+      "transparent": true
+    }
+  ],
+  "source_code": "\nimport * as THREE from 'three/webgpu';\nimport { color, float, pass, normalView } from 'three/tsl';\nimport { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';\n\nconst renderer = new THREE.WebGPURenderer({ antialias: true });\nawait renderer.init();\nrenderer.backend.device.lost.then((info) => { if (info.reason === 'unknown') renderer.dispose(); });\n\nconst carPaint = new THREE.MeshPhysicalNodeMaterial();\ncarPaint.colorNode = color(0xc81d25);\ncarPaint.clearcoatNode = float(1.0);\ncarPaint.clearcoatRoughnessNode = float(0.06);\ncarPaint.roughnessNode = float(0.28);\n\nconst veil = new THREE.MeshStandardNodeMaterial({ transparent: true });\nveil.opacityNode = float(0.45);\nveil.colorNode = normalView.mul(0.5).add(0.5);\n\nconst renderPipeline = new THREE.RenderPipeline(renderer);\nconst scenePass = pass(scene, camera);\nrenderPipeline.outputNode = dof(scenePass.getTextureNode('output'), scenePass.getViewZNode(), 4.5, 35.0, 1.2);\nrenderPipeline.render();\n",
+  "uniforms": [
+    {
+      "default": 4.5,
+      "max": 50.0,
+      "min": 0.5,
+      "name": "uFocusDist",
+      "type": "float",
+      "update_mode": "manual"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "canvas": {
+    "bpm": 118.0,
+    "composition_center_y": 540.0,
+    "critical_text_boxes": [],
+    "face_boxes": [],
+    "fps": 30,
+    "height": 1080,
+    "stage_ground_opaque": true,
+    "width": 1080
+  },
+  "captions": [
+    {
+      "box": {
+        "x0": 120,
+        "x1": 960,
+        "y0": 930,
+        "y1": 1000
+      },
+      "end": 4.0,
+      "font_px": 42,
+      "id": "sq1",
+      "kind": "rail",
+      "start": 0.2,
+      "text": "Weekly engine release notes"
+    },
+    {
+      "beat_id": "b1",
+      "box": {
+        "x0": 240,
+        "x1": 840,
+        "y0": 440,
+        "y1": 620
+      },
+      "end": 12.0,
+      "font_px": 110,
+      "id": "sq2",
+      "kind": "embed",
+      "start": 10.6,
+      "text": "FASTER"
+    },
+    {
+      "beat_id": "b2",
+      "box": {
+        "x0": 200,
+        "x1": 880,
+        "y0": 440,
+        "y1": 620
+      },
+      "end": 47.8,
+      "font_px": 104,
+      "id": "sq3",
+      "kind": "embed",
+      "start": 46.0,
+      "text": "ZERO FLASH"
+    }
+  ],
+  "current_dir": {
+    "axis": "x",
+    "dir": -1
+  },
+  "scenes": [
+    {
+      "duration_s": 10.0,
+      "id": "Intro",
+      "sustained_route": "staged_reveals",
+      "tweens": []
+    },
+    {
+      "duration_s": 20.0,
+      "id": "ZoomDive",
+      "sustained_route": "camera_with_intent",
+      "tweens": []
+    },
+    {
+      "duration_s": 15.0,
+      "id": "CursorMorph",
+      "sustained_route": "cursor_led_action",
+      "tweens": []
+    },
+    {
+      "climax_pause_s": 0.6,
+      "duration_s": 15.0,
+      "id": "Outro",
+      "sustained_route": "sequenced_ui_life",
+      "tweens": []
+    }
+  ],
+  "seams": [
+    {
+      "blur_px": 10.0,
+      "cut": 10.0,
+      "entry": {
+        "axis": "z",
+        "dir": 1,
+        "dur": 0.5,
+        "ease": "expo.out",
+        "from": 0.75,
+        "selector": "#el-dive",
+        "to": 1.0
+      },
+      "exit": {
+        "axis": "z",
+        "dir": 1,
+        "dur": 0.2,
+        "ease": "power3.in",
+        "from": 1.0,
+        "opacity_ease": "linear",
+        "selector": "#el-intro",
+        "to": 1.2
+      },
+      "id": "intro->dive",
+      "subject_scale": "text",
+      "technique": "zoom_through",
+      "type": "cut"
+    },
+    {
+      "carrier": {
+        "in": "#cursor-b",
+        "in_rect": {
+          "cx": 442,
+          "cy": 686,
+          "h": 76,
+          "w": 76
+        },
+        "out": "#cursor-a",
+        "out_rect": {
+          "cx": 440,
+          "cy": 688,
+          "h": 76,
+          "w": 76
+        }
+      },
+      "cut": 30.0,
+      "id": "dive->cursor",
+      "technique": "cursor_handoff",
+      "type": "match-cut"
+    },
+    {
+      "cut": 45.0,
+      "entry": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.42,
+        "ease": "power4.out",
+        "from": 130.0,
+        "selector": "#el-outro",
+        "to": 0.0
+      },
+      "exit": {
+        "axis": "x",
+        "dir": -1,
+        "dur": 0.34,
+        "ease": "power4.in",
+        "from": 0.0,
+        "selector": "#el-cursor",
+        "to": -130.0
+      },
+      "id": "cursor->outro",
+      "technique": "cut_the_curve",
+      "type": "cut"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "canvas": {
+    "bpm": 120.0,
+    "composition_center_y": 540.0,
+    "fps": 30,
+    "height": 1080,
+    "stage_ground_opaque": false,
+    "width": 1920
+  },
+  "error_count": 5,
+  "findings": [
+    {
+      "code": "white_flash_stage_ground",
+      "detail": "stage_ground_opaque must be true to prevent white flash when summed opacity < 1 at cut",
+      "scope": "seam:hook->demo",
+      "severity": "error"
+    },
+    {
+      "code": "seam_overlap_early_entry",
+      "detail": "incoming clip starts at 3.700s before cut 4.000s (reads as dissolve)",
+      "scope": "seam:hook->demo",
+      "severity": "error"
+    },
+    {
+      "code": "entry_static_at_cut",
+      "detail": "entry velocity -6.237 below threshold 15.0 (starts from rest)",
+      "scope": "seam:hook->demo",
+      "severity": "error"
+    },
+    {
+      "code": "white_flash_stage_ground",
+      "detail": "stage_ground_opaque must be true to prevent white flash when summed opacity < 1 at cut",
+      "scope": "seam:demo->payoff",
+      "severity": "error"
+    },
+    {
+      "code": "caption_overlaps_face",
+      "detail": "caption box overlaps speaker face_box",
+      "scope": "caption:c2",
+      "severity": "error"
+    }
+  ],
+  "ok": false,
+  "schema": "director.motion_curve_doctrine.report.v1",
+  "seams": [
+    {
+      "axis": "x",
+      "cut_frame": 120,
+      "cut_s": 4.0,
+      "dir": -1,
+      "entry_ease": "power4.out",
+      "entry_window_s": [
+        4.0333,
+        4.1
+      ],
+      "exit_ease": "power4.in",
+      "exit_window_s": [
+        3.9,
+        3.9667
+      ],
+      "id": "hook->demo",
+      "speed_ratio": null,
+      "technique": "cut_the_curve",
+      "type": "cut",
+      "v_entry": -6.2373,
+      "v_exit": -1426.794
+    },
+    {
+      "axis": "z",
+      "cut_frame": 300,
+      "cut_s": 10.0,
+      "dir": -1,
+      "entry_ease": "expo.out",
+      "entry_window_s": [
+        10.0333,
+        10.1
+      ],
+      "exit_ease": "power3.in",
+      "exit_window_s": [
+        9.9,
+        9.9667
+      ],
+      "id": "demo->payoff",
+      "speed_ratio": 1.0526,
+      "technique": "inverse_zoom_through",
+      "type": "cut",
+      "v_entry": -1.4262,
+      "v_exit": -1.355
+    }
+  ],
+  "warning_count": 0
+}

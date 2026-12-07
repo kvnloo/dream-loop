@@ -1,0 +1,41 @@
+{
+  "error_count": 5,
+  "findings": [
+    {
+      "code": "physical_node_on_standard_material",
+      "detail": "glassMat.transmissionNode requires MeshPhysicalNodeMaterial, not MeshStandardNodeMaterial",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "physical_node_on_standard_material",
+      "detail": "glassMat.iorNode requires MeshPhysicalNodeMaterial, not MeshStandardNodeMaterial",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "physical_node_on_standard_material",
+      "detail": "glassMat.thicknessNode requires MeshPhysicalNodeMaterial, not MeshStandardNodeMaterial",
+      "scope": "tsl:source",
+      "severity": "error"
+    },
+    {
+      "code": "physical_props_require_physical_material",
+      "detail": "properties ['ior', 'thickness', 'transmission'] require MeshPhysicalNodeMaterial (got MeshStandardNodeMaterial)",
+      "scope": "material:hero_glass",
+      "severity": "error"
+    },
+    {
+      "code": "metallic_transmission_conflict",
+      "detail": "transmission=0.92 incompatible with metalness=0.9",
+      "scope": "material:hero_glass",
+      "severity": "error"
+    }
+  ],
+  "material_count": 2,
+  "ok": false,
+  "schema": "director.webgpu_tsl.audit.v1",
+  "storage_buffer_count": 2,
+  "uniform_count": 3,
+  "warning_count": 0
+}

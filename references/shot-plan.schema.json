@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kvnloo/dream-loop/references/shot-plan.schema.json",
+  "title": "Director Shot Plan (v1)",
+  "description": "Deterministic pre-production shot-plan schema emitted by blender.preprod.screenwriting_shot_grammar and consumed by @director Blender/fframes recipes.",
+  "type": "object",
+  "required": ["schema", "title", "format", "fps", "total_duration_s", "total_frames", "act_proportions", "premise", "scenes", "shots"],
+  "properties": {
+    "schema": {"const": "director.shot_plan.v1"},
+    "title": {"type": "string", "minLength": 1},
+    "format": {"enum": ["commercial_15s", "commercial_30s", "commercial_60s", "three_act_short", "three_act_feature"]},
+    "fps": {"type": "integer", "minimum": 12, "maximum": 120},
+    "total_duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "total_frames": {"type": "integer", "minimum": 1},
+    "act_proportions": {
+      "type": "object",
+      "required": ["act1", "act2", "act3"],
+      "properties": {
+        "act1": {"type": "number", "minimum": 0, "maximum": 1},
+        "act2": {"type": "number", "minimum": 0, "maximum": 1},
+        "act3": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "premise": {
+      "type": "object",
+      "required": ["logline", "controlling_idea", "opening_image", "final_image"],
+      "properties": {
+        "logline": {"type": "string"},
+        "controlling_idea": {"type": "string"},
+        "opening_image": {"type": "string"},
+        "final_image": {"type": "string"}
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "act", "start_s", "end_s", "duration_s", "value_turn", "shot_count"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_]*$"},
+          "act": {"type": "integer", "enum": [1, 2, 3]},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "value_at_stake": {"type": "string"},
+          "value_turn": {"enum": ["+->-", "-->+", "interlude"]},
+          "turning_point_mechanism": {"type": "string"},
+          "shot_count": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "id", "scene_id", "act", "start_s", "end_s", "duration_s", "start_frame", "end_frame", "framing", "camera_move", "action"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "id": {"type": "string", "minLength": 1},
+          "scene_id": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_]*$"},
+          "act": {"type": "integer", "enum": [1, 2, 3]},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "start_frame": {"type": "integer", "minimum": 0},
+          "end_frame": {"type": "integer", "minimum": 1},
+          "framing": {"enum": ["EWS", "WS", "MLS", "MS", "MCU", "CU", "ECU", "INSERT", "OTS", "POV", "TOP_DOWN", "MACRO"]},
+          "camera_move": {"enum": ["static", "push_in", "pull_out", "pan", "tilt", "track", "orbit", "dolly_zoom", "crane", "handheld_micro", "rack_focus"]},
+          "subject": {"type": "string"},
+          "action": {"type": "string", "minLength": 1},
+          "audio_cue": {"type": "string"},
+          "props": {"type": "array", "items": {"type": "string"}},
+          "render_target": {"type": "string"}
+        }
+      }
+    }
+  }
+}

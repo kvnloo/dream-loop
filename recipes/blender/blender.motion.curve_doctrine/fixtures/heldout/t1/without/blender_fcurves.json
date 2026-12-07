@@ -1,0 +1,309 @@
+{
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "schema": "director.blender_fcurves.v1",
+  "track_count": 7,
+  "tracks": [
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#el-open",
+      "role": "seam_exit",
+      "seam_id": "open->walk",
+      "segment": {
+        "bezier_norm": [
+          0.5,
+          0.0,
+          0.75,
+          0.0
+        ],
+        "ease": "power4.in",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 141.0,
+            "handle_left": [
+              138.75,
+              0.0
+            ],
+            "handle_right": [
+              145.5,
+              0.0
+            ],
+            "value": 0.0
+          },
+          {
+            "frame": 150.0,
+            "handle_left": [
+              147.75,
+              0.0
+            ],
+            "handle_right": [
+              152.25,
+              -130.0
+            ],
+            "value": -130.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 0,
+      "data_path": "location",
+      "object": "#el-walk",
+      "role": "seam_entry",
+      "seam_id": "open->walk",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 150.0,
+            "handle_left": [
+              147.15,
+              130.0
+            ],
+            "handle_right": [
+              152.85,
+              0.0
+            ],
+            "value": 130.0
+          },
+          {
+            "frame": 161.4,
+            "handle_left": [
+              155.7,
+              0.0
+            ],
+            "handle_right": [
+              164.25,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#el-walk",
+      "role": "seam_exit",
+      "seam_id": "walk->climax",
+      "segment": {
+        "bezier_norm": [
+          0.5,
+          0.0,
+          0.75,
+          0.0
+        ],
+        "ease": "power4.in",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 499.8,
+            "handle_left": [
+              497.25,
+              0.0
+            ],
+            "handle_right": [
+              504.9,
+              0.0
+            ],
+            "value": 0.0
+          },
+          {
+            "frame": 510.0,
+            "handle_left": [
+              507.45,
+              0.0
+            ],
+            "handle_right": [
+              512.55,
+              -220.0
+            ],
+            "value": -220.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#el-climax",
+      "role": "seam_entry",
+      "seam_id": "walk->climax",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 510.0,
+            "handle_left": [
+              506.85,
+              220.0
+            ],
+            "handle_right": [
+              513.15,
+              0.0
+            ],
+            "value": 220.0
+          },
+          {
+            "frame": 522.6,
+            "handle_left": [
+              516.3,
+              0.0
+            ],
+            "handle_right": [
+              525.75,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#w1",
+      "role": "waterfall_entry",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 3.0,
+            "handle_left": [
+              1.65,
+              72.0
+            ],
+            "handle_right": [
+              4.35,
+              0.0
+            ],
+            "value": 72.0
+          },
+          {
+            "frame": 8.4,
+            "handle_left": [
+              5.7,
+              0.0
+            ],
+            "handle_right": [
+              9.75,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#w2",
+      "role": "waterfall_entry",
+      "segment": {
+        "bezier_norm": [
+          0.25,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "ease": "power4.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 7.8,
+            "handle_left": [
+              6.675,
+              46.0
+            ],
+            "handle_right": [
+              8.925,
+              0.0
+            ],
+            "value": 46.0
+          },
+          {
+            "frame": 12.3,
+            "handle_left": [
+              10.05,
+              0.0
+            ],
+            "handle_right": [
+              13.425,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "array_index": 1,
+      "data_path": "location",
+      "object": "#w3",
+      "role": "waterfall_entry",
+      "segment": {
+        "bezier_norm": [
+          0.16,
+          1.0,
+          0.3,
+          1.0
+        ],
+        "ease": "expo.out",
+        "interpolation": "BEZIER",
+        "keyframes": [
+          {
+            "frame": 11.7,
+            "handle_left": [
+              10.8,
+              38.0
+            ],
+            "handle_right": [
+              12.276,
+              0.0
+            ],
+            "value": 38.0
+          },
+          {
+            "frame": 15.3,
+            "handle_left": [
+              12.78,
+              0.0
+            ],
+            "handle_right": [
+              16.2,
+              0.0
+            ],
+            "value": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

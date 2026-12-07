@@ -1,0 +1,35 @@
+{
+  "materials": [
+    {
+      "material_class": "MeshPhysicalNodeMaterial",
+      "metalness": 0.1,
+      "name": "car_paint",
+      "physical_features": [
+        "clearcoat",
+        "clearcoatRoughness"
+      ],
+      "roughness": 0.28,
+      "transparent": false
+    },
+    {
+      "material_class": "MeshStandardNodeMaterial",
+      "metalness": 0.0,
+      "name": "hud_veil",
+      "physical_features": [],
+      "roughness": 0.4,
+      "transparent": true
+    }
+  ],
+  "schema": "director.webgpu_tsl.manifest.v1",
+  "uniforms": [
+    {
+      "default": 4.5,
+      "max": 50.0,
+      "min": 0.5,
+      "name": "uFocusDist",
+      "tsl_type": "float",
+      "update_mode": "manual",
+      "wgsl_type": "f32"
+    }
+  ]
+}

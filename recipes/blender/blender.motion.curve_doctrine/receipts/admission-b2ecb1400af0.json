@@ -1,0 +1,57 @@
+{
+ "content_sha256": "b2ecb1400af023794b7cedfe1cbc2c89deb5dceadb1f51c05653e27a9d52152f",
+ "gates": {
+  "G0": {
+   "findings": [],
+   "ok": true
+  },
+  "G1": {
+   "evidence": "2e2a6957bbaa9cfc5e4b85d274416887bbd1478e15506fa309b5221d10c298a0",
+   "findings": [],
+   "ok": true
+  },
+  "G2": {
+   "evidence": "0ee10d0de87d3b7edaf0a2fa01608aa12277dc737f79e29360c1ca0b7f6d412e",
+   "findings": [],
+   "ok": true
+  },
+  "G3": {
+   "evidence": 4,
+   "findings": [],
+   "ok": true
+  },
+  "G4": {
+   "evidence": {
+    "lift": 3,
+    "mode": "executed",
+    "tasks": 3,
+    "three_way": [
+     {
+      "code": true,
+      "none": false,
+      "task": "t0",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t1",
+      "text": false
+     },
+     {
+      "code": true,
+      "none": false,
+      "task": "t2",
+      "text": false
+     }
+    ]
+   },
+   "findings": [],
+   "ok": true
+  }
+ },
+ "id": "blender.motion.curve_doctrine",
+ "ok": true,
+ "runtime": "3.15.2",
+ "sandbox": "sandbox-exec"
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "vesl.skill.v1",
+  "id": "threejs.shader.webgpu_tsl_craft",
+  "version": "1.0.0",
+  "level": 1,
+  "domain": "threejs",
+  "description": "Deterministic Three.js WebGPU/TSL shader-idiom linter, PBR node-material & uniform validator, WGSL buffer-limit planner, and boilerplate generator distilled from dgreenheck/webgpu-claude-skill.",
+  "entry": {
+    "file": "impl/webgpu_tsl_craft.py",
+    "symbol": "run_webgpu_tsl_craft",
+    "runtime": "python3.12"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "source_code": {"type": "string"},
+      "materials": {"type": "array"},
+      "uniforms": {"type": "array"},
+      "compute": {"type": "object"},
+      "required_limits": {"type": "object"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "tsl_audit_report": {"type": "string"},
+      "material_uniform_manifest": {"type": "string"},
+      "webgpu_limits_plan": {"type": "string"},
+      "normalized_tsl_header": {"type": "string"}
+    }
+  },
+  "requires": [],
+  "env_pin": {
+    "python": "3.12"
+  },
+  "triggers": {
+    "task_regex": [
+      "webgpu",
+      "three/tsl",
+      "three/webgpu",
+      "tsl.*shader",
+      "node ?material",
+      "wgsl",
+      "compute shader",
+      "renderpipeline"
+    ],
+    "tool_apis": [
+      "WebGPURenderer",
+      "MeshStandardNodeMaterial",
+      "MeshPhysicalNodeMaterial",
+      "RenderPipeline",
+      "instancedArray"
+    ],
+    "artifact_kinds": [
+      "threejs",
+      "webgpu",
+      "shader",
+      "tsl",
+      "pbr"
+    ],
+    "negative_triggers": [
+      "spreadsheet",
+      "email",
+      "audio-only"
+    ]
+  },
+  "verifier": {
+    "file": "verify/verify.py",
+    "deterministic": true,
+    "seed": 42,
+    "timeout_s": 30,
+    "cost_hint": "cpu_stdlib_0.1s"
+  },
+  "effects": {
+    "fs_write": ["out/*"],
+    "network": false,
+    "gpu": false,
+    "render_s_est": 0.1
+  },
+  "provenance": {
+    "trace_ids": [
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/SKILL.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/REFERENCE.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/core-concepts.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/materials.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/compute-shaders.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/post-processing.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/device-loss.md",
+      "github:dgreenheck/webgpu-claude-skill@af2319bd01bb7cc881267a9ef42cafdaf5e9029d:skills/webgpu-threejs-tsl/docs/limits-and-features.md"
+    ],
+    "failure_ids": ["DLF-0003"],
+    "owner_verdict_ids": []
+  },
+  "license": "MIT"
+}

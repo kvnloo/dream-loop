@@ -1,0 +1,74 @@
+{
+  "canvas": {
+    "bpm": 128.0,
+    "composition_center_y": 780.0,
+    "fps": 30,
+    "height": 1920,
+    "stage_ground_opaque": true,
+    "width": 1080
+  },
+  "error_count": 2,
+  "findings": [
+    {
+      "code": "shifted_composition_center",
+      "detail": "composition_center_y=780.0 (0.406*H) deviates from true center 0.5*H; never carve a caption keep-out band",
+      "scope": "captions:layout",
+      "severity": "error"
+    },
+    {
+      "code": "caption_portrait_unsafe",
+      "detail": "portrait box y=[1760.0,1860.0] breaches safe vertical envelope [230.4,1248.0]",
+      "scope": "caption:p1",
+      "severity": "error"
+    }
+  ],
+  "ok": false,
+  "schema": "director.motion_curve_doctrine.report.v1",
+  "seams": [
+    {
+      "axis": "x",
+      "cut_frame": 150,
+      "cut_s": 5.0,
+      "dir": -1,
+      "entry_ease": "power4.out",
+      "entry_window_s": [
+        5.0333,
+        5.1
+      ],
+      "exit_ease": "power4.in",
+      "exit_window_s": [
+        4.9,
+        4.9667
+      ],
+      "id": "open->walk",
+      "speed_ratio": 0.9323,
+      "technique": "cut_the_curve",
+      "type": "cut",
+      "v_entry": -775.8472,
+      "v_exit": -832.1902
+    },
+    {
+      "axis": "y",
+      "cut_frame": 510,
+      "cut_s": 17.0,
+      "dir": -1,
+      "entry_ease": "power4.out",
+      "entry_window_s": [
+        17.0333,
+        17.1
+      ],
+      "exit_ease": "power4.in",
+      "exit_window_s": [
+        16.9,
+        16.9667
+      ],
+      "id": "walk->climax",
+      "speed_ratio": 0.9222,
+      "technique": "cut_the_curve",
+      "type": "cut",
+      "v_entry": -1258.5992,
+      "v_exit": -1364.7595
+    }
+  ],
+  "warning_count": 0
+}

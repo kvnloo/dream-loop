@@ -1,0 +1,227 @@
+{
+  "act_proportions": {
+    "act1": 0.2333,
+    "act2": 0.5667,
+    "act3": 0.2
+  },
+  "format": "three_act_short",
+  "fps": 24,
+  "premise": {
+    "controlling_idea": "devotion preserves memory because choosing real human connection over sterile perfection",
+    "final_image": "Warm projector beam illuminating a packed silent audience at sunrise",
+    "logline": "A meticulous projectionist risks losing the theater's final print to splice a missing reel before dawn.",
+    "opening_image": "Dust motes hanging still in an empty projection booth at dusk"
+  },
+  "scenes": [
+    {
+      "act": 1,
+      "duration_s": 28.0,
+      "end_s": 28.0,
+      "id": "EmptyBooth",
+      "shot_count": 2,
+      "start_s": 0.0,
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "order vs rupture",
+      "value_turn": "+->-"
+    },
+    {
+      "act": 2,
+      "duration_s": 36.0,
+      "end_s": 64.0,
+      "id": "ArchiveChase",
+      "shot_count": 2,
+      "start_s": 28.0,
+      "turning_point_mechanism": "action",
+      "value_at_stake": "isolation vs triumph",
+      "value_turn": "-->+"
+    },
+    {
+      "act": 2,
+      "duration_s": 32.0,
+      "end_s": 96.0,
+      "id": "ReelScorch",
+      "shot_count": 2,
+      "start_s": 64.0,
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "triumph vs devastation",
+      "value_turn": "+->-"
+    },
+    {
+      "act": 3,
+      "duration_s": 24.0,
+      "end_s": 120.0,
+      "id": "DawnProjection",
+      "shot_count": 2,
+      "start_s": 96.0,
+      "turning_point_mechanism": "action",
+      "value_at_stake": "loss vs renewal",
+      "value_turn": "-->+"
+    }
+  ],
+  "schema": "director.shot_plan.v1",
+  "shots": [
+    {
+      "act": 1,
+      "action": "Old projectionist threads silver nitrate film until a torn splice halts the reel",
+      "audio_cue": "reel_snap",
+      "camera_move": "push_in",
+      "duration_s": 12.0,
+      "end_frame": 288,
+      "end_s": 12.0,
+      "framing": "WS",
+      "id": "N01",
+      "index": 1,
+      "props": [
+        "film_reel"
+      ],
+      "render_target": "blender",
+      "scene_id": "EmptyBooth",
+      "start_frame": 0,
+      "start_s": 0.0,
+      "subject": "Projectionist"
+    },
+    {
+      "act": 1,
+      "action": "Projectionist grabs his coat and locks the booth door to hunt the missing print",
+      "audio_cue": "door_latch",
+      "camera_move": "orbit",
+      "duration_s": 16.0,
+      "end_frame": 672,
+      "end_s": 28.0,
+      "framing": "CU",
+      "id": "N02",
+      "index": 2,
+      "props": [
+        "canister_tag"
+      ],
+      "render_target": "blender",
+      "scene_id": "EmptyBooth",
+      "start_frame": 288,
+      "start_s": 12.0,
+      "subject": "Missing canister"
+    },
+    {
+      "act": 2,
+      "action": "Projectionist and apprentice race down stacked archive shelves lifting tin cans",
+      "audio_cue": "footsteps_echo",
+      "camera_move": "track",
+      "duration_s": 18.0,
+      "end_frame": 1104,
+      "end_s": 46.0,
+      "framing": "MLS",
+      "id": "N03",
+      "index": 3,
+      "props": [
+        "tin_cans"
+      ],
+      "render_target": "blender",
+      "scene_id": "ArchiveChase",
+      "start_frame": 672,
+      "start_s": 28.0,
+      "subject": "Vault corridor"
+    },
+    {
+      "act": 2,
+      "action": "Apprentice lifts the stamped final reel into the sodium lamp glow",
+      "audio_cue": "warm_swell",
+      "camera_move": "push_in",
+      "duration_s": 18.0,
+      "end_frame": 1536,
+      "end_s": 64.0,
+      "framing": "MCU",
+      "id": "N04",
+      "index": 4,
+      "props": [
+        "reel_four"
+      ],
+      "render_target": "blender",
+      "scene_id": "ArchiveChase",
+      "start_frame": 1104,
+      "start_s": 46.0,
+      "subject": "Found reel"
+    },
+    {
+      "act": 2,
+      "action": "Arc lamp overheats and warps the first twelve frames in smoke",
+      "audio_cue": "film_sizzle",
+      "camera_move": "handheld_micro",
+      "duration_s": 16.0,
+      "end_frame": 1920,
+      "end_s": 80.0,
+      "framing": "CU",
+      "id": "N05",
+      "index": 5,
+      "props": [
+        "arc_lamp"
+      ],
+      "render_target": "blender",
+      "scene_id": "ReelScorch",
+      "start_frame": 1536,
+      "start_s": 64.0,
+      "subject": "Warped splice"
+    },
+    {
+      "act": 2,
+      "action": "Projectionist stares at the charred strip and hands the splicer to his apprentice",
+      "audio_cue": "room_tone",
+      "camera_move": "pull_out",
+      "duration_s": 16.0,
+      "end_frame": 2304,
+      "end_s": 96.0,
+      "framing": "MS",
+      "id": "N06",
+      "index": 6,
+      "props": [
+        "splicer"
+      ],
+      "render_target": "blender",
+      "scene_id": "ReelScorch",
+      "start_frame": 1920,
+      "start_s": 80.0,
+      "subject": "Booth silence"
+    },
+    {
+      "act": 3,
+      "action": "Four hands align sprocket holes and snap the brass press shut on the beat",
+      "audio_cue": "brass_click",
+      "camera_move": "rack_focus",
+      "duration_s": 14.0,
+      "end_frame": 2640,
+      "end_s": 110.0,
+      "framing": "ECU",
+      "id": "N07",
+      "index": 7,
+      "props": [
+        "brass_press"
+      ],
+      "render_target": "blender",
+      "scene_id": "DawnProjection",
+      "start_frame": 2304,
+      "start_s": 96.0,
+      "subject": "Hand splice"
+    },
+    {
+      "act": 3,
+      "action": "Golden light pours across upturned faces as dawn touches the lobby glass",
+      "audio_cue": "strings_resolve",
+      "camera_move": "crane",
+      "duration_s": 10.0,
+      "end_frame": 2880,
+      "end_s": 120.0,
+      "framing": "EWS",
+      "id": "N08",
+      "index": 8,
+      "props": [
+        "projector_beam"
+      ],
+      "render_target": "blender",
+      "scene_id": "DawnProjection",
+      "start_frame": 2640,
+      "start_s": 110.0,
+      "subject": "Auditorium beam"
+    }
+  ],
+  "title": "The Last Frame",
+  "total_duration_s": 120.0,
+  "total_frames": 2880
+}

@@ -1,0 +1,173 @@
+{
+  "downstream_skills": [
+    "blender.motion.curve_doctrine",
+    "threejs.shader.webgpu_tsl_craft"
+  ],
+  "format": "commercial_30s",
+  "fps": 30,
+  "render_tasks": [
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        0,
+        42
+      ],
+      "framing": "CU",
+      "props": [
+        "progress_ui"
+      ],
+      "render_target": "fframes",
+      "scene_id": "PainHook",
+      "shot_id": "C01"
+    },
+    {
+      "camera_move": "pan",
+      "frame_range": [
+        42,
+        114
+      ],
+      "framing": "MCU",
+      "props": [
+        "cursor"
+      ],
+      "render_target": "fframes",
+      "scene_id": "PainHook",
+      "shot_id": "C02"
+    },
+    {
+      "camera_move": "track",
+      "frame_range": [
+        114,
+        180
+      ],
+      "framing": "MS",
+      "props": [
+        "ledger_card"
+      ],
+      "render_target": "fframes",
+      "scene_id": "PainHook",
+      "shot_id": "C03"
+    },
+    {
+      "camera_move": "orbit",
+      "frame_range": [
+        180,
+        285
+      ],
+      "framing": "WS",
+      "props": [
+        "tsl_rig"
+      ],
+      "render_target": "threejs",
+      "scene_id": "EngineDemo",
+      "shot_id": "C04"
+    },
+    {
+      "camera_move": "track",
+      "frame_range": [
+        285,
+        405
+      ],
+      "framing": "INSERT",
+      "props": [
+        "lufs_meter"
+      ],
+      "render_target": "fframes",
+      "scene_id": "EngineDemo",
+      "shot_id": "C05"
+    },
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        405,
+        540
+      ],
+      "framing": "MS",
+      "props": [
+        "wipe_bar"
+      ],
+      "render_target": "blender",
+      "scene_id": "EngineDemo",
+      "shot_id": "C06"
+    },
+    {
+      "camera_move": "rack_focus",
+      "frame_range": [
+        540,
+        660
+      ],
+      "framing": "CU",
+      "props": [
+        "caption_rail"
+      ],
+      "render_target": "fframes",
+      "scene_id": "EngineDemo",
+      "shot_id": "C07"
+    },
+    {
+      "camera_move": "pull_out",
+      "frame_range": [
+        660,
+        750
+      ],
+      "framing": "EWS",
+      "props": [
+        "film_strip"
+      ],
+      "render_target": "fframes",
+      "scene_id": "LaunchClose",
+      "shot_id": "C08"
+    },
+    {
+      "camera_move": "push_in",
+      "frame_range": [
+        750,
+        825
+      ],
+      "framing": "MS",
+      "props": [
+        "receipt_badge"
+      ],
+      "render_target": "fframes",
+      "scene_id": "LaunchClose",
+      "shot_id": "C09"
+    },
+    {
+      "camera_move": "static",
+      "frame_range": [
+        825,
+        900
+      ],
+      "framing": "WS",
+      "props": [
+        "wordmark"
+      ],
+      "render_target": "fframes",
+      "scene_id": "LaunchClose",
+      "shot_id": "C10"
+    }
+  ],
+  "schema": "director.recipe_bridge.v1",
+  "seam_skeleton": [
+    {
+      "axis": "x",
+      "cut": 6.0,
+      "cut_frame": 180,
+      "dir": -1,
+      "id": "PainHook->EngineDemo",
+      "technique": "cut_the_curve",
+      "third_element": "motion_vector"
+    },
+    {
+      "axis": "z",
+      "cut": 22.0,
+      "cut_frame": 660,
+      "dir": -1,
+      "id": "EngineDemo->LaunchClose",
+      "technique": "inverse_zoom_through",
+      "third_element": "sound_bridge"
+    }
+  ],
+  "title": "Zero-Slop Engine 30s Launch",
+  "total_frames": 900
+}

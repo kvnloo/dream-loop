@@ -1,6 +1,6 @@
 # Domain Pack: Video & Motion (`fframes` / `fframestudio` & Browser Films)
 
-When to load: generating, fixing, or iterating product demos, launch reels, pitch films, or WebGL/browser films built with [`fframestudio`](https://github.com/kvnloo/fframestudio) (`fframes`), Canvas/Three.js renders, or mixed media.
+When to load: generating, fixing, or iterating product demos, launch reels, pitch films, or WebGL/browser films built with [`fframestudio`](https://github.com/kvnloo/fframestudio) (`fframes`), Canvas/Three.js renders, or mixed media. Pair with [fframes video bridge](../craft/fframes-video-bridge.md), [motion curve doctrine](../craft/motion-curve-doctrine.md), and [screenwriting & shot grammar](../craft/screenwriting-shot-grammar.md).
 
 ## Contents
 

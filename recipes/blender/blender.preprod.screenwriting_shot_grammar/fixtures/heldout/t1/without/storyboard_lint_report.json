@@ -1,0 +1,24 @@
+{
+  "error_count": 2,
+  "findings": [
+    {
+      "code": "unfilmable_action_prose",
+      "detail": "action line uses unfilmable state or camera prose: 'We see the designer thinks about old renders and feels sad inside'",
+      "scope": "shot:C01",
+      "severity": "error"
+    },
+    {
+      "code": "late_commercial_hook",
+      "detail": "commercial visual hook lands at 3.8s > 1.5s ceiling",
+      "scope": "beats",
+      "severity": "error"
+    }
+  ],
+  "format": "commercial_30s",
+  "ok": false,
+  "scene_count": 3,
+  "schema": "director.screenwriting_shot_grammar.report.v1",
+  "shot_count": 10,
+  "total_duration_s": 30.0,
+  "warning_count": 0
+}

@@ -12,6 +12,13 @@ Dream-loop owns target/brief locking, baseline controls, gate evidence, fresh bl
 | **3D Assets, Blender & Digital Twins** | [domains/three-d-and-twins.md](domains/three-d-and-twins.md) | GLB/Blender generator floor, rigged human realism + native `>=40%` crops, photorealistic lookdev order, code-only Three.js sets, camera-edited `TARGET.json`, in-world telemetry, real GPU receipts |
 | **Games & Key Art** | [domains/games.md](domains/games.md) | Structure-first key-art judging, in-page deterministic warps + `10 fps` glitch scans, capped-`dt` reveals, exhaustive difficulty solvers, clip motion checks & swapped-order noise controls |
 
+## Craft companion packs (VESL-admitted)
+
+- **Motion curve doctrine:** [craft/motion-curve-doctrine.md](craft/motion-curve-doctrine.md) — seam vector law, cut-the-curve velocity matching, anti-linear easing, 10/65/25 nudge curves, captions overlay & portrait safe areas, and Blender F-Curve compilation ([`blender.motion.curve_doctrine`](../recipes/blender/blender.motion.curve_doctrine/SKILL.md)).
+- **WebGPU & Three.js TSL craft:** [craft/webgpu-tsl-craft.md](craft/webgpu-tsl-craft.md) — TSL node-graph static linting, PBR physical material invariants, MRT selective bloom, device-loss recovery, and WGSL storage-limit budgeting ([`threejs.shader.webgpu_tsl_craft`](../recipes/threejs/threejs.shader.webgpu_tsl_craft/SKILL.md)).
+- **Screenwriting & shot grammar:** [craft/screenwriting-shot-grammar.md](craft/screenwriting-shot-grammar.md) — single-premise/controlling-idea lock, 15s/30s/60s commercial & 3-act beat proportions, scene value-turn enforcement, filmable action prose, and `@director` shot-plan schema compilation ([`blender.preprod.screenwriting_shot_grammar`](../recipes/blender/blender.preprod.screenwriting_shot_grammar/SKILL.md)).
+- **Programmatic video / `fframes` bridge:** [craft/fframes-video-bridge.md](craft/fframes-video-bridge.md) — deterministic handoff from Blender/Three.js plates into fast Rust `fframes` (Skia GPU + SVG + sample-accurate audio) assembly and pre-encode diagnostics.
+
 ## Companion Blender & local discovery notes
 
 - **Blender:** Load installed `blender-reference-match-loop` (when available) for camera/edge consistency, object-local edits, render-visible ray probes, projection/UV separation, direct mesh isolation, material ownership, and sibling transplants; load `blender-lookdev-recipes` for HDR core/sheath/halo, refracting cornea, wet reflection/dew, bioluminescence, clear coat, pigment/tangent detail, moss/ivy, single bloom/exposure, and camera projection. Numeric recipe values are coupon starting points, not universal constants.

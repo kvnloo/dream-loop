@@ -1,0 +1,199 @@
+{
+  "beats": {
+    "all_is_lost_polarity": "false_defeat",
+    "all_is_lost_s": 86.0,
+    "catalyst_s": 12.0,
+    "coincidence_after_midpoint": false,
+    "midpoint_polarity": "false_victory",
+    "midpoint_s": 60.0,
+    "protagonist_chose_act2": true
+  },
+  "format": "three_act_short",
+  "fps": 24,
+  "premise": {
+    "controlling_cause": "choosing real human connection over sterile perfection",
+    "controlling_value": "devotion preserves memory",
+    "final_image": "Warm projector beam illuminating a packed silent audience at sunrise",
+    "logline": "A meticulous projectionist risks losing the theater's final print to splice a missing reel before dawn.",
+    "opening_image": "Dust motes hanging still in an empty projection booth at dusk",
+    "premise_count": 1
+  },
+  "scenes": [
+    {
+      "act": 1,
+      "duration_s": 28.0,
+      "id": "EmptyBooth",
+      "is_act_climax": true,
+      "shots": [
+        {
+          "action": "Old projectionist threads silver nitrate film until a torn splice halts the reel",
+          "audio_cue": "reel_snap",
+          "camera_move": "push_in",
+          "duration_s": 12.0,
+          "framing": "WS",
+          "id": "N01",
+          "props": [
+            "film_reel"
+          ],
+          "render_target": "blender",
+          "subject": "Projectionist"
+        },
+        {
+          "action": "Projectionist grabs his coat and locks the booth door to hunt the missing print",
+          "audio_cue": "door_latch",
+          "camera_move": "orbit",
+          "duration_s": 16.0,
+          "framing": "CU",
+          "id": "N02",
+          "props": [
+            "canister_tag"
+          ],
+          "render_target": "blender",
+          "subject": "Missing canister"
+        }
+      ],
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "order vs rupture",
+      "value_close": "-",
+      "value_open": "+"
+    },
+    {
+      "act": 2,
+      "duration_s": 36.0,
+      "id": "ArchiveChase",
+      "shots": [
+        {
+          "action": "Projectionist and apprentice race down stacked archive shelves lifting tin cans",
+          "audio_cue": "footsteps_echo",
+          "camera_move": "track",
+          "duration_s": 18.0,
+          "framing": "MLS",
+          "id": "N03",
+          "props": [
+            "tin_cans"
+          ],
+          "render_target": "blender",
+          "subject": "Vault corridor"
+        },
+        {
+          "action": "Apprentice lifts the stamped final reel into the sodium lamp glow",
+          "audio_cue": "warm_swell",
+          "camera_move": "push_in",
+          "duration_s": 18.0,
+          "framing": "MCU",
+          "id": "N04",
+          "props": [
+            "reel_four"
+          ],
+          "render_target": "blender",
+          "subject": "Found reel"
+        }
+      ],
+      "transition_in": {
+        "axis": "x",
+        "dir": -1,
+        "technique": "cut_the_curve",
+        "third_element": "shared_object"
+      },
+      "turning_point_mechanism": "action",
+      "value_at_stake": "isolation vs triumph",
+      "value_close": "+",
+      "value_open": "-"
+    },
+    {
+      "act": 2,
+      "duration_s": 32.0,
+      "id": "ReelScorch",
+      "is_act_climax": true,
+      "shots": [
+        {
+          "action": "Arc lamp overheats and warps the first twelve frames in smoke",
+          "audio_cue": "film_sizzle",
+          "camera_move": "handheld_micro",
+          "duration_s": 16.0,
+          "framing": "CU",
+          "id": "N05",
+          "props": [
+            "arc_lamp"
+          ],
+          "render_target": "blender",
+          "subject": "Warped splice"
+        },
+        {
+          "action": "Projectionist stares at the charred strip and hands the splicer to his apprentice",
+          "audio_cue": "room_tone",
+          "camera_move": "pull_out",
+          "duration_s": 16.0,
+          "framing": "MS",
+          "id": "N06",
+          "props": [
+            "splicer"
+          ],
+          "render_target": "blender",
+          "subject": "Booth silence"
+        }
+      ],
+      "transition_in": {
+        "axis": "x",
+        "dir": -1,
+        "technique": "cut_the_curve",
+        "third_element": "light_quality"
+      },
+      "turning_point_mechanism": "revelation",
+      "value_at_stake": "triumph vs devastation",
+      "value_close": "-",
+      "value_open": "+"
+    },
+    {
+      "act": 3,
+      "duration_s": 24.0,
+      "id": "DawnProjection",
+      "is_act_climax": true,
+      "shots": [
+        {
+          "action": "Four hands align sprocket holes and snap the brass press shut on the beat",
+          "audio_cue": "brass_click",
+          "camera_move": "rack_focus",
+          "duration_s": 14.0,
+          "framing": "ECU",
+          "id": "N07",
+          "props": [
+            "brass_press"
+          ],
+          "render_target": "blender",
+          "subject": "Hand splice"
+        },
+        {
+          "action": "Golden light pours across upturned faces as dawn touches the lobby glass",
+          "audio_cue": "strings_resolve",
+          "camera_move": "crane",
+          "duration_s": 10.0,
+          "framing": "EWS",
+          "id": "N08",
+          "props": [
+            "projector_beam"
+          ],
+          "render_target": "blender",
+          "subject": "Auditorium beam"
+        }
+      ],
+      "transition_in": {
+        "axis": "z",
+        "dir": -1,
+        "technique": "inverse_zoom_through",
+        "third_element": "sound_bridge"
+      },
+      "turning_point_mechanism": "action",
+      "value_at_stake": "loss vs renewal",
+      "value_close": "+",
+      "value_open": "-"
+    }
+  ],
+  "subplots": [
+    {
+      "name": "apprentice_trust",
+      "relation_to_main": "echo"
+    }
+  ],
+  "title": "The Last Frame"
+}
