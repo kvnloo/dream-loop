@@ -39,7 +39,7 @@ Load the single Domain Pack matching your medium **before** writing code, render
 ## Prerequisites & Quick Reference
 
 - Obtain the target, current artifact, authorized scope, owner preferences ([OWNER-PREFERENCES](templates/OWNER-PREFERENCES.md)), and deterministic capture path. Discover existing assets before regenerating.
-- Python 3.10+ (Pillow, NumPy) for image helpers; Node 18+ for optional Fal/ledger scripts. Run helper paths from `<skill>` and keep working artifacts inside the **product's** gitignored `.dream-loop/`, never inside the installed skill directory.
+- Python 3.10+ (Pillow, NumPy) for image helpers; Node 18+ for optional Fal/ledger scripts. Resolve `<skill>` to the directory containing this `SKILL.md` (for example `~/.gemini/config/skills/dream-loop`, `~/.claude/skills/dream-loop`, `~/.codex/skills/dream-loop`, or `$HERMES_HOME/skills/creative/dream-loop`) and keep working artifacts inside the **product's** gitignored `.dream-loop/`, never inside the installed skill directory.
 
 ```text
 python <skill>/scripts/overlay.py target.png capture.png rounds/r01/overlay

@@ -16,7 +16,7 @@ Usage: scripts/install.sh [OPTIONS]
 Install or link the complete dream-loop skill repository into a target harness.
 
 Options:
-  --target <name>   Target harness: hermes (default), claude, codex, agents, cursor, dir
+  --target <name>   Target harness: hermes (default), claude, codex, agents, antigravity, gemini, cursor, dir
   --dir <path>      Explicit destination path (required with --target dir, or overrides default)
   --mode <kind>     symlink (default; updates automatically on git pull) or copy
   --force           Replace an existing directory or symlink at the destination
@@ -77,8 +77,14 @@ else
     claude)
       DEST="$HOME/.claude/skills/dream-loop"
       ;;
-    codex|agents)
+    codex)
+      DEST="$HOME/.codex/skills/dream-loop"
+      ;;
+    agents)
       DEST="$HOME/.agents/skills/dream-loop"
+      ;;
+    antigravity|gemini)
+      DEST="$HOME/.gemini/config/skills/dream-loop"
       ;;
     cursor)
       DEST="$HOME/.cursor/skills/dream-loop"
@@ -88,7 +94,7 @@ else
       exit 2
       ;;
     *)
-      echo "install.sh: unknown target '$TARGET' (expected hermes|claude|codex|agents|cursor|dir)" >&2
+      echo "install.sh: unknown target '$TARGET' (expected hermes|claude|codex|agents|antigravity|gemini|cursor|dir)" >&2
       exit 2
       ;;
   esac

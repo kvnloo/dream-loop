@@ -69,6 +69,35 @@ class InstallScriptTests(unittest.TestCase):
             self.assertTrue((dest / "scripts" / "blowout_gate.py").is_file())
             self.assertFalse((dest / ".git").exists())
 
+    def test_antigravity_gemini_codex_and_agents_targets(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dl-install-targets-") as tmp:
+            fake_home = Path(tmp) / "home"
+            fake_home.mkdir()
+
+            p_ag = _run("--target", "antigravity", "--mode", "symlink", env={"HOME": str(fake_home)})
+            self.assertEqual(p_ag.returncode, 0, p_ag.stderr)
+            ag_dest = fake_home / ".gemini" / "config" / "skills" / "dream-loop"
+            self.assertTrue(ag_dest.is_symlink())
+            self.assertEqual(ag_dest.resolve(), REPO_ROOT.resolve())
+            self.assertFalse((fake_home / ".gemini" / "skills" / "dream-loop").exists())
+
+            p_gem = _run("--target", "gemini", "--mode", "symlink", "--force", env={"HOME": str(fake_home)})
+            self.assertEqual(p_gem.returncode, 0, p_gem.stderr)
+            self.assertTrue(ag_dest.is_symlink())
+            self.assertEqual(ag_dest.resolve(), REPO_ROOT.resolve())
+
+            p_codex = _run("--target", "codex", "--mode", "symlink", env={"HOME": str(fake_home)})
+            self.assertEqual(p_codex.returncode, 0, p_codex.stderr)
+            codex_dest = fake_home / ".codex" / "skills" / "dream-loop"
+            self.assertTrue(codex_dest.is_symlink())
+            self.assertEqual(codex_dest.resolve(), REPO_ROOT.resolve())
+
+            p_agents = _run("--target", "agents", "--mode", "symlink", env={"HOME": str(fake_home)})
+            self.assertEqual(p_agents.returncode, 0, p_agents.stderr)
+            agents_dest = fake_home / ".agents" / "skills" / "dream-loop"
+            self.assertTrue(agents_dest.is_symlink())
+            self.assertEqual(agents_dest.resolve(), REPO_ROOT.resolve())
+
 
 if __name__ == "__main__":
     unittest.main()
