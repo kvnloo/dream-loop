@@ -5,7 +5,7 @@
  "files": {
   ".github/CODEOWNERS": "d89d2a1ffe6fda335f6f766c3e4be87d9d1804001828e89eeec141ae9ba2a8bc",
   ".github/skill-freeze-signers": "e8c182c2a16b7bb8c9db1a2e76d1b3bd9cbcf73dd49716dd081efd0ad98c3369",
-  ".github/workflows/skill-freeze.yml": "c2a29a2722449ee87988c3844524c181fbd6f66852cec0d37ca038fe98e12884",
+  ".github/workflows/skill-freeze.yml": "e15ac49f20b2a1fec110e2e20c2c401f3d0bc72ac78ddc1f1dc5dcf1861f188a",
   ".gitignore": "bc1bfe956157f6f2238cf18f2cbdc5a05514946566c0a4272d2a7889c1c78438",
   "CHANGELOG.md": "88f40c04b42362be45b648bc2244fbea8e94311196673b4e27b4486029a76cc0",
   "CONTRIBUTING.md": "10b7a060a52f328d661bcddf7f63c04172a7b17af0781a15ccaf98f1da139201",
@@ -700,7 +700,7 @@
   "scripts/schema.test.py": "ae0b55c4b7a2759cd9eb33129594707b67236c8801f6a35fd748f30e7bb00f04",
   "scripts/seed_owner_rating.py": "8fcc1111d1e4c54e47ae68fa6a924737336df44e83835f629e76ae52ac603222",
   "scripts/seed_owner_rating.test.py": "96527cdbe7323431b649d00262705933702eefb4a78ecb067ed448c5264335ff",
-  "scripts/skill_freeze.py": "db272b6a0e66a2ff73d9c11bc3a8ec62fc45718745e84975127bbf367adcefbd",
+  "scripts/skill_freeze.py": "fe5e1c9f0b6626ebc10c303d23a5b9906162cf69604bf04aa2eb571ccb4bf313",
   "scripts/skill_preflight.py": "b6313d2d2f700d1693c103a025632b2def289c1df1852da1105a19d0d584797e",
   "scripts/skill_preflight.test.py": "12b6bb8f1161114f1d2078b4bbbbcf6821543208d2239d71f65fcc55cb13242f",
   "scripts/structure_gate.py": "36068ec205f65051a4791a286dfccb1461aff41b1ec0a5d2feddf30e2e992d5c",
@@ -746,7 +746,7 @@
   "templates/worker-plan-checklist.md": "606deed651adb8b7b360ba968f5da36d29c7189cfcadcfe4e8865900fbc66f6a"
  },
  "freeze_version": 1,
- "frozen_at": "2026-12-09T19:20:57Z",
+ "frozen_at": "2026-12-09T19:35:03Z",
  "frozen_paths": [
   ""
  ],
@@ -772,5 +772,5 @@
    "{report}"
   ]
  },
- "tree_sha256": "6fee5a8684726f7217b62f3e4cda3566300c5e572a8304d8375fdbdbac85bf29"
+ "tree_sha256": "701e35248165e4c5bced2fdd321d563c4601e5a3068075442ed89b644e7673db"
 }

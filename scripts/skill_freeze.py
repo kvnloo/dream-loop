@@ -91,8 +91,9 @@ def control_files(m: dict, mpath: str) -> set:
 
 
 def covered(rel: str, m: dict, mpath: str) -> bool:
-    """Is this repo-relative path hashed by manifest m (frozen or governance, minus the manifest + its sig)?"""
-    if rel in control_files(m, mpath) or skipped(rel):
+    """Is this repo-relative path hashed by manifest m (frozen or governance, minus the manifest + its sig)?
+    Committed files are never skipped (a committed .pyc can shadow an import); only untracked cache on disk is."""
+    if rel in control_files(m, mpath):
         return False
     for p in list(m.get("frozen_paths") or []) + list(m.get("governance_paths") or []):
         if p in ("", "/", "./"):
@@ -121,13 +122,17 @@ def disk_files(root: Path, m: dict, mpath: str) -> dict:
     """{rel: sha256} of every covered file on disk (tracked + untracked-not-ignored when root is a git checkout)."""
     rels: set = set()
     if is_git(root):
-        out = _git(root, "ls-files", "-z", "-c", "-o", "--exclude-standard", "--full-name")
-        rels = {r for r in out.decode().split("\0") if r}
+        tracked = {r for r in _git(root, "ls-files", "-z", "-c", "--full-name").decode().split("\0") if r}
+        untracked = {r for r in _git(root, "ls-files", "-z", "-o", "--exclude-standard", "--full-name")
+                     .decode().split("\0") if r and not skipped(r)}
+        rels = tracked | untracked
     else:
         for d, dirs, names in os.walk(root):
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
             for n in names:
-                rels.add(os.path.relpath(os.path.join(d, n), root).replace(os.sep, "/"))
+                rel = os.path.relpath(os.path.join(d, n), root).replace(os.sep, "/")
+                if not skipped(rel):
+                    rels.add(rel)
     out_files = {}
     for rel in sorted(rels):
         if not covered(rel, m, mpath):
@@ -272,10 +277,10 @@ def required_line_errors(m: dict, read) -> list[str]:
         if text is None:
             errs.append(f"{path}: missing")
             continue
-        lines = [l.strip() for l in text.splitlines() if not l.lstrip().startswith("#")]
+        lines = {l.strip() for l in text.splitlines()}
         for s in subs:
-            if not any(s in l for l in lines):
-                errs.append(f"{path}: lost required line containing {s!r}")
+            if s.strip() not in lines:
+                errs.append(f"{path}: lost required line {s.strip()!r} (exact line match)")
     return errs
 
 
@@ -320,6 +325,10 @@ def check_root(root: Path, require_sig=False, pin: Path | None = None) -> dict:
         rep["problems"].append(str(e))
         return rep
     rep.update(manifest=mpath, freeze_version=m["freeze_version"])
+    if is_git(root):
+        dirty = [r for r in _git(root, "status", "--porcelain", "-z", "--untracked-files=all").decode().split("\0")
+                 if len(r) > 3 and touches(r[3:], m, mpath) and not skipped(r[3:])]
+        rep["problems"] += [f"uncommitted: {r[3:]}" for r in dirty[:40]]
     diff = compare(m["files"], disk_files(root, m, mpath))
     for k, v in diff.items():
         rep["problems"] += [f"{k}: {p}" for p in v]
@@ -366,7 +375,16 @@ def check_pr(repo: Path, base: str, head: str) -> tuple[bool, list[str]]:
     repo = repo.resolve()
     mb_commit = _git(repo, "merge-base", base, head).decode().strip()
     B, H = GitTree(repo, mb_commit), GitTree(repo, head)
-    mpath = find_manifest(repo, set(H.entries)) or find_manifest(repo, set(B.entries))
+    base_m = [c for c in MANIFEST_CANDIDATES if c in B.entries]
+    head_m = [c for c in MANIFEST_CANDIDATES if c in H.entries]
+    if base_m:
+        mpath = base_m[0]  # the base decides where the manifest lives; a PR cannot move it to look like a bootstrap
+        extra = sorted(set(head_m) - {mpath})
+        if extra:
+            out.append(f"FAIL head adds a second manifest {extra}; base manifest is {mpath}")
+            return False, out
+    else:
+        mpath = head_m[0] if head_m else None
     if not mpath:
         out.append("PASS no freeze manifest at base or head: nothing is frozen")
         return True, out
@@ -458,6 +476,11 @@ def check_pr(repo: Path, base: str, head: str) -> tuple[bool, list[str]]:
         c4, why4 = verify_sig(hraw, sig, head_signers)
         why4 = (f"KEY ENROLLMENT (trust on first use): base has no key; head enrolls {fingerprints(head_signers)}. "
                 f"Kevin: confirm this fingerprint is YOUR key before merging. {why4}")
+        allowed = {mh.get("signers"), cl_path, mpath, mpath + ".sig"}
+        other = [p for p in touched if p not in allowed]
+        if other:
+            c4 = False
+            why4 += f"; an enrollment PR may change only the signers file + changelog + manifest, not {other[:5]}"
     c4 = c4 and mh.get("approved_by") == PRINCIPAL and bool(str(mh.get("approval_ref") or "").strip())
     out.append(f"{'PASS' if c4 else 'FAIL'} (4) owner signature ({NAMESPACE}, principal {PRINCIPAL}): {why4}; "
                f"approval_ref={mh.get('approval_ref')!r}")

@@ -24,7 +24,7 @@ jobs:
           set -eu
           gate=scripts/skill_freeze.py
           if [ "$EVENT" = pull_request ]; then
-            base="origin/$BASE_REF"
+            base="refs/remotes/origin/$BASE_REF"
             if git cat-file -e "$base:$gate" 2>/dev/null; then
               git show "$base:$gate" > "$RUNNER_TEMP/gate.py"
             else
@@ -52,7 +52,10 @@ jobs:
         run: |
           set -eu
           if [ "$EVENT" = pull_request ]; then
-            python3 -I scripts/skill_freeze.py suite --base "origin/$BASE_REF" --head HEAD --report-dir "$RUNNER_TEMP/suite"
+            base="refs/remotes/origin/$BASE_REF"
+            # the runner comes from main; only the suite commands (the PR's tests) run PR code
+            if git cat-file -e "$base:scripts/skill_freeze.py" 2>/dev/null; then git show "$base:scripts/skill_freeze.py" > "$RUNNER_TEMP/gate.py"; else cp scripts/skill_freeze.py "$RUNNER_TEMP/gate.py"; fi
+            python3 -I "$RUNNER_TEMP/gate.py" suite --base "$base" --head HEAD --report-dir "$RUNNER_TEMP/suite"
           else
             python3 -I scripts/skill_freeze.py suite --report-dir "$RUNNER_TEMP/suite" || echo "::warning::suite red on main"
           fi
