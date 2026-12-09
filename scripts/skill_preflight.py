@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-GATED = {'blender', 'threejs', 'godot'}
+GATED = {'blender', 'threejs', 'godot', 'video', 'generative-video', 'veo', 'fframes'}
 
 
 def module_sha(mod_dir):

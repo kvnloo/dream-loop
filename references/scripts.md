@@ -26,6 +26,31 @@ The [compare_sheet.py](../scripts/compare_sheet.py) and `ab_judge.py` helpers re
   6. Two-strike mechanism stall check from `--rounds-jsonl` (`>= 2` consecutive non-wins in `--gap-class` → `TWO_STRIKE_STALL_ESCALATE_MECHANISM` with next rung on `GRADE -> MATERIAL_PBR -> FORM_SUBD -> REAL_ASSET_CAD_OR_HUNYUAN -> BLENDER_CYCLES_OR_PLATE`).
 - Exit `0` admits the candidate (`allow_paid_critic: true`), exit `2` rejects without calling a paid VLM critic, exit `1` on invalid inputs.
 
+## Cinema slop gate (Tier-0 anti-AI-slop & motion/mask gate)
+`cinema_slop_gate.py --target TARGET --candidate CAND [--parent PARENT --mask MASK] [--cand-frames DIR --subject-bbox x0,y0,x1,y1] [--out receipt.json]`
+
+- Reference-calibrated complement to `prefilter_gate.py`. Checks four invariants at zero tokens:
+  1. `AI_HDR_OVERSATURATION`: high-saturation pixel share (`HSV S >= 0.72, V >= 0.35`) and single-channel neon clipping calibrated directly against `TARGET`.
+  2. `FLAT_TACKSHARP_POSTCARD`: upper-third background sharpness ratio vs `TARGET` (catches missing aerial haze/DoF).
+  3. `VARIANT_TOO_WEAK_IN_MASK` / `VARIANT_MASK_LEAKAGE`: verifies mask-scoped post-process passes move `>= 3.0/255` inside `--mask` without leaking heavily outside it.
+  4. `RIGID_SLIDE_OR_FROZEN_MOTION`: verifies real frame-to-frame change energy and subject articulation across `--cand-frames`.
+- Exit `0` PASS, exit `2` REJECT, exit `1` invalid input.
+
+## Fail-closed lifecycle & budget verifier (`verify_run.py`)
+`verify_run.py init|pre-generate|done --run-dir .dream-loop [...]`
+
+- `init --domain <domain> --budget-cap-usd <N>`: creates `RUN.json` (with nonce + gate script hashes) and `BUDGET.json`.
+- `pre-generate --provider veo|fal|openrouter --est-usd <X>`: blocks spend unless `TARGET.json`, `EXAMPLES_LOG.md`, `RUBRIC.md`, a passing still/keyframe gate round in `rounds.jsonl`, and `spent_usd + est_usd <= budget_cap_usd` all hold; issues `GENERATE_TICKET.json`.
+- `done [--deliverable FILE]`: enforces `TARGET.json` hash integrity, saved 2-order swapped blind critic + `tie/tie` null-pair verdicts, `WATCH.md` timestamps, `AUDIO.md` real provenance (rejecting stand-in synth / denied voices per `references/audio-targets.json`), and `audio_receipt.json` loudness/true-peak checks. Exit `3` if `WAIVER.json` exists; `0` only on clean verified pass.
+
+## Ticket-gated Veo 3.1 runner (`veo_runner.py`)
+`veo_runner.py --run-dir .dream-loop --ticket .dream-loop/GENERATE_TICKET.json --name SHOT --model veo-3.1-{lite,fast}-generate-001|veo-3.1-generate-001 --mode t2v|i2v|first-last|r2v ... --out clip.mp4 [--dry-run]`
+
+- Enforces valid nonce-matched `GENERATE_TICKET.json` (exit `4`) and `BUDGET.json` cap (exit `6`) before any Vertex AI call, supports `lastFrame` interpolation, up to 3 `referenceImages` (`asset`, 8 s), and `negativePrompt`, and appends every call to `BUDGET.json` + `VEO_RECEIPTS.jsonl`.
+
+## Gate registry (`scripts/gates.json`)
+Single canonical index of executable gates, test files, domains, and exit codes verified automatically by `lint_skill.py`.
+
 ## Blowout gate
 `blowout_gate.py CAPTURE [--threshold 250] [--max-share 0.0005] [--mask ignore.png] [--out-dir OUT_DIR]`
 

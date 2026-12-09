@@ -1,0 +1,50 @@
+{
+  "schema": "dream-loop.gates/1",
+  "exit_codes": {
+    "pass": 0,
+    "invalid_input": 1,
+    "reject": 2,
+    "waived": 3,
+    "missing_receipt": 4,
+    "receipt_mismatch": 5,
+    "gate_failed": 6
+  },
+  "gates": [
+    {
+      "id": "prefilter",
+      "script": "prefilter_gate.py",
+      "test": "prefilter_gate.test.py",
+      "domains": ["still", "web", "3d", "game", "video", "generative-video"]
+    },
+    {
+      "id": "blowout",
+      "script": "blowout_gate.py",
+      "test": "blowout_gate.test.py",
+      "domains": ["still", "web", "3d", "game", "video", "generative-video"]
+    },
+    {
+      "id": "cinema_slop",
+      "script": "cinema_slop_gate.py",
+      "test": "cinema_slop_gate.test.py",
+      "domains": ["video", "generative-video", "still"]
+    },
+    {
+      "id": "verify_run",
+      "script": "verify_run.py",
+      "test": "verify_run.test.py",
+      "domains": ["still", "web", "3d", "game", "video", "generative-video"]
+    },
+    {
+      "id": "veo_runner",
+      "script": "veo_runner.py",
+      "test": "veo_runner.test.py",
+      "domains": ["generative-video"]
+    },
+    {
+      "id": "skill_preflight",
+      "script": "skill_preflight.py",
+      "test": "skill_preflight.test.py",
+      "domains": ["blender", "threejs", "godot", "video", "generative-video", "veo", "fframes"]
+    }
+  ]
+}

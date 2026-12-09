@@ -21,6 +21,19 @@ def lint(root):
         if not isinstance(name,str) or not re.fullmatch('[a-z0-9_-]{1,64}',name):errors.append('invalid skill name')
         if not isinstance(desc,str) or not desc.startswith('Use when ') or len(desc)>60:
             errors.append('description must start Use when and be <=60 characters')
+        if len(text.splitlines())>200:
+            errors.append(f'SKILL.md exceeds 200 lines ({len(text.splitlines())})')
+        for script_ref in re.findall(r'<skill>/scripts/([A-Za-z0-9_.-]+\.(?:py|mjs|json))',text):
+            if not (root/'scripts'/script_ref).is_file():
+                errors.append(f'SKILL.md: missing referenced script {script_ref}')
+        gates_p=root/'scripts'/'gates.json'
+        if gates_p.is_file():
+            gdata=json.loads(gates_p.read_text())
+            for g in gdata.get('gates',[]):
+                for k in ('script','test'):
+                    fn=g.get(k)
+                    if fn and not (root/'scripts'/fn).is_file():
+                        errors.append(f'gates.json: missing {k} {fn}')
     except (OSError,ValueError,IndexError,yaml.YAMLError) as e:errors.append('SKILL.md: '+str(e))
     for path in sorted(root.rglob('*')):
         if not path.is_file() or any(x in {'.git','__pycache__','.venv','node_modules'} for x in path.parts):continue
