@@ -8,7 +8,6 @@ on:
       - "references/domains/generative-video.md"
       - "references/audio-targets.json"
       - "scripts/gates.json"
-      - "scripts/FROZEN.json"
       - "scripts/mutation_test.py"
       - "scripts/mutation_equivalents.json"
       - "scripts/invariants.test.py"

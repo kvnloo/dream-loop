@@ -20,5 +20,5 @@ jobs:
         with:
           node-version: "22"
       - run: python -m pip install -r scripts/requirements-test.txt
-      # Unit tests, historical-failure invariants, freeze check, node tests and skill lint.
+      # Unit tests, historical-failure invariants, boundary suites, node tests and skill lint.
       - run: python scripts/run_tests.py

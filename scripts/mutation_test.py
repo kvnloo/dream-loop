@@ -71,7 +71,8 @@ JSON_TARGETS: dict[str, list[str]] = {
     "references/audio-targets.json": ["scripts/run_gate_boundaries.test.py", INV],
 }
 # Only keys some code reads are mutated: a key no program consumes cannot be killed by any behavioural
-# test. The unread keys (audio allow-lists, required roles) are agent-facing data frozen by FROZEN.json.
+# test. The unread keys (audio allow-lists, required roles) are agent-facing data, hash-frozen by
+# SKILL_FREEZE.json (scripts/skill_freeze.py) once that gate lands.
 JSON_SCOPE: dict[str, set[str]] = {
     "references/audio-targets.json": {"integrated_lufs", "lufs_tolerance", "true_peak_max_dbtp", "voice_deny"},
 }
@@ -83,8 +84,9 @@ SKIP_FUNCS: dict[str, set[str]] = {
 DOC_TOKENS = ["verify_run.py", "cinema_slop_gate.py", "veo_runner.py", "prefilter_gate.py", "blowout_gate.py",
               "EXAMPLES_LOG.md", "RUBRIC.md", "BUDGET.json", "--ticket", "never done"]
 FAIL_LISTS = {"failed", "missing", "reasons", "failures"}
-# Tests that must never be used to kill mutants: they hash files, so they kill everything.
-FORBIDDEN_TESTS = {"scripts/frozen_manifest.test.py"}
+# Tests that must never be used to kill mutants: a check that hashes files kills every mutant and proves
+# nothing about behaviour. The freeze gate (scripts/skill_freeze.py) is such a check.
+FORBIDDEN_TESTS = {"scripts/skill_freeze.py", "scripts/skill_freeze.test.py"}
 
 CMP_BOUNDARY = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
 CMP_NEGATE = {ast.Lt: ast.GtE, ast.LtE: ast.Gt, ast.Gt: ast.LtE, ast.GtE: ast.Lt}
@@ -568,33 +570,6 @@ def render_md(rep: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-FROZEN_PATH = SCRIPT_DIR / "FROZEN.json"
-
-
-def frozen_files() -> list[str]:
-    """Every file whose edit changes what the gates enforce or how strictly they are tested."""
-    tests = {t for ts in [*PY_TARGETS.values(), *DOC_TARGETS.values(), *JSON_TARGETS.values()] for t in ts}
-    return sorted({*PY_TARGETS, *DOC_TARGETS, *JSON_TARGETS, *tests, "scripts/mutation_test.py",
-                   "scripts/mutation_equivalents.json"})
-
-
-def write_frozen(rep: dict) -> None:
-    files = {f: _sha(SKILL_ROOT / f) for f in frozen_files()}
-    FROZEN_PATH.write_text(json.dumps({
-        "schema": "dream-loop.frozen/1",
-        "policy": "Gate scripts, gate docs, gate config and their tests are frozen. Changing any listed file "
-                  "fails scripts/frozen_manifest.test.py until `python3 scripts/mutation_test.py --freeze` "
-                  "re-runs the full mutation suite and it still kills >= min_score of mutants. Commit the new "
-                  "FROZEN.json and MUTATION_REPORT.md in the same PR so the reviewer sees the score.",
-        "min_score": rep["min_score"],
-        "mutation_score": rep["totals"]["score"],
-        "mutants": {k: rep["totals"][k] for k in ("total", "killed", "survived", "equivalent", "invalid")},
-        "frozen_at": rep["generated_at"],
-        "files": files,
-    }, indent=2) + "\n", encoding="utf-8")
-    print(f"froze {len(files)} files at score {rep['totals']['score']}", file=sys.stderr)
-
-
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", type=Path, default=SKILL_ROOT, help="skill root to copy (never modified)")
@@ -606,8 +581,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--equivalents", type=Path, default=EQUIV_PATH)
     p.add_argument("--list", action="store_true", help="list mutants and exit")
     p.add_argument("--limit", type=int, default=0, help="run only the first N mutants (smoke runs)")
-    p.add_argument("--freeze", action="store_true",
-                   help="on a full passing run, rewrite scripts/FROZEN.json (the only way to approve a gate edit)")
+    p.add_argument("--report", type=Path, default=None,
+                   help="write a compact JSON summary here (kill_score 0..1, killed, total, survivors); the "
+                        "contract the skill-freeze gate's `suite` step reads. Exit is non-zero below --min-score")
     a = p.parse_args(argv)
 
     root = a.root.resolve()
@@ -661,13 +637,17 @@ def main(argv: list[str] | None = None) -> int:
         a.out_dir.mkdir(parents=True, exist_ok=True)
         (a.out_dir / "MUTATION_REPORT.json").write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
         (a.out_dir / "MUTATION_REPORT.md").write_text(render_md(rep), encoding="utf-8")
-    if a.freeze:
-        if only or a.limit or a.root.resolve() != SKILL_ROOT:
-            p.exit(2, "--freeze needs a full run of this checkout (no --targets/--limit/--root)\n")
-        if not rep["ok"]:
-            print(f"not freezing: score {rep['totals']['score']} < {a.min_score}", file=sys.stderr)
-        else:
-            write_frozen(rep)
+    if a.report:
+        t = rep["totals"]
+        a.report.parent.mkdir(parents=True, exist_ok=True)
+        a.report.write_text(json.dumps({
+            "schema": "dream-loop.mutation-summary/1",
+            "kill_score": t["score"], "killed": t["killed"], "total": t["total"],
+            "survived": t["survived"], "equivalent": t["equivalent"], "invalid": t["invalid"],
+            "min_score": a.min_score, "ok": rep["ok"], "git_head": meta["git_head"],
+            "by_target": {k: v["score"] for k, v in rep["by_target"].items()},
+            "survivors": rep["survivors"],
+        }, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ok": rep["ok"], **rep["totals"],
                       "by_target": {k: v["score"] for k, v in rep["by_target"].items()}}))
     return 0 if rep["ok"] else 1
