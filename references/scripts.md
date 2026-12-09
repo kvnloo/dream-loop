@@ -8,7 +8,7 @@ Run `python scripts/run_tests.py` and `python scripts/lint_skill.py` at the skil
 The [compare_sheet.py](../scripts/compare_sheet.py) and `ab_judge.py` helpers require no live network calls when preparing sheets or packets.
 
 ## Installer
-`install.sh [--target hermes|claude|codex|agents|cursor|dir] [--dir PATH] [--mode symlink|copy] [--force] [--dry-run]`
+`install.sh [--target hermes|claude|codex|agents|antigravity|gemini|cursor|dir] [--dir PATH] [--mode symlink|copy] [--force] [--dry-run]`
 
 - Links (default) or copies the complete skill checkout into `$HERMES_HOME/skills/creative/dream-loop`, `~/.claude/skills/dream-loop`, `~/.agents/skills/dream-loop`, `~/.cursor/skills/dream-loop`, or a custom `--dir`.
 - Refuses to overwrite an existing destination unless `--force` is passed.
