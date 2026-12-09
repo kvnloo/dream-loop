@@ -1,0 +1,16 @@
+{
+  "schema": "dream-loop.audio-targets/1",
+  "integrated_lufs": -14.0,
+  "lufs_tolerance": 1.0,
+  "true_peak_max_dbtp": -1.5,
+  "measure_on": "final_aac_mux",
+  "required_roles": {
+    "film": ["music", "foley"],
+    "narrative_film": ["music", "voice", "foley"],
+    "lab": ["music", "foley"]
+  },
+  "voice_allow": ["kyutai-pocket-jean", "kyutai-pocket-michael", "phonon-hadley", "real-human"],
+  "voice_deny": ["kokoro", "edge-tts", "kyutai-1.6b", "unnamed-synth"],
+  "licence_allow": ["CC0", "CC-BY", "CC-BY-4.0", "Pixabay", "original-vsco2", "veo-native-auditioned"],
+  "disallow_placeholder_synth_as_done": true
+}

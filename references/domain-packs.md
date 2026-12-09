@@ -6,11 +6,12 @@ Dream-loop owns target/brief locking, baseline controls, gate evidence, fresh bl
 
 | Domain | Load pack | Covers |
 | --- | --- | --- |
-| **Video & Motion** | [domains/video-fframes.md](domains/video-fframes.md) | [`fframestudio`](https://github.com/kvnloo/fframestudio) (`fframes`), deterministic `renderAt(t)` / Playwright capture, full-range BT.709 plates, pacing, captions, audio `-14 LUFS`, people animation, mandatory full-watch gate |
+| **Video & Motion (`fframes`)** | [domains/video-fframes.md](domains/video-fframes.md) | [`fframestudio`](https://github.com/kvnloo/fframestudio) (`fframes`), deterministic `renderAt(t)` / Playwright capture, full-range BT.709 plates, pacing, captions, audio `-14 LUFS`, people animation, mandatory full-watch gate |
+| **Generative Video (Veo 3.1 / R2V)** | [domains/generative-video.md](domains/generative-video.md) | Mandatory `EXAMPLES_LOG.md` primary docs check, calibrated `RUBRIC.md`, `cinema_slop_gate.py`, first+last / R2V via `veo_runner.py --ticket`, hard USD budget cap, Fable advisor decision boundaries, real audio provenance |
 | **Websites & UI** | [domains/websites-ui.md](domains/websites-ui.md) | Concept-first 3-target gate, `.dream-loop/themes/` parallel branching, Plate-First hero architecture, easing/glass motion rules, blowout & nav contrast QA, two-part UI cohesion checks |
 | **Still Images & Mockups** | [domains/still-images.md](domains/still-images.md) | Round 0 look pass (`>=3/255` diff), spec-driven factual prompts, photoreal desk/device glass mockups, gentle `x4`/`x2` gigapixel tiling + mid-band low-pass merges, LOOK vs. CLEAR review |
 | **3D Assets, Blender & Digital Twins** | [domains/three-d-and-twins.md](domains/three-d-and-twins.md) | GLB/Blender generator floor, rigged human realism + native `>=40%` crops, photorealistic lookdev order, code-only Three.js sets, camera-edited `TARGET.json`, in-world telemetry, real GPU receipts |
-| **Games & Key Art** | [domains/games.md](domains/games.md) | Structure-first key-art judging, in-page deterministic warps + `10 fps` glitch scans, capped-`dt` reveals, exhaustive difficulty solvers, clip motion checks & swapped-order noise controls |
+| **Games, Heroes & Trailers** | [domains/games.md](domains/games.md) | Hard ban on primitive/cutout heroes (`prefilter_gate.py --character-crop`), structure-first key-art judging, in-page deterministic warps + `10 fps` glitch scans, capped-`dt` reveals, exhaustive difficulty solvers, clip motion checks & swapped-order noise controls |
 
 ## Companion Blender & local discovery notes
 

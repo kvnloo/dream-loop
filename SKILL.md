@@ -31,6 +31,7 @@ Load the single Domain Pack matching your medium **before** writing code, render
 | Medium | Reference | Core Contract |
 | --- | --- | --- |
 | **Video & Motion (`fframes`)** | [video-fframes.md](references/domains/video-fframes.md) | Reference `SHOTS.md`/`LOCKS.md`, deterministic `renderAt(t)` / virtual clock, `fframes` inspect/BT.709/FIFO, `-14 LUFS`, full end-to-end watch gate |
+| **Generative Video (Veo 3.1 / R2V)** | [generative-video.md](references/domains/generative-video.md) | Mandatory `EXAMPLES_LOG.md` + calibrated `RUBRIC.md`, `cinema_slop_gate.py`, first+last/R2V via `veo_runner.py --ticket`, USD cap, Fable advisor checkpoints |
 | **Websites & Interactive UI** | [websites-ui.md](references/domains/websites-ui.md) | 3-target concept lock, `.dream-loop/themes/` branching, Plate-First hero vs. app UI, ease-out/glass craft, blowout & nav QA, 2-part cohesion judge |
 | **Still Images & Mockups** | [still-images.md](references/domains/still-images.md) | Round 0 `>=3/255` look pass, spec-driven factual prompts, high-res blank-glass mockups, `x4`->`x2` gigapixel tiling + mid-band merges, LOOK vs. CLEAR |
 | **3D, Blender & Digital Twins** | [three-d-and-twins.md](references/domains/three-d-and-twins.md) | PBR & rigged-human floor, lookdev causal order, code-only Three.js sets, camera-edited `TARGET.json`, in-world telemetry, real GPU fps receipts |
@@ -47,6 +48,11 @@ python <skill>/scripts/crop_gate.py target.png capture.png rounds/r01/crop
 python <skill>/scripts/structure_gate.py target.png capture.png rounds/r01/structure --mask ui-mask.png
 python <skill>/scripts/blowout_gate.py capture.png --out-dir rounds/r01/blowout
 python <skill>/scripts/prefilter_gate.py target.png capture.png --parent parent.png --rounds-jsonl .dream-loop/rounds.jsonl --gap-class FORM --out rounds/r01/prefilter.json
+python <skill>/scripts/cinema_slop_gate.py --target target.png --candidate capture.png --out rounds/r01/cinema_slop.json
+python <skill>/scripts/verify_run.py init --run-dir .dream-loop --domain generative-video --budget-cap-usd 100
+python <skill>/scripts/verify_run.py pre-generate --run-dir .dream-loop --provider veo --est-usd 4.8
+python <skill>/scripts/veo_runner.py --run-dir .dream-loop --ticket .dream-loop/GENERATE_TICKET.json --name s01 --mode first-last --image start.png --last-frame end.png --duration 6 --prompt "..." --out clips/s01.mp4
+python <skill>/scripts/verify_run.py done --run-dir .dream-loop --deliverable final.mp4
 python <skill>/scripts/tile_splitter.py target.png capture.png tiles-r01 --semantic regions.json --cols 4 --rows 6 --padding 32
 python <skill>/scripts/aggregate_verdicts.py tiles-r01/manifest.json verdicts critic-r01.json
 python <skill>/scripts/compare_sheet.py compare-r01.png target.png parent.png candidate.png --labels TARGET PARENT CANDIDATE
@@ -69,7 +75,7 @@ Read [helper contracts](references/scripts.md) before invoking new scripts. Self
 
 ## Reference Index
 
-- **Domain packs:** [Index](references/domain-packs.md) · [Video / fframes](references/domains/video-fframes.md) · [Websites & UI](references/domains/websites-ui.md) · [Still images & mockups](references/domains/still-images.md) · [3D, Blender & twins](references/domains/three-d-and-twins.md) · [Games](references/domains/games.md)
+- **Domain packs:** [Index](references/domain-packs.md) · [Video / fframes](references/domains/video-fframes.md) · [Generative video](references/domains/generative-video.md) · [Websites & UI](references/domains/websites-ui.md) · [Still images & mockups](references/domains/still-images.md) · [3D, Blender & twins](references/domains/three-d-and-twins.md) · [Games](references/domains/games.md)
 - **Core loop & QA gates:** [Target & style](references/target.md) · [Look pass](references/look-pass.md) · [Multi-theme branching](references/multi-theme.md) · [Exemplar & preflight](references/exemplar-and-preflight.md) · [Loop & gates](references/loop-and-gates.md) · [Replay-hardening gates](references/replay-hardening-gates.md) · [Helper contracts](references/scripts.md) · [Final-density fidelity](references/fidelity-and-style.md)
 - **Critics, lineage & evaluation:** [Critics](references/critics.md) · [Token budget & deterministic critics](references/token-budget-and-critics.md) · [Owner loop](references/owner-loop.md) · [Defect ledger](templates/defect-ledger.md) · [Discovery tree](references/discovery-tree.md) · [Meta-learning](references/meta-learning.md) · [Variants](references/variants.md) · [Provenance & ops](references/provenance-and-ops.md) · [Evals](references/evals.md) · [Accepted screen to code](references/accepted-screen-to-code.md)
 - **Advanced & compatibility:** [Research first](references/research-first.md) · [Research synthesis](references/research-synthesis.md) · [Component lanes](references/component-lanes.md) · [Tiled mesh maps](references/tiled-mesh.md) · [Fal](references/fal.md) · [Onboarding](references/onboarding.md) · [Quackles case study](case-studies/quackles-2026-10.md) · [Compatibility (Classic/Pro/Plus)](references/compatibility.md)
@@ -84,4 +90,4 @@ Read [helper contracts](references/scripts.md) before invoking new scripts. Self
 
 ## Verification
 
-Audit worker plans against [worker-plan-checklist.md](templates/worker-plan-checklist.md). Require immutable input hashes, no-change controls, optical/structure gates, fresh calibrated judging, explicit `CURRENT` state, full reject history, and domain runtime receipts before claiming done.
+Audit worker plans against [worker-plan-checklist.md](templates/worker-plan-checklist.md) and register gates in [gates.json](scripts/gates.json). For generative video/stills, require `EXAMPLES_LOG.md`, calibrated `RUBRIC.md`, `cinema_slop_gate.py`, `verify_run.py pre-generate` tickets under `BUDGET.json`, and plain-English Fable advisor consults via `advisor-lane` (`path=FREE`). **Done means `verify_run.py done` exits `0` with immutable input hashes, optical/slop gates, fresh swapped blind judging + `tie/tie` null control, audio provenance ([audio-targets.json](references/audio-targets.json)), and domain runtime receipts; any non-zero exit is `BLOCKED`, never done.**
