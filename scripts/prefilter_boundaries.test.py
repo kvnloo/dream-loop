@@ -15,7 +15,6 @@ import json
 import sys
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -981,31 +980,47 @@ class CliContract(Base):
 
 # ---------------------------------------------------------------- exact-equality boundaries
 class ExactBoundaries(Base):
-    """Inputs sitting *exactly* on a threshold: a value equal to the floor must be admitted."""
+    """Inputs on each side of every threshold, asserted through public output only (evaluate()/CLI)."""
 
-    def exact_char_values(self, t: np.ndarray, c: np.ndarray, crop):
-        tp, cp = self.save(t), self.save(c)
-        ta, ca = pg._load_rgb_array(tp), pg._load_rgb_array(cp)
-        ta, ca = pg._crop_array(ta, crop), pg._crop_array(ca, crop)
-        mid = float(pg._midband_texture_rms(ca) / pg._midband_texture_rms(ta))
-        edge = float(pg._edge_stats(ca)[1] / pg._edge_stats(ta)[1])
-        std = float(np.std(pg._luma(ca)))
-        return tp, cp, mid, edge, std
+    FULL = (0, 0, 128, 128)
 
-    def test_char_floors_equal_to_measured_values_are_admitted(self) -> None:
-        crop = (0, 0, 100, 100)
-        t = scene(1, 100, 100)
-        c = (MEAN + 0.5 * (t - MEAN)).astype(np.float32)
-        tp, cp, mid, edge, std = self.exact_char_values(t, c, crop)
+    # ---- helpers: image builders only (no gate internals)
+    @staticmethod
+    def sine(amp: float, per: int = 12, h: int = 128, w: int = 128) -> np.ndarray:
+        x = np.sin(2 * np.pi * np.arange(w) / per)
+        return np.zeros((h, w, 3), np.float32) + 128 + amp * x[None, :, None]
+
+    @staticmethod
+    def step(v: float, h: int = 128, w: int = 128) -> np.ndarray:
+        a = np.zeros((h, w, 3), np.float32)
+        a[:, w // 2:] = v  # gray 0 | v: luma std is exactly v/2 (smooth => tiny mid-band)
+        return a
+
+    def test_char_floors_met_exactly_are_admitted_and_epsilon_above_is_not(self) -> None:
+        # candidate == target => midband/edge ratios are exactly 1.0 and luma std equal to the target's.
         off = dict(min_midband_ratio=0.0, min_edge_ratio=0.0, min_char_luma_std=0.0)
-        for key, val in (("min_midband_ratio", mid), ("min_edge_ratio", edge), ("min_char_luma_std", std)):
+        for name, img, key, exact in (
+            ("midband", scene(1), "min_midband_ratio", 1.0),
+            ("edge", scene(1), "min_edge_ratio", 1.0),
+            ("luma_std", self.step(40.0), "min_char_luma_std", 20.0),  # std exactly 20.0 (0 | 40 halves)
+        ):
+            tp, cp = self.save(img), self.save(img)
             kw = dict(off)
-            kw[key] = val
-            ok = pg.evaluate(tp, cp, character_crop=crop, **kw)
-            self.assertNotIn(CHAR, ok["failures"], key)
-            kw[key] = float(np.nextafter(np.float64(val), np.float64(1e9)))
-            bad = pg.evaluate(tp, cp, character_crop=crop, **kw)
-            self.assertIn(CHAR, bad["failures"], key)
+            kw[key] = exact
+            ok = pg.evaluate(tp, cp, character_crop=self.FULL, **kw)
+            self.assertNotIn(CHAR, ok["failures"], name)
+            kw[key] = exact * (1 + 1e-9)
+            bad = pg.evaluate(tp, cp, character_crop=self.FULL, **kw)
+            self.assertIn(CHAR, bad["failures"], name)
+
+    def test_craft_floors_met_exactly_are_admitted_and_epsilon_above_is_not(self) -> None:
+        off = dict(min_midband_ratio=0.0, min_edge_ratio=0.0)
+        for key in ("min_midband_ratio", "min_edge_ratio"):
+            kw = dict(off)
+            kw[key] = 1.0
+            self.assertNotIn(PRIM, self.ev(scene(1), scene(1), **kw)["failures"], key)
+            kw[key] = 1.0 + 1e-9
+            self.assertIn(PRIM, self.ev(scene(1), scene(1), **kw)["failures"], key)
 
     def test_edge_magnitude_exactly_14_counts_as_edge(self) -> None:
         # luma of (14, 15, 198) is exactly 28.0 in float32 -> central difference exactly 14.0
@@ -1017,67 +1032,102 @@ class ExactBoundaries(Base):
         b[:, 20] = [14, 15, 190]  # luma 26.6 -> below 14 after halving
         self.assertEqual(self.ev(b, b)["metrics"]["candidate_edge_density"], 0.0)
 
-    def test_character_gate_arms_only_above_target_luma_std_12(self) -> None:
-        crop = (0, 0, 10, 10)
-        tgt = np.zeros((10, 10, 3), np.float32) + 10
-        tgt[:, 5:] = 34  # luma std exactly 12.0
-        c = flat(100.0, 10, 10)
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[9, 9, 9, 9, 1.0, 0.0]):
-            r = self.ev(tgt, c, character_crop=crop)
-        self.assertEqual(r["metrics"]["target_char_luma_std"], 12.0)
-        self.assertNotIn(CHAR, r["failures"])
-        tgt2 = tgt.copy()
-        tgt2[:, 5:] = 35  # std 12.5
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[9, 9, 9, 9, 1.0, 0.0]):
-            r = self.ev(tgt2, c, character_crop=crop)
-        self.assertGreater(r["metrics"]["target_char_luma_std"], 12.0)
-        self.assertIn(CHAR, r["failures"])
+    def test_character_gate_arms_on_target_luma_std_above_12(self) -> None:
+        # smooth 0|v steps: luma std exactly v/2, mid-band energy stays below the 2.5 arm, flat candidate
+        for v, std, armed in ((20, 10.0, False), (24, 12.0, False), (26, 13.0, True), (40, 20.0, True)):
+            r = self.ev(self.step(v), flat(128.0), character_crop=self.FULL)
+            self.assertEqual(r["metrics"]["target_char_luma_std"], std)
+            if v < 40:  # isolate the std arm from the mid-band arm
+                self.assertLessEqual(r["metrics"]["target_midband_rms"], 2.5, v)
+            self.assertEqual(CHAR in r["failures"], armed, v)
 
-    def test_character_gate_arms_only_above_target_midband_2_5(self) -> None:
-        crop = (0, 0, 10, 10)
-        tgt, c = flat(100.0, 10, 10), flat(100.0, 10, 10)
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[9, 9, 9, 9, 2.5, 0.0]):
-            r = self.ev(tgt, c, character_crop=crop)
-        self.assertNotIn(CHAR, r["failures"])
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[9, 9, 9, 9, 2.5001, 0.0]):
-            r = self.ev(tgt, c, character_crop=crop)
-        self.assertIn(CHAR, r["failures"])
+    def test_character_gate_arms_on_target_midband_above_2_5(self) -> None:
+        # low-amplitude sine texture (luma std far below 12), flat candidate => only the mid-band arm can fire
+        for amp, mid_range, armed in (
+            (2.0, (1.25, 2.5), False),   # 1.364: above a halved arm (1.25), below the real one
+            (3.25, (2.0, 2.5), False),   # 2.226: just under 2.5
+            (3.5, (2.5, 5.0), True),     # 2.921: just over 2.5, below a doubled arm (5.0)
+            (5.0, (2.5, 9.0), True),     # 3.584: well over
+        ):
+            r = self.ev(self.sine(amp), flat(128.0), character_crop=self.FULL)
+            self.assertLess(mid_range[0], r["metrics"]["target_midband_rms"], amp)
+            self.assertLess(r["metrics"]["target_midband_rms"], mid_range[1], amp)
+            self.assertLess(r["metrics"]["target_char_luma_std"], 12.0)
+            self.assertEqual(CHAR in r["failures"], armed, amp)
 
-    def test_midband_sentinel_exactly_1_5_means_no_ratio(self) -> None:
-        crop = (0, 0, 10, 10)
-        im = flat(100.0, 10, 10)
-        # order: full target/cand, hero target/cand, char target/cand
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[1.5, 0.0, 1.5, 0.0, 1.5, 0.0]):
-            m = self.ev(im, im, character_crop=crop)["metrics"]
-        self.assertEqual((m["midband_texture_ratio"], m["hero_midband_ratio"], m["char_midband_ratio"]), (1.0, 1.0, 1.0))
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[1.6, 0.0, 1.6, 0.0, 1.6, 0.0]):
-            m = self.ev(im, im, character_crop=crop)["metrics"]
-        self.assertEqual((m["midband_texture_ratio"], m["hero_midband_ratio"], m["char_midband_ratio"]), (0.0, 0.0, 0.0))
+    def test_midband_ratio_sentinel_around_1_5(self) -> None:
+        # flat candidate: a measured ratio is 0.0, the "target too smooth" default is 1.0
+        for amp, rms, want in ((1.5, 1.09, 1.0), (2.0, 1.364, 1.0), (2.25, 1.546, 0.0), (3.0, 2.101, 0.0), (3.5, 2.921, 0.0)):
+            m = self.ev(self.sine(amp), flat(128.0), character_crop=self.FULL)["metrics"]
+            self.assertAlmostEqual(m["target_midband_rms"], rms, 2, amp)
+            self.assertEqual((m["midband_texture_ratio"], m["hero_midband_ratio"], m["char_midband_ratio"]), (want,) * 3, amp)
 
-    def test_edge_sentinel_exactly_0_015_means_no_ratio(self) -> None:
-        crop = (0, 0, 10, 10)
-        im = flat(100.0, 10, 10)
-        e = lambda v: (None, v)  # noqa: E731
-        with mock.patch.object(pg, "_edge_stats", side_effect=[e(0.015), e(0.0), e(0.015), e(0.0), e(0.015), e(0.0)]):
-            m = self.ev(im, im, character_crop=crop)["metrics"]
-        self.assertEqual((m["edge_density_ratio"], m["hero_edge_ratio"], m["char_edge_ratio"]), (1.0, 1.0, 1.0))
-        with mock.patch.object(pg, "_edge_stats", side_effect=[e(0.016), e(0.0), e(0.016), e(0.0), e(0.016), e(0.0)]):
-            m = self.ev(im, im, character_crop=crop)["metrics"]
-        self.assertEqual((m["edge_density_ratio"], m["hero_edge_ratio"], m["char_edge_ratio"]), (0.0, 0.0, 0.0))
-        # hero sentinel sits at 0.015, not a halved 0.0075
-        with mock.patch.object(pg, "_edge_stats", side_effect=[e(0.01), e(0.0), e(0.01), e(0.0)]):
-            m = self.ev(im, im)["metrics"]
-        self.assertEqual((m["edge_density_ratio"], m["hero_edge_ratio"]), (1.0, 1.0))
+    def test_edge_ratio_sentinel_around_0_015(self) -> None:
+        # N unit-width lines (edge pixels left+right of each) => density exactly 2N/W over the measured region
+        def lines_at(cols, w, h=40):
+            return lines(cols, 40.0, h, w)
 
-    def test_craft_gate_arms_only_above_target_midband_3(self) -> None:
-        im = flat(100.0, 10, 10)
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[3.0, 0.0, 9.0, 9.0]):
-            r = self.ev(im, im)
-        self.assertEqual(r["metrics"]["midband_texture_ratio"], 0.0)
+        cases = ((2, 1.0), (3, 1.0), (4, 0.0))  # density 0.010 / exactly 0.015 / 0.020
+        for n, want in cases:
+            cols = [50, 150, 250, 350][:n]
+            # full frame: W=400
+            im = lines_at(cols, 400)
+            m = self.ev(im, flat(100.0, 40, 400))["metrics"]
+            self.assertEqual(m["target_edge_density"], round(2 * n / 400, 4))
+            self.assertEqual(m["edge_density_ratio"], want, n)
+            # character crop (400 of 500 columns, lines strictly inside)
+            m = self.ev(lines_at(cols, 500), flat(100.0, 40, 500), character_crop=(0, 0, 400, 40))["metrics"]
+            self.assertEqual(m["char_edge_ratio"], want, n)
+            # hero region: w=625 -> hero columns [112, 512) = 400 wide; lines inside it
+            hc = [150, 250, 350, 450][:n]
+            m = self.ev(lines_at(hc, 625), flat(100.0, 40, 625))["metrics"]
+            self.assertEqual(m["hero_edge_ratio"], want, n)
+
+    def test_craft_gate_arms_on_target_midband_above_3(self) -> None:
+        # flat candidate => mid-band ratio 0.0 < floor; only the target_mid > 3.0 arm decides
+        for amp, armed in (
+            (2.0, False),  # 1.364: below the ratio sentinel
+            (3.0, False),  # 2.101: above a halved arm (1.5), below the real one
+            (3.5, False),  # 2.921: just under 3
+            (4.0, True),   # 3.136: just over 3
+            (5.0, True),   # 3.584: and still armed (a doubled arm of 6.0 would miss it)
+        ):
+            r = self.ev(self.sine(amp), flat(128.0))
+            self.assertEqual(PRIM in r["failures"], armed, amp)
+        self.assertGreater(self.ev(self.sine(4.0), flat(128.0))["metrics"]["target_midband_rms"], 3.0)
+        self.assertLess(self.ev(self.sine(3.5), flat(128.0))["metrics"]["target_midband_rms"], 3.0)
+
+    @staticmethod
+    def gray(rows: list[list[int]]) -> np.ndarray:
+        return np.repeat(np.array(rows, np.float32)[:, :, None], 3, 2)
+
+    # Tiny integer-valued images whose mid-band RMS is *exactly* 1.5 / 2.5 / 3.0 (sum of squares = k*N),
+    # found by search; the tests assert the public rounded metric so a drift in the fixture is visible.
+    EXACT_1_5 = [[100, 109, 100, 109], [109, 100, 100, 100], [109, 109, 109, 100], [100, 109, 109, 100]]
+    EXACT_2_5 = [[100, 122, 100, 122], [100, 122, 100, 100], [100, 122, 100, 122], [100, 100, 122, 100]]
+    EXACT_3_0 = [[111, 111, 100, 111], [100, 111, 100, 100], [111, 100, 100, 111], [111, 100, 111, 111]]
+    HERO_1_5 = [[110, 110, 100, 110, 110, 100], [110, 110, 110, 110, 110, 100], [100, 110, 100, 100, 110, 100],
+                [110, 110, 110, 100, 110, 110], [110, 100, 110, 100, 110, 100], [100, 110, 110, 100, 110, 110]]
+
+    def test_exact_equality_at_midband_arms_and_sentinels(self) -> None:
+        flat4 = flat(128.0, 4, 4)
+        # full-frame sentinel: target mid-band == 1.5 exactly -> not "> 1.5" -> ratio defaults to 1.0
+        m = self.ev(self.gray(self.EXACT_1_5), flat4, character_crop=(0, 0, 4, 4))["metrics"]
+        self.assertEqual(m["target_midband_rms"], 1.5)
+        self.assertEqual((m["midband_texture_ratio"], m["char_midband_ratio"]), (1.0, 1.0))
+        # hero-region sentinel: only the hero slice sits exactly on 1.5 (full frame is 0.957)
+        m = self.ev(self.gray(self.HERO_1_5), flat(128.0, 6, 6))["metrics"]
+        self.assertLess(m["target_midband_rms"], 1.5)
+        self.assertEqual(m["hero_midband_ratio"], 1.0)
+        # craft arm: target mid-band == 3.0 exactly -> not armed
+        r = self.ev(self.gray(self.EXACT_3_0), flat4)
+        self.assertEqual(r["metrics"]["target_midband_rms"], 3.0)
         self.assertNotIn(PRIM, r["failures"])
-        with mock.patch.object(pg, "_midband_texture_rms", side_effect=[3.0001, 0.0, 9.0, 9.0]):
-            r = self.ev(im, im)
-        self.assertIn(PRIM, r["failures"])
+        # character arm: crop mid-band == 2.5 exactly (luma std ~9 < 12) -> not armed
+        r = self.ev(self.gray(self.EXACT_2_5), flat4, character_crop=(0, 0, 4, 4))
+        self.assertEqual(r["metrics"]["target_midband_rms"], 2.5)
+        self.assertLess(r["metrics"]["target_char_luma_std"], 12.0)
+        self.assertNotIn(CHAR, r["failures"])
 
     def test_cli_default_midband_floor_admits_edge_rich_candidate_at_quarter(self) -> None:
         c = np.zeros((128, 128, 3), np.float32) + 128

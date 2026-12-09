@@ -16,7 +16,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -113,15 +112,9 @@ class HsvMetricTests(unittest.TestCase):
         self.assertEqual(self.m([(100, 27, 27)])["high_sat_share"], 1.0)  # sat .73
 
     def test_high_sat_requires_cmax_035(self):
-        # full saturation but too dark (cmax .31) / bright enough (cmax .39)
-        self.assertEqual(self.m([(80, 0, 0)])["high_sat_share"], 0.0)
-        self.assertEqual(self.m([(100, 0, 0)])["high_sat_share"], 1.0)
-        # cmax exactly float32(.35): >= counts it
-        v = np.float32(0.35) * np.float32(255.0)
-        arr = np.array([[[v, 0, 0]]], dtype=np.float32)
-        self.assertEqual(gate._hsv_metrics(arr)["high_sat_share"], 1.0)
-        arr = np.array([[[88, 0, 0]]], dtype=np.float32)  # cmax .345
-        self.assertEqual(gate._hsv_metrics(arr)["high_sat_share"], 0.0)
+        # 8-bit values only: cmax 80/255=.31, 88=.345, 89=.349 are below .35; 90=.353 and 100 are not
+        for v, expect in ((80, 0.0), (88, 0.0), (89, 0.0), (90, 1.0), (100, 1.0)):
+            self.assertEqual(self.m([(v, 0, 0)])["high_sat_share"], expect, v)
 
     def test_neon_clip_boundaries(self):
         self.assertEqual(self.m([(248, 115, 0)])["neon_clip_share"], 1.0)
@@ -132,19 +125,9 @@ class HsvMetricTests(unittest.TestCase):
         self.assertEqual(self.m([(255, 255, 255)])["neon_clip_share"], 0.0)
         self.assertEqual(self.m([(10, 10, 10)])["neon_clip_share"], 0.0)
 
-    def test_neon_uses_unclipped_channels_and_sat_uses_clipped(self):
-        # values >255 / <0 are clipped for saturation
-        self.assertEqual(self.m([(510, 255, 255)])["mean_sat"], 0.0)
-        self.assertEqual(self.m([(100, -100, -100)])["mean_sat"], 1.0)
-        self.assertEqual(self.m([(300, 255, 255)])["mean_sat"], 0.0)
-
-    def test_cmax_exactly_at_epsilon_is_treated_as_black(self):
-        # 0.000255/255 == float32(1e-6): the guard is strict '>' so sat stays 0
-        self.assertEqual(self.m([(0.000255, 0, 0)])["mean_sat"], 0.0)
-
-    def test_tiny_cmax_guard(self):
-        self.assertEqual(self.m([(0.0003, 0, 0)])["mean_sat"], 1.0)
-        self.assertEqual(self.m([(0.0002, 0, 0)])["mean_sat"], 0.0)
+    def test_black_and_dimmest_nonzero_pixels(self):
+        self.assertEqual(self.m([(0, 0, 0)])["mean_sat"], 0.0)
+        self.assertEqual(self.m([(1, 0, 0)])["mean_sat"], 1.0)  # smallest 8-bit non-black
 
     def test_channel_axis_is_rgb_axis(self):
         # max/min must be taken across channels per pixel, not across columns
@@ -214,9 +197,12 @@ class SharpnessTests(unittest.TestCase):
     def test_bg_is_rounded_to_four_places(self):
         rng = np.random.default_rng(7)
         arr = rng.integers(0, 255, size=(40, 40, 3)).astype(np.float32)
+        raw = gate._sharpness_rms(arr[:14])  # top 35% of 40 rows
         v = gate._bg_sharpness(arr)
-        self.assertEqual(v, round(v, 4))
         self.assertGreater(v, 1.0)
+        self.assertNotEqual(raw, round(raw, 4))  # fixture really exercises rounding
+        self.assertEqual(v, round(raw, 4))
+        self.assertNotEqual(v, round(raw, 3))
 
 
 class LoadAndResizeTests(Base):
@@ -1104,46 +1090,134 @@ class CliBehaviourTests(Base):
         super().setUp()
         self.gray = save(self.root / "g.png", solid(40, 40, GRAY))
 
-    def test_cli_defaults_equal_evaluate_defaults_and_documented_values(self):
-        sig = inspect.signature(gate.evaluate)
-        for name, val in DEFAULTS.items():
-            self.assertEqual(sig.parameters[name].default, val, name)
-        with mock.patch.object(gate, "evaluate", return_value={"ok": True}) as ev:
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(gate.main(["--cand-frames", str(self.root)]), 0)
-        kw = ev.call_args.kwargs
-        for name, val in DEFAULTS.items():
-            self.assertEqual(kw[name], val, name)
-        self.assertIsNone(kw["target_path"])
-        self.assertIsNone(kw["subject_bbox"])
-        self.assertEqual(kw["cand_frames_dir"], self.root)
+    # Every default threshold is pinned by real CLI runs whose verdict flips between
+    # just-inside and just-outside the documented default; every flag by a run whose
+    # verdict differs from the default-flag run on the same inputs.
+    def verdict(self, *args):
+        rc, out, err = run_main(*args)
+        self.assertIn(rc, (0, 2), (args, out, err))
+        return rc
 
-    def test_cli_flags_forwarded_to_matching_parameters(self):
-        argv = [
-            "--target", "t.png", "--candidate", "c.png", "--parent", "p.png", "--mask", "m.png",
-            "--cand-frames", "fr", "--subject-bbox", "1,2,3,4",
-            "--max-sat-ratio", "1.1", "--max-sat-floor", "0.22", "--max-neon-margin", "0.33",
-            "--max-bg-sharp-ratio", "4.4", "--min-mask-delta", "5.5", "--max-leak-ratio", "0.66",
-            "--min-frame-diff", "7.7", "--min-subject-motion-ratio", "0.88",
+    def pair(self, tgt_arr, cand_arr):
+        t = save(self.root / "t.png", tgt_arr)
+        c = save(self.root / "c.png", cand_arr)
+        return ["--target", str(t), "--candidate", str(c)]
+
+    def sat(self, cand_rows, tgt_rows=0, rgb=HISAT):
+        return self.pair(with_share(100, 40, GRAY, rgb, tgt_rows), with_share(100, 40, GRAY, rgb, cand_rows))
+
+    def bg(self, c_amp):
+        st = BackgroundSharpnessBoundaryTests.striped
+        return self.pair(st(20), st(c_amp))
+
+    def mask(self, inside, outside=0):
+        base = np.full((40, 40, 3), 100, dtype=np.float32)
+        cand = base.copy()
+        cand[:20] += inside
+        cand[20:] += outside
+        m = np.zeros((40, 40), dtype=np.uint8)
+        m[:20] = 255
+        return [
+            "--parent", str(save(self.root / "p.png", base)),
+            "--candidate", str(save(self.root / "c.png", cand)),
+            "--mask", str(save(self.root / "m.png", m, mode="L")),
         ]
-        with mock.patch.object(gate, "evaluate", return_value={"ok": True}) as ev:
-            with contextlib.redirect_stdout(io.StringIO()):
-                gate.main(argv)
-        kw = ev.call_args.kwargs
-        self.assertEqual(kw["target_path"], Path("t.png"))
-        self.assertEqual(kw["candidate_path"], Path("c.png"))
-        self.assertEqual(kw["parent_path"], Path("p.png"))
-        self.assertEqual(kw["mask_path"], Path("m.png"))
-        self.assertEqual(kw["cand_frames_dir"], Path("fr"))
-        self.assertEqual(kw["subject_bbox"], (1, 2, 3, 4))
-        self.assertEqual(kw["max_sat_ratio"], 1.1)
-        self.assertEqual(kw["max_sat_floor"], 0.22)
-        self.assertEqual(kw["max_neon_margin"], 0.33)
-        self.assertEqual(kw["max_bg_sharp_ratio"], 4.4)
-        self.assertEqual(kw["min_mask_delta"], 5.5)
-        self.assertEqual(kw["max_leak_ratio"], 0.66)
-        self.assertEqual(kw["min_frame_diff"], 7.7)
-        self.assertEqual(kw["min_subject_motion_ratio"], 0.88)
+
+    def uniform_frames(self, step):
+        d = self.root / f"u{step}"
+        d.mkdir(exist_ok=True)
+        for i in range(4):
+            save(d / f"f{i}.png", solid(8, 8, (100 + step * i,) * 3))
+        return ["--cand-frames", str(d)]
+
+    def subject_frames(self, inside, outside):
+        # 40x40 frames alternate between base and base+delta; subject bbox is 1/4 of the frame
+        d = self.root / f"s{inside}_{outside}"
+        d.mkdir(exist_ok=True)
+        delta = np.full((40, 40, 3), float(outside), dtype=np.float32)
+        delta[10:30, 10:30] = inside
+        base = np.full((40, 40, 3), 100, dtype=np.float32)
+        for i in range(4):
+            save(d / f"f{i}.png", base + (delta if i % 2 else 0))
+        return ["--cand-frames", str(d), "--subject-bbox", "10,10,30,30"]
+
+    def test_max_sat_floor_default_and_flag(self):
+        self.assertEqual(self.verdict(*self.sat(14)), 0)
+        self.assertEqual(self.verdict(*self.sat(15)), 2)
+        self.assertEqual(self.verdict(*self.sat(19), "--max-sat-floor", "0.20"), 0)
+        self.assertEqual(self.verdict(*self.sat(21), "--max-sat-floor", "0.20"), 2)
+        self.assertEqual(self.verdict(*self.sat(13), "--max-sat-floor", "0.10"), 2)
+
+    def test_max_sat_ratio_default_and_flag(self):
+        # target share 10% -> limit .10*ratio + .04 (default 1.85 -> .225)
+        self.assertEqual(self.verdict(*self.sat(22, 10)), 0)
+        self.assertEqual(self.verdict(*self.sat(23, 10)), 2)
+        self.assertEqual(self.verdict(*self.sat(22, 10), "--max-sat-ratio", "1.0"), 2)
+        self.assertEqual(self.verdict(*self.sat(33, 10), "--max-sat-ratio", "3.0"), 0)
+        self.assertEqual(self.verdict(*self.sat(35, 10), "--max-sat-ratio", "3.0"), 2)
+
+    def test_max_neon_margin_default_and_flag(self):
+        self.assertEqual(self.verdict(*self.sat(8, rgb=NEON_ONLY)), 0)
+        self.assertEqual(self.verdict(*self.sat(9, rgb=NEON_ONLY)), 2)
+        self.assertEqual(self.verdict(*self.sat(12, rgb=NEON_ONLY), "--max-neon-margin", "0.12"), 0)
+        self.assertEqual(self.verdict(*self.sat(13, rgb=NEON_ONLY), "--max-neon-margin", "0.12"), 2)
+        self.assertEqual(self.verdict(*self.sat(5, rgb=NEON_ONLY), "--max-neon-margin", "0.04"), 2)
+
+    def test_max_bg_sharp_ratio_default_and_flag(self):
+        self.assertEqual(self.verdict(*self.bg(43)), 0)  # ratio ~2.15
+        self.assertEqual(self.verdict(*self.bg(47)), 2)  # ratio ~2.35
+        self.assertEqual(self.verdict(*self.bg(47), "--max-bg-sharp-ratio", "2.5"), 0)
+        self.assertEqual(self.verdict(*self.bg(43), "--max-bg-sharp-ratio", "2.0"), 2)
+
+    def test_min_mask_delta_default_and_flag(self):
+        self.assertEqual(self.verdict(*self.mask(3)), 0)
+        self.assertEqual(self.verdict(*self.mask(2)), 2)
+        self.assertEqual(self.verdict(*self.mask(2), "--min-mask-delta", "1.0"), 0)
+        self.assertEqual(self.verdict(*self.mask(4), "--min-mask-delta", "5.0"), 2)
+        self.assertEqual(self.verdict(*self.mask(5), "--min-mask-delta", "5.0"), 0)
+
+    def test_max_leak_ratio_default_and_flag(self):
+        # in-mask delta 20 -> leak limit max(2, 20*ratio); default .55 -> 11
+        self.assertEqual(self.verdict(*self.mask(20, 10)), 0)
+        self.assertEqual(self.verdict(*self.mask(20, 12)), 2)
+        self.assertEqual(self.verdict(*self.mask(20, 15), "--max-leak-ratio", "0.8"), 0)
+        self.assertEqual(self.verdict(*self.mask(20, 17), "--max-leak-ratio", "0.8"), 2)
+        self.assertEqual(self.verdict(*self.mask(20, 11), "--max-leak-ratio", "0.5"), 2)
+
+    def test_min_frame_diff_default_and_flag(self):
+        self.assertEqual(self.verdict(*self.uniform_frames(2)), 0)  # mean diff 2.0
+        self.assertEqual(self.verdict(*self.uniform_frames(1)), 2)  # mean diff 1.0
+        self.assertEqual(self.verdict(*self.uniform_frames(1), "--min-frame-diff", "0.5"), 0)
+        self.assertEqual(self.verdict(*self.uniform_frames(2), "--min-frame-diff", "2.5"), 2)
+        for k, expect in ((11, 2), (13, 0)):  # default straddles 1.2: mean diff 1.1 / 1.3
+            d = self.root / f"k{k}"
+            d.mkdir()
+            a = np.full((10, 10, 3), 100, dtype=np.float32)
+            b = a.copy()
+            b.reshape(-1, 3)[:k] += 10
+            for i in range(4):
+                save(d / f"f{i}.png", a if i % 2 == 0 else b)
+            self.assertEqual(self.verdict("--cand-frames", str(d)), expect, k)
+
+    def test_min_subject_motion_ratio_default_and_flag(self):
+        # ratio = in / (in/4 + 3*out/4): (3,12) -> .308 ; (2,6) -> .4
+        self.assertEqual(self.verdict(*self.subject_frames(2, 6)), 0)
+        self.assertEqual(self.verdict(*self.subject_frames(3, 12)), 2)
+        self.assertEqual(self.verdict(*self.subject_frames(3, 12), "--min-subject-motion-ratio", "0.3"), 0)
+        self.assertEqual(self.verdict(*self.subject_frames(2, 6), "--min-subject-motion-ratio", "0.5"), 2)
+
+    def test_subject_bbox_flag_changes_verdict(self):
+        # without --subject-bbox the same frames are judged on whole-frame motion only
+        args = self.subject_frames(3, 12)
+        self.assertEqual(self.verdict(*args), 2)
+        self.assertEqual(self.verdict(*args[:2]), 0)
+
+    def test_parent_and_mask_flags_enable_masked_checks(self):
+        args = self.mask(2)  # --parent P --candidate C --mask M
+        self.assertEqual(self.verdict(*args), 2)
+        # dropping --mask / --parent leaves no valid input mode -> usage error, not a verdict
+        self.assertEqual(run_main(*args[:4])[0], 1)
+        self.assertEqual(run_main(*args[2:])[0], 1)
 
     def test_pass_exit_zero_and_reject_exit_two(self):
         r = run_cli("--target", str(self.gray), "--candidate", str(self.gray))
