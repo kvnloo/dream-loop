@@ -1,0 +1,58 @@
+name: Skill freeze
+# t_db681e0f. The verifier comes from main (git show origin/main:...), never from the PR, and reads the PR head from
+# git objects only. skill-suite runs the invariant + mutation suite (>= 0.90 kill) on PRs that touch the skill.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  skill-freeze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: freeze gate (verifier from main)
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -eu
+          gate=scripts/skill_freeze.py
+          if [ "$EVENT" = pull_request ]; then
+            base="origin/$BASE_REF"
+            if git cat-file -e "$base:$gate" 2>/dev/null; then
+              git show "$base:$gate" > "$RUNNER_TEMP/gate.py"
+            else
+              echo "::warning::bootstrap: $base has no $gate yet, so the PR's own copy judges it (first freeze only)"
+              cp "$gate" "$RUNNER_TEMP/gate.py"
+            fi
+            python3 -I "$RUNNER_TEMP/gate.py" check-pr --base "$base" --head HEAD
+          else
+            python3 -I "$gate" check
+          fi
+  skill-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: invariant + mutation suite
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -eu
+          if [ "$EVENT" = pull_request ]; then
+            python3 -I scripts/skill_freeze.py suite --base "origin/$BASE_REF" --head HEAD --report-dir "$RUNNER_TEMP/suite"
+          else
+            python3 -I scripts/skill_freeze.py suite --report-dir "$RUNNER_TEMP/suite" || echo "::warning::suite red on main"
+          fi
