@@ -1,0 +1,8 @@
+{
+  "scripts/cinema_slop_gate.py:191:43:CMP_BOUNDARY:0:<-><=": "diffs are float32 means converted to float, and no float32 value equals the float64 literal 0.35, so d == 0.35 can never occur and < vs <= is indistinguishable.",
+  "scripts/cinema_slop_gate.py:43:36:CMP_BOUNDARY:0:>->>=": "When the longest side equals max_side the scale is 1.0, so the BOX resize to the identical size is a pixel-for-pixel no-op.",
+  "scripts/prefilter_gate.py:114:7:CMP_BOUNDARY:0:<-><=": "denom is the sqrt of a float32 product of float32 gradient sums, so it is a float32 value and can never equal the float64 literal 1e-6; < vs <= is indistinguishable. When denom is 0 both branches return 0.0.",
+  "scripts/verify_run.py:67:4:GUARD_DELETE:if->if False": "pathlib drops the left operand when the right is absolute (run_dir / '/abs' == '/abs'), and the later exists() fallback returns the same path, so the guard is a shortcut with identical results.",
+  "scripts/cinema_slop_gate.py:70:19:CMP_BOUNDARY:0:>->>=": "Every array reaching _hsv_metrics from evaluate() is integer-valued 0..255 (uint8 load, or uint8 PIL box-resize output), so cmax is k/255; the smallest non-zero value is 1/255 and k/255 in float32 never equals 1e-6 (verified for k=0..255), so cmax > 1e-6 and >= 1e-6 agree; cmax == 0 is below both.",
+  "scripts/cinema_slop_gate.py:71:52:CMP_BOUNDARY:0:>=->>": "cmax is k/255 for integer k in 0..255 (all evaluate() inputs are uint8-derived); float32 k/255 never equals float32(0.35) (nearest is 0.00098 away, since .35*255=89.25 is not an integer), so cmax >= 0.35 and > 0.35 agree on every reachable input."
+}

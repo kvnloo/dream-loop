@@ -1,0 +1,62 @@
+name: mutation
+# Full mutation run (~800 mutants) whenever a frozen gate file, doc or test changes, and weekly.
+# Fails below the 90% kill score; the report is uploaded as an artifact.
+on:
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "references/domains/generative-video.md"
+      - "references/audio-targets.json"
+      - "scripts/gates.json"
+      - "scripts/mutation_test.py"
+      - "scripts/mutation_equivalents.json"
+      - "scripts/invariants.test.py"
+      - "scripts/*_gate.py"
+      - "scripts/*_gate.test.py"
+      - "scripts/verify_run*.py"
+      - "scripts/veo_runner*.py"
+      - "scripts/skill_preflight*.py"
+      - "scripts/*_boundaries.test.py"
+      - "scripts/loop-state*.mjs"
+      - "stryker.config.json"
+      - ".github/workflows/mutation.yml"
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements-test.txt
+      - run: python scripts/mutation_test.py --jobs 4 --min-score 0.90 --out-dir mutation-report
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mutation-report
+          path: mutation-report/
+  stryker-js:
+    # Report-only Stryker run on the JS loop-state helper (not a gate; no score threshold yet).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npx -y @stryker-mutator/core@9.6.1 run
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stryker-report
+          path: mutation-report/
