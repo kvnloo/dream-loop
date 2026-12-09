@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-js/master/packages/core/schema/stryker-schema.json",
+  "_comment": "JS mutation run for the loop-state helper (report-only; the Python gate stack is scored by scripts/mutation_test.py).",
+  "testRunner": "command",
+  "commandRunner": { "command": "node --test scripts/loop-state.test.mjs" },
+  "mutate": ["scripts/loop-state.mjs"],
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "mutation-report/stryker-report.json" },
+  "tempDirName": ".stryker-tmp",
+  "concurrency": 4,
+  "timeoutMS": 30000
+}

@@ -1,0 +1,8 @@
+{
+  "scripts/cinema_slop_gate.py:191:43:CMP_BOUNDARY:0:<-><=": "diffs are float32 means converted to float, and no float32 value equals the float64 literal 0.35, so d == 0.35 can never occur and < vs <= is indistinguishable.",
+  "scripts/cinema_slop_gate.py:39:4:GUARD_DELETE:if->if False": "Without the is_file guard, Image.open on a missing path or directory raises FileNotFoundError/IsADirectoryError (OSError subclasses) which main() catches identically (exit 1, error JSON; only the message text differs).",
+  "scripts/cinema_slop_gate.py:43:36:CMP_BOUNDARY:0:>->>=": "When the longest side equals max_side the scale is 1.0, so the BOX resize to the identical size is a pixel-for-pixel no-op.",
+  "scripts/prefilter_gate.py:114:7:CMP_BOUNDARY:0:<-><=": "denom is a float64 product of float32 gradient sums; mutating < to <= only differs when it equals exactly 1e-6, which no 8-bit image produces. When denom is 0 both branches return 0.0.",
+  "scripts/prefilter_gate.py:48:4:GUARD_DELETE:if->if False": "For a missing path Image.open raises FileNotFoundError just like the guard; for a directory it raises IsADirectoryError instead. Both are OSError, which main() maps to the same exit 1 and stderr ok:false JSON, so only the exception subclass seen by direct evaluate() callers differs.",
+  "scripts/verify_run.py:67:4:GUARD_DELETE:if->if False": "pathlib drops the left operand when the right is absolute (run_dir / '/abs' == '/abs'), and the later exists() fallback returns the same path, so the guard is a shortcut with identical results."
+}
