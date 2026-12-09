@@ -156,12 +156,33 @@ class SamenessBoundary(Base):
 
 
 # ---------------------------------------------------------------- crop clamping
+class DirectoryInput(Base):
+    """Guard on non-files: a directory must raise FileNotFoundError('image not found'), not IsADirectoryError."""
+
+    def test_evaluate_directory_raises_not_found_with_message(self) -> None:
+        img = self.save(flat())
+        for t, c in ((self.d, img), (img, self.d)):
+            with self.assertRaises(FileNotFoundError) as cm:
+                pg.evaluate(t, c)
+            self.assertIn("image not found", str(cm.exception))
+
+    def test_cli_directory_exit_one_with_message(self) -> None:
+        img = self.save(flat())
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = pg.main([str(self.d), str(img)])
+        self.assertEqual(rc, 1)
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("image not found", err.getvalue())
+
+
 class CropClamping(Base):
     def setUp(self) -> None:
         super().setUp()
         rng = np.random.default_rng(7)
         self.t = np.full((20, 30, 3), 100.0, np.float32)
-        self.c = self.t + rng.integers(-30, 30, size=(20, 30, 3)).astype(np.float32)
+        # gray noise (same on all channels) so luma == channel value and the std is plain numpy
+        self.c = self.t + np.repeat(rng.integers(-30, 30, size=(20, 30, 1)).astype(np.float32), 3, axis=2)
         self.cu = np.asarray(Image.open(self.save(self.c)), dtype=np.float32)
 
     def delta(self, crop, ys, xs) -> None:
@@ -200,13 +221,13 @@ class CropClamping(Base):
     def test_character_crop_clamped_same_way(self) -> None:
         r = self.ev(self.t, self.c, character_crop=(-5, -4, 10, 8))
         # char_luma_std only over clamped crop rows 0..8 / cols 0..10 of the candidate
-        exp = float(np.std(pg._luma(self.cu[0:8, 0:10])))
+        exp = float(np.std(self.cu[0:8, 0:10, 0]))
         self.assertAlmostEqual(r["metrics"]["char_luma_std"], exp, places=2)
         r = self.ev(self.t, self.c, character_crop=(40, 50, 60, 70))
-        exp = float(np.std(pg._luma(self.cu[19:20, 29:30])))
+        exp = float(np.std(self.cu[19:20, 29:30, 0]))
         self.assertAlmostEqual(r["metrics"]["char_luma_std"], exp, places=2)
         r = self.ev(self.t, self.c, character_crop=(5, 3, 17, 11))
-        exp = float(np.std(pg._luma(self.cu[3:11, 5:17])))
+        exp = float(np.std(self.cu[3:11, 5:17, 0]))
         self.assertAlmostEqual(r["metrics"]["char_luma_std"], exp, places=2)
 
 
@@ -565,7 +586,15 @@ class CharacterCrop(Base):
         self.assertEqual(m["char_midband_ratio"], 1.0)
         self.assertEqual(m["char_edge_ratio"], 1.0)
         self.assertEqual(m["char_luma_std"], m["target_char_luma_std"])
-        self.assertAlmostEqual(m["char_luma_std"], float(np.std(pg._luma(np.asarray(Image.open(self.save(t)), np.float32)))), places=2)
+        # closed form: left half black | right half pure red 255 -> luma 0 | 0.2126*255, std = half the gap
+        red = np.zeros((100, 100, 3), np.float32)
+        red[:, 50:, 0] = 255.0
+        rm = self.ev(red, red, character_crop=(0, 0, 100, 100))["metrics"]
+        self.assertAlmostEqual(rm["char_luma_std"], 27.1065, places=2)
+        # gray 0 | 80 -> std exactly 40
+        g = np.zeros((100, 100, 3), np.float32)
+        g[:, 50:] = 80.0
+        self.assertAlmostEqual(self.ev(g, g, character_crop=(0, 0, 100, 100))["metrics"]["char_luma_std"], 40.0, places=2)
         r = self.ev(t, flat(100.0, 100, 100), character_crop=(0, 0, 100, 100))
         m = r["metrics"]
         self.assertEqual(m["char_luma_std"], 0.0)
@@ -1129,7 +1158,7 @@ class ExactBoundaries(Base):
         self.assertLess(r["metrics"]["target_char_luma_std"], 12.0)
         self.assertNotIn(CHAR, r["failures"])
 
-    def test_cli_default_midband_floor_admits_edge_rich_candidate_at_quarter(self) -> None:
+    def test_cli_default_midband_floor_rejects_edge_rich_candidate_at_quarter(self) -> None:
         c = np.zeros((128, 128, 3), np.float32) + 128
         s = np.where((np.arange(128) // 2) % 2 == 0, 1.0, -1.0)
         c[:77] += 14 * s[None, :, None]

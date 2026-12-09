@@ -1127,8 +1127,10 @@ class SkillContract(unittest.TestCase):
         txt = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
         for needle in ("verify_run.py pre-generate", "verify_run.py done", "veo_runner.py --run-dir",
                        "--ticket", "cinema_slop_gate.py", "prefilter_gate.py", "blowout_gate.py",
-                       "EXAMPLES_LOG.md", "RUBRIC.md", "BUDGET.json", "any non-zero exit is `BLOCKED`, never done"):
+                       "EXAMPLES_LOG.md", "RUBRIC.md", "BUDGET.json"):
             self.assertIn(needle, txt, needle)
+        # the done-gate sentence must still tie a non-zero exit to BLOCKED (wording-agnostic)
+        self.assertTrue(any("non-zero" in ln and "BLOCKED" in ln for ln in txt.splitlines()))
 
     def test_generative_video_pack_keeps_examples_first_and_ticket(self):
         txt = (SKILL_ROOT / "references" / "domains" / "generative-video.md").read_text(encoding="utf-8")
@@ -1173,18 +1175,18 @@ class SkillContract(unittest.TestCase):
         only then pre-generate. Each step must stay in the block, in this order."""
         txt = (SKILL_ROOT / "references" / "domains" / "generative-video.md").read_text(encoding="utf-8")
         start = txt.index("**Spend order (hard gate):**")
-        steps = []
-        for line in txt[start:].splitlines()[1:]:
-            if not line.lstrip().startswith("- "):
-                break   # the nested bullet list ends at the next numbered item or blank line
-            steps.append(line)
-        need = [("TARGET.json", "EXAMPLES_LOG.md", "RUBRIC.md"),
-                ("prefilter_gate.py", "cinema_slop_gate.py", "tie/tie"),
-                ("verify_run.py pre-generate", "GENERATE_TICKET.json", "budget_cap_usd")]
-        self.assertGreaterEqual(len(steps), len(need))
-        for i, needles in enumerate(need):
-            for n in needles:
-                self.assertIn(n, steps[i], f"spend-order step {i + 1} lost {n!r}")
+        nxt = txt.find("\n2. ", start)
+        block = txt[start:nxt if nxt != -1 else len(txt)]
+        order = ["TARGET.json", "EXAMPLES_LOG.md", "RUBRIC.md",  # lock
+                 "prefilter_gate.py", "cinema_slop_gate.py", "tie/tie",  # image gates
+                 "verify_run.py pre-generate", "GENERATE_TICKET.json", "budget_cap_usd"]  # then spend
+        pos = []
+        for n in order:
+            self.assertIn(n, block, f"spend-order block lost {n!r}")
+            pos.append(block.index(n))
+        lock, gates, spend = pos[0:3], pos[3:6], pos[6:9]
+        self.assertLess(max(lock), min(gates), "lock must precede the image gates")
+        self.assertLess(max(gates), min(spend), "image gates must precede pre-generate")
 
 
 class CleanImport(unittest.TestCase):

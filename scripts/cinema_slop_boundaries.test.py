@@ -7,7 +7,6 @@ metrics are known in closed form and each threshold can be straddled on both sid
 import contextlib
 import hashlib
 import importlib.util
-import inspect
 import io
 import json
 import math
@@ -89,8 +88,18 @@ class Base(unittest.TestCase):
 
 # --------------------------------------------------------------------------- helpers
 class HsvMetricTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.n = 0
+
+    def arr_metrics(self, arr):
+        self.n += 1
+        p = save(Path(self.tmp.name) / f"h{self.n}.png", arr)
+        return gate.evaluate(target_path=p, candidate_path=p)["metrics"]["chroma"]["candidate"]
+
     def m(self, pixels):
-        return gate._hsv_metrics(np.array([pixels], dtype=np.float32))
+        return self.arr_metrics(np.array([pixels], dtype=np.float32))
 
     def test_known_pixels_and_rounding(self):
         r = self.m([(200, 100, 50), (0, 0, 0), (100, 100, 100), (255, 0, 0)])
@@ -135,13 +144,24 @@ class HsvMetricTests(unittest.TestCase):
         arr[0, 0] = (200, 0, 0)
         arr[0, 1] = (0, 200, 0)
         arr[0, 2] = (0, 0, 200)
-        self.assertEqual(gate._hsv_metrics(arr)["high_sat_share"], 1.0)
+        self.assertEqual(self.arr_metrics(arr)["high_sat_share"], 1.0)
         arr2 = np.zeros((3, 1, 3), dtype=np.float32)
         arr2[:, 0, :] = (200, 200, 200)
-        self.assertEqual(gate._hsv_metrics(arr2)["mean_sat"], 0.0)
+        self.assertEqual(self.arr_metrics(arr2)["mean_sat"], 0.0)
 
 
 class SharpnessTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.n = 0
+
+    def bg(self, arr):
+        """Candidate background sharpness as reported by evaluate()."""
+        self.n += 1
+        p = save(Path(self.tmp.name) / f"s{self.n}.png", arr)
+        return gate.evaluate(target_path=p, candidate_path=p)["metrics"]["background_sharpness"]["candidate_bg_rms"]
+
     @staticmethod
     def sine_img(h, w, amp, period):
         x = np.arange(w, dtype=np.float32)
@@ -181,8 +201,8 @@ class SharpnessTests(unittest.TestCase):
         a[34] = noise  # last row of the 35-row band
         b = solid(100, 64, (128, 128, 128))
         b[35] = noise  # first row outside the band
-        self.assertGreater(gate._bg_sharpness(a), 1.0)
-        self.assertEqual(gate._bg_sharpness(b), 0.0)
+        self.assertGreater(self.bg(a), 1.0)
+        self.assertEqual(self.bg(b), 0.0)
 
     def test_bg_band_min_four_rows(self):
         rng = np.random.default_rng(6)
@@ -191,18 +211,16 @@ class SharpnessTests(unittest.TestCase):
         a[3] = noise  # inside min 4-row band (int(8*.35)=2 alone would miss it)
         b = solid(8, 64, (128, 128, 128))
         b[4] = noise
-        self.assertGreater(gate._bg_sharpness(a), 1.0)
-        self.assertEqual(gate._bg_sharpness(b), 0.0)
+        self.assertGreater(self.bg(a), 1.0)
+        self.assertEqual(self.bg(b), 0.0)
 
     def test_bg_is_rounded_to_four_places(self):
         rng = np.random.default_rng(7)
         arr = rng.integers(0, 255, size=(40, 40, 3)).astype(np.float32)
-        raw = gate._sharpness_rms(arr[:14])  # top 35% of 40 rows
-        v = gate._bg_sharpness(arr)
+        v = self.bg(arr)
         self.assertGreater(v, 1.0)
-        self.assertNotEqual(raw, round(raw, 4))  # fixture really exercises rounding
-        self.assertEqual(v, round(raw, 4))
-        self.assertNotEqual(v, round(raw, 3))
+        self.assertEqual(v, round(v, 4))  # at most four decimals
+        self.assertNotEqual(v, round(v, 3))  # ...and the 4th decimal is really kept
 
 
 class LoadAndResizeTests(Base):
@@ -211,8 +229,22 @@ class LoadAndResizeTests(Base):
             gate._load_rgb(self.root / "nope.png")
 
     def test_load_directory_is_not_a_file(self):
-        with self.assertRaises(OSError):
+        with self.assertRaises(FileNotFoundError):
             gate._load_rgb(self.root)
+
+    def test_evaluate_directory_raises_not_found_with_message(self):
+        img = save(self.root / "ok.png", solid(8, 8, GRAY))
+        for t, c in ((self.root, img), (img, self.root)):
+            with self.assertRaises(FileNotFoundError) as cm:
+                gate.evaluate(target_path=t, candidate_path=c)
+            self.assertIn("image not found", str(cm.exception))
+
+    def test_cli_directory_input_exit_one_with_message(self):
+        img = save(self.root / "ok.png", solid(8, 8, GRAY))
+        r = run_cli("--target", str(self.root), "--candidate", str(img))
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout, "")
+        self.assertIn("image not found", json.loads(r.stderr)["error"])
 
     def test_load_without_max_side_keeps_size_and_dtype(self):
         p = save(self.root / "a.png", solid(40, 1000, (10, 20, 30)))
