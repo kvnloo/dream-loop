@@ -96,6 +96,52 @@ class VeoRunnerTests(unittest.TestCase):
         )
         self.assertEqual(r_over.returncode, 6)
 
+    def test_parallel_record_spend_atomic_preserves_all_calls_and_reconciles(self) -> None:
+        # Bump cap to 50.0 and simulate 6 concurrent workers recording spend simultaneously
+        bp = self.run_dir / "BUDGET.json"
+        b = json.loads(bp.read_text())
+        b["budget_cap_usd"] = 50.0
+        bp.write_text(json.dumps(b))
+
+        worker_code = (
+            "import json, sys\n"
+            "from pathlib import Path\n"
+            f"sys.path.insert(0, {str(HERE)!r})\n"
+            "import veo_runner\n"
+            "idx = sys.argv[1]\n"
+            "veo_runner.record_spend_atomic(Path(sys.argv[2]), {\n"
+            "  'name': f's{idx}', 'model': 'veo-3.1-generate-001', 'mode': 'i2v',\n"
+            "  'duration_s': 6, 'resolution': '1080p', 'generate_audio': True,\n"
+            "  'est_usd': 2.4, 'gcs_uri': f'gs://b/s{idx}.mp4', 'local_out': f's{idx}.mp4',\n"
+            "  'timestamp': f'2026-12-10T00:00:0{idx}+00:00',\n"
+            "})\n"
+        )
+        procs = [
+            subprocess.Popen([sys.executable, "-c", worker_code, str(i), str(self.run_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            for i in range(6)
+        ]
+        for proc in procs:
+            out, err = proc.communicate(timeout=15)
+            self.assertEqual(proc.returncode, 0, out + err)
+
+        final_budget = json.loads(bp.read_text())
+        self.assertEqual(len(final_budget["calls"]), 6)
+        self.assertAlmostEqual(final_budget["spent_usd"], 14.4, places=3)
+        receipts = [json.loads(l) for l in (self.run_dir / "VEO_RECEIPTS.jsonl").read_text().splitlines() if l.strip()]
+        self.assertEqual(len(receipts), 6)
+
+        # Even if BUDGET.json is corrupted/stale, validate_ticket_and_budget reconciles against VEO_RECEIPTS.jsonl
+        final_budget["spent_usd"] = 2.4
+        final_budget["calls"] = final_budget["calls"][:1]
+        final_budget["budget_cap_usd"] = 15.0
+        bp.write_text(json.dumps(final_budget))
+        r_blocked = run_cmd(
+            RUNNER, "--run-dir", str(self.run_dir), "--ticket", str(self.ticket),
+            "--name", "s9", "--model", "veo-3.1-generate-001", "--mode", "t2v",
+            "--duration", "6", "--prompt", "test", "--out", str(self.root / "out.mp4"), "--dry-run",
+        )
+        self.assertEqual(r_blocked.returncode, 6)
+
 
 if __name__ == "__main__":
     unittest.main()

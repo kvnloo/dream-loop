@@ -105,6 +105,7 @@ class Methods(unittest.TestCase):
             self.assertEqual(receipt['status'],'executed-needs-evidence-audit')
             event=json.loads((out/name/'stream.jsonl').read_text())
             self.assertIn('file,vision',event['argv']);self.assertIn('--safe-mode',event['argv'])
+            self.assertNotIn('--run-budget',event['argv'])
             prompt=(out/name/'prompt.md').read_text()
             self.assertIn('Approved deviation: keep dial wording.',prompt)
             self.assertIn('LOCK: lettering. No paint-over.',prompt)
@@ -113,6 +114,47 @@ class Methods(unittest.TestCase):
         manifest=json.loads((out/'manifest.json').read_text())
         self.assertFalse(manifest['review_verified'])
         self.assertEqual(manifest['mapping']['trial-2']['B'],'parent')
+
+    def test_ab_runner_advisor_lane_swapped_and_null_pair_writes_critic_receipt(self):
+        brief=self.root/'BRIEF.md';brief.write_text('Approved deviation: Wind Harbor Spirited Away setting.')
+        preferences=self.root/'OWNER-PREFERENCES.md';preferences.write_text('No phones.')
+        fake_lane=self.root/'fake-advisor-lane'
+        # Stub advisor-lane: reads A.png and B.png colors from cwd so swapped trials and null-pair behave authentically
+        fake_lane.write_text(
+            f"#!{sys.executable}\n"
+            "import json, sys\n"
+            "from pathlib import Path\n"
+            "from PIL import Image\n"
+            "prompt = sys.stdin.read()\n"
+            "assert 'Approved deviation: Wind Harbor Spirited Away setting.' in prompt\n"
+            "cA = Image.open('A.png').getpixel((0, 0))\n"
+            "cB = Image.open('B.png').getpixel((0, 0))\n"
+            "if cA == cB:\n"
+            "    v = {'preference': 'tie', 'brief_status': 'pass', 'score_A': 7.0, 'score_B': 7.0, 'target_anchor': 9.0, 'regressions': [], 'preserve': [], 'reasons': ['identical'], 'evidence_paths': ['TARGET.png','A.png','B.png']}\n"
+            "elif cA == (0, 0, 255):\n"
+            "    v = {'preference': 'A', 'brief_status': 'pass', 'score_A': 8.7, 'score_B': 7.0, 'target_anchor': 9.0, 'regressions': [], 'preserve': ['color'], 'reasons': ['A matches target'], 'evidence_paths': ['TARGET.png','A.png','B.png']}\n"
+            "else:\n"
+            "    v = {'preference': 'B', 'brief_status': 'pass', 'score_A': 7.0, 'score_B': 8.9, 'target_anchor': 9.0, 'regressions': [], 'preserve': ['color'], 'reasons': ['B matches target'], 'evidence_paths': ['TARGET.png','A.png','B.png']}\n"
+            "print(json.dumps({'type': 'result', 'is_error': False, 'result': json.dumps(v)}))\n"
+        )
+        fake_lane.chmod(0o755)
+        out=self.root/'judges-advisor'
+        rc_path=self.root/'critic-receipt.json'
+        p=self.run_cli('ab_judge.py',self.root/'target.png',self.root/'parent.png',self.root/'capture.png',
+                       brief,out,'--preferences',preferences,'--runner','advisor-lane','--advisor-lane',fake_lane,
+                       '--model','sonnet','--null-pair','--critic-receipt',rc_path,'--execute')
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        manifest=json.loads((out/'manifest.json').read_text())
+        self.assertTrue(manifest['review_verified'])
+        self.assertEqual(manifest['swapped_orders'],2)
+        self.assertEqual(manifest['null_pair_result'],'tie/tie')
+        self.assertEqual(manifest['winner'],'candidate')
+        self.assertAlmostEqual(manifest['scores']['candidate_mean'],8.8,places=2)
+        self.assertAlmostEqual(manifest['scores']['parent_mean'],7.0,places=2)
+        receipt=json.loads(rc_path.read_text())
+        self.assertEqual(receipt['status'],'PASS')
+        self.assertAlmostEqual(receipt['candidate_score'],8.8,places=2)
+        self.assertEqual(receipt['null_pair_result'],'tie/tie')
 
     def test_integration_adapter_orders_layers_and_reopens_before_render(self):
         import importlib.util

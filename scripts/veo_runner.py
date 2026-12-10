@@ -14,15 +14,22 @@ from __future__ import annotations
 
 import argparse
 import base64
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 import mimetypes
+import os
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX
+    fcntl = None  # type: ignore[assignment]
 
 # Conservative 1st-party Vertex AI Veo 3.1 list-rate USD/second estimates (with audio / without audio)
 MODEL_RATES_USD_PER_SEC: dict[str, tuple[float, float]] = {
@@ -115,14 +122,85 @@ def build_payload(
     return {"instances": [instance], "parameters": params}
 
 
+@contextmanager
+def _budget_lock(run_dir: Path):
+    lock_p = run_dir / ".budget.lock"
+    lock_p.parent.mkdir(parents=True, exist_ok=True)
+    with lock_p.open("a+", encoding="utf-8") as fh:
+        if fcntl is not None:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            if fcntl is not None:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+
+def _entry_key(entry: dict) -> tuple[str, str, str, str]:
+    return (
+        str(entry.get("name", "")),
+        str(entry.get("timestamp", "")),
+        str(entry.get("gcs_uri", "")),
+        str(entry.get("local_out", "")),
+    )
+
+
+def _load_reconciled_budget(run_dir: Path) -> dict:
+    budget_p = run_dir / "BUDGET.json"
+    budget = json.loads(budget_p.read_text(encoding="utf-8"))
+    calls = list(budget.get("calls") or [])
+    seen = {_entry_key(c) for c in calls}
+    receipts_p = run_dir / "VEO_RECEIPTS.jsonl"
+    if receipts_p.is_file():
+        for line in receipts_p.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            try:
+                rec = json.loads(s)
+            except ValueError:
+                continue
+            k = _entry_key(rec)
+            if k not in seen:
+                calls.append(rec)
+                seen.add(k)
+    budget["calls"] = calls
+    calls_sum = round(sum(float(c.get("est_usd", 0.0)) for c in calls), 4)
+    budget["spent_usd"] = round(max(float(budget.get("spent_usd", 0.0)), calls_sum), 4)
+    return budget
+
+
+def record_spend_atomic(run_dir: Path, entry: dict) -> dict:
+    """Atomically record a completed Veo call into BUDGET.json and VEO_RECEIPTS.jsonl."""
+    with _budget_lock(run_dir):
+        budget = _load_reconciled_budget(run_dir)
+        base_spent = float(budget.get("spent_usd", 0.0))
+        calls = list(budget.get("calls") or [])
+        seen = {_entry_key(c) for c in calls}
+        if _entry_key(entry) not in seen:
+            calls.append(entry)
+            base_spent += float(entry.get("est_usd", 0.0))
+        calls_sum = round(sum(float(c.get("est_usd", 0.0)) for c in calls), 4)
+        budget["calls"] = calls
+        budget["spent_usd"] = round(max(base_spent, calls_sum), 4)
+        budget_p = run_dir / "BUDGET.json"
+        tmp_p = run_dir / f".BUDGET.json.tmp.{os.getpid()}"
+        tmp_p.write_text(json.dumps(budget, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp_p, budget_p)
+        with (run_dir / "VEO_RECEIPTS.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry) + "\n")
+        return budget
+
+
 def validate_ticket_and_budget(run_dir: Path, ticket_path: Path, est_usd: float) -> tuple[dict, dict]:
     run_p = run_dir / "RUN.json"
     budget_p = run_dir / "BUDGET.json"
     if not run_p.is_file() or not budget_p.is_file() or not ticket_path.is_file():
         raise PermissionError("missing RUN.json, BUDGET.json, or GENERATE_TICKET.json (run verify_run.py pre-generate)")
-    run_meta = json.loads(run_p.read_text(encoding="utf-8"))
-    budget = json.loads(budget_p.read_text(encoding="utf-8"))
-    ticket = json.loads(ticket_path.read_text(encoding="utf-8"))
+    with _budget_lock(run_dir):
+        run_meta = json.loads(run_p.read_text(encoding="utf-8"))
+        budget = _load_reconciled_budget(run_dir)
+        ticket = json.loads(ticket_path.read_text(encoding="utf-8"))
     if ticket.get("nonce") != run_meta.get("nonce"):
         raise PermissionError("ticket nonce mismatch vs RUN.json")
     cap = float(budget.get("budget_cap_usd", 0.0))
@@ -246,8 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.check_call(["gcloud", "storage", "cp", gcs_uri, str(args.out)])
 
-    # Record spend into BUDGET.json + VEO_RECEIPTS.jsonl
-    budget["spent_usd"] = round(float(budget.get("spent_usd", 0.0)) + est_usd, 4)
+    # Record spend atomically into BUDGET.json + VEO_RECEIPTS.jsonl under file lock
     entry = {
         "name": args.name,
         "model": args.model,
@@ -260,10 +337,7 @@ def main(argv: list[str] | None = None) -> int:
         "local_out": str(args.out),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
-    budget.setdefault("calls", []).append(entry)
-    (args.run_dir / "BUDGET.json").write_text(json.dumps(budget, indent=2) + "\n", encoding="utf-8")
-    with (args.run_dir / "VEO_RECEIPTS.jsonl").open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry) + "\n")
+    budget = record_spend_atomic(args.run_dir, entry)
 
     print(json.dumps({"ok": True, "entry": entry, "budget_spent_usd": budget["spent_usd"]}, indent=2))
     return 0
