@@ -22,7 +22,8 @@ import subprocess
 import time
 from PIL import Image
 
-DEFAULT_ADVISOR_LANE = "/Users/kvn/workspace/repos/home/tools/advisor-lane"
+# Optional external critic CLI; resolved from $ADVISOR_LANE or PATH (no machine-specific default).
+DEFAULT_ADVISOR_LANE = os.environ.get("ADVISOR_LANE", "advisor-lane")
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -119,8 +120,6 @@ def run(target,parent,candidate,brief,output,provider,model,preferences,hermes='
         if execute:
             receipt['started_at']=datetime.now(timezone.utc).isoformat();start=time.monotonic()
             env=dict(os.environ)
-            if runner=='advisor-lane' and not env.get('ADVISOR_SLOT_ROOT'):
-                env['ADVISOR_SLOT_ROOT']=str(Path.home()/'workspace/sandbox/shared/advisor-slots')
             try:
                 with (folder/'stream.jsonl').open('x') as log,(folder/'stderr.log').open('x') as err:
                     if runner=='advisor-lane':

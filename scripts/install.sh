@@ -104,6 +104,15 @@ if [ "$DEST" = "$SKILL_ROOT" ]; then
   exit 0
 fi
 
+# Already resolves elsewhere under the harness skills tree (e.g. a profile or category move)? Do not mint a second copy.
+if [ -z "$CUSTOM_DIR" ] && [ "$TARGET" = "hermes" ] && [ ! -e "$DEST" ] && [ ! -L "$DEST" ] && [ "$FORCE" -ne 1 ]; then
+  EXISTING="$(find -L "${HERMES_HOME:-$HOME/.hermes}/skills" -maxdepth 3 -path '*/dream-loop/SKILL.md' 2>/dev/null | head -1 || true)"
+  if [ -n "$EXISTING" ]; then
+    echo "install.sh: dream-loop already resolves at $(dirname "$EXISTING"); not recreating $DEST (use --force to override)"
+    exit 0
+  fi
+fi
+
 if [ -e "$DEST" ] || [ -L "$DEST" ]; then
   if [ "$FORCE" -ne 1 ]; then
     echo "install.sh: destination already exists: $DEST (re-run with --force to replace)" >&2
