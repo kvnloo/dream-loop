@@ -58,6 +58,21 @@ class InstallScriptTests(unittest.TestCase):
             self.assertEqual(p_force.returncode, 0, p_force.stderr)
             self.assertTrue(expected.is_symlink())
 
+    def test_hermes_target_skips_when_skill_already_resolves_elsewhere(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dl-install-existing-") as tmp:
+            hermes_home = Path(tmp) / "hh"
+            other = hermes_home / "skills" / "other-category" / "dream-loop"
+            other.mkdir(parents=True)
+            (other / "SKILL.md").write_text("---\nname: dream-loop\n---\n")
+            p = _run("--target", "hermes", env={"HERMES_HOME": str(hermes_home)})
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("already resolves", p.stdout)
+            self.assertFalse((hermes_home / "skills" / "creative" / "dream-loop").exists())
+            # --force still installs
+            f = _run("--target", "hermes", "--force", env={"HERMES_HOME": str(hermes_home)})
+            self.assertEqual(f.returncode, 0, f.stderr)
+            self.assertTrue((hermes_home / "skills" / "creative" / "dream-loop").is_symlink())
+
     def test_copy_excludes_git_and_preserves_pack(self) -> None:
         with tempfile.TemporaryDirectory(prefix="dl-install-copy-") as tmp:
             dest = Path(tmp) / "copied-skill"
