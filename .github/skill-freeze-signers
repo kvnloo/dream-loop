@@ -1,0 +1,5 @@
+# Owner keys for the dream-loop skill freeze (scripts/skill_freeze.py, t_db681e0f). ssh allowed_signers format.
+# Only a key listed here on main can approve a release. Add the same key Kevin enrolls in kvnloo/home
+# policy/director-skill-signers:
+#   kvnloo namespaces="director-skill-freeze" <contents of ~/.ssh/director_freeze_ed25519.pub>
+# The first key is trust on first use: check-pr prints its fingerprint as KEY ENROLLMENT.

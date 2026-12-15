@@ -1,0 +1,3 @@
+# Kevin approves every change to dream-loop (frozen; t_db681e0f). The binding approval is his SSH signature on
+# SKILL_FREEZE.json (scripts/skill_freeze.py check-pr); this file auto-requests his review in the GitHub UI.
+* @kvnloo
