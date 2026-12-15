@@ -30,16 +30,18 @@ npx skills add kvnloo/dream-loop
 
 ### One-command script (symlinked for instant updates)
 
-Clone once anywhere (for example `~/workspace/repos/dream-loop`), then link into Hermes Agent, Claude Code, Codex, or Cursor with [scripts/install.sh](scripts/install.sh):
+Clone once anywhere (for example `~/workspace/repos/dream-loop`), then link into Hermes Agent, Claude Code, Codex, Antigravity/Gemini, or Cursor with [scripts/install.sh](scripts/install.sh):
 
 ```sh
 git clone https://github.com/kvnloo/dream-loop.git ~/workspace/repos/dream-loop
 cd ~/workspace/repos/dream-loop
 
-./scripts/install.sh --target hermes   # Links $HERMES_HOME/skills/creative/dream-loop
-./scripts/install.sh --target claude   # Links ~/.claude/skills/dream-loop
-./scripts/install.sh --target codex    # Links ~/.agents/skills/dream-loop
-./scripts/install.sh --target cursor   # Links ~/.cursor/skills/dream-loop
+./scripts/install.sh --target hermes       # Links $HERMES_HOME/skills/creative/dream-loop
+./scripts/install.sh --target claude       # Links ~/.claude/skills/dream-loop
+./scripts/install.sh --target codex        # Links ~/.codex/skills/dream-loop
+./scripts/install.sh --target agents       # Links ~/.agents/skills/dream-loop
+./scripts/install.sh --target antigravity  # Links ~/.gemini/config/skills/dream-loop (alias: gemini)
+./scripts/install.sh --target cursor       # Links ~/.cursor/skills/dream-loop
 ```
 
 Run `./scripts/install.sh --help` for `--mode copy`, `--dir <path>`, `--dry-run`, and `--force`.
